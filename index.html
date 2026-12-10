@@ -18,7 +18,7 @@ header{position:relative;z-index:1200;flex:none;background:var(--card);border-bo
 .top{display:flex;align-items:center;gap:6px}
 h1{font-size:15px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:12.5px;padding:0}
-.ib.sm{width:26px;height:26px;font-size:11px}
+.ib.sm{width:36px;height:36px;font-size:11px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar,.act::-webkit-scrollbar{display:none}
 .chip{flex:none;display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:500}
@@ -59,8 +59,11 @@ main.closed #panel{width:0;border:0}
 .it{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:box-shadow .2s,border-color .2s}
 .it:hover{border-color:var(--c)}.it.act2{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
 .row{display:flex;gap:10px;padding:8px}
-.th{position:relative;display:grid;place-items:center;font-size:30px;flex:none;width:76px;height:76px;border-radius:10px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
-.au{position:absolute;inset-inline-start:3px;bottom:3px;background:#fff;color:#1c2a30;font:700 9.5px Figtree,"Noto Sans Arabic",sans-serif;border-radius:5px;padding:1px 5px}
+.th{position:relative;display:grid;place-items:center;font-size:30px;flex:none;width:76px;height:76px;border-radius:10px;background:var(--c);background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.th.ph{background-size:cover!important;background-position:center!important}
+   .strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px 0;-webkit-overflow-scrolling:touch}
+   .strip img{flex:none;width:86%;max-width:340px;height:170px;object-fit:cover;border-radius:10px;scroll-snap-align:center;background:var(--line)}
+   .au{position:absolute;inset-inline-start:3px;bottom:3px;background:#fff;color:#1c2a30;font:700 9.5px Figtree,"Noto Sans Arabic",sans-serif;border-radius:5px;padding:1px 5px}
 .tx{min-width:0;flex:1}
 .pr{font-size:15px;font-weight:700}.pr span{font-size:11px;font-weight:400;color:var(--mut)}
 .tt{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -110,7 +113,8 @@ main.closed #panel{width:0;border:0}
 @keyframes pulse-border{0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}70%{box-shadow:0 0 0 4px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
 .co{display:block;width:100%;margin:5px 0 6px;padding:8px;border:1px solid #d6455d;color:#d6455d;background:#d6455d14;border-radius:9px;font-weight:700;font-size:12.5px;text-align:center}
 .cta{display:block;width:100%;margin:6px 0 12px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--mut);font-size:12px;text-align:center}
-.mbox.wide{width:min(100%,440px);max-height:86vh;overflow:auto;position:relative}
+.mbox{position:relative}
+   .mbox.wide{width:min(100%,440px);max-height:86vh;overflow:auto;position:relative}
 .cx{position:absolute;top:10px;inset-inline-end:10px}
 .mbox h3{font-size:13px;margin:12px 0 0}
 .mbox label{display:block;font-size:12px;font-weight:600;margin-top:10px}
@@ -137,7 +141,7 @@ main.closed #panel{width:0;border:0}
 <body>
 <div id="app">
 <header>
- <div class="top"><h1 data-i="title"></h1><button class="ib" id="lg"></button><button class="ib" id="hb">?</button></div>
+ <div class="top"><h1 data-i="title"></h1><button class="ib" id="me" style="display:none" aria-label="Mes demandes">👤</button><button class="ib" id="lg"></button><button class="ib" id="hb">?</button></div>
  <div class="chips" id="chips"></div>
  <div class="bar"><div class="aud" id="aud"></div><div class="acts2"><button class="fbtn" id="fb"></button><button class="fbtn dark" id="lb"></button></div></div>
  <div class="act" id="act"></div>
@@ -172,7 +176,10 @@ const CFG = {
   URL: "https://iwmdpbszrlzkvzpspwfv.supabase.co",
   KEY: "sb_publishable_poJ3EF6NljDJ7CDIZYVMXg_M_aH8dOh"
 };
-const WHATSAPP = "212600000000"; // Numéro agence
+const WHATSAPP = "212781441409"; // Numéro agence (contact général)
+const FN=CFG.URL+"/functions/v1",OTP_WA="212632095766"; // OTP et notifications automatiques
+const sess=()=>{try{const x=JSON.parse(localStorage.getItem("ac_sess")||"null");return x&&x.token&&x.exp>Date.now()?x:null;}catch(e){return null;}};
+const fnPost=async(n,b)=>{const r=await fetch(FN+"/"+n,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});let j={};try{j=await r.json();}catch(e){}return Object.assign({ok:r.ok},j);};
 const CATS = {room:{e:"🛏️",color:"#3b6fd4"},studio:{e:"🏠",color:"#7a5bd0"},apt:{e:"🏢",color:"#c9822b"},share:{e:"👥",color:"#d6455d"}};
 const FEATS = {furnished:["🛋️","Meublé","مفروش"],empty:["📦","Non meublé","غير مفروش"],kitchen:["🍳","Cuisine","مطبخ"],bath:["🚿","SdB privée","حمام خاص"],ac:["❄️","Clim","تكييف"],wifi:["📶","Wi-Fi","واي فاي"],lift:["🛗","Ascenseur","مصعد"],charges:["🔌","Charges incl.","المصاريف مشمولة"],pets:["🐾","Animaux","حيوانات"]};
 
@@ -207,19 +214,20 @@ coCta:["🤝 Voir les colocs ({c} attend déjà)","🤝 عرض المهتمين 
 coShare:["≈ {p} MAD / chambre à {c}","≈ {p} درهم للغرفة عند {c}"],
 coWho:["Personnes déjà inscrites pour cet appart :","أشخاص مهتمون بهذا السكن حالياً:"],
 coNone:["Personne pour l'instant. Prenez la 1ère chambre, on vous trouve le coloc !","لا أحد حتى الآن. خذ الغرفة الأولى وسنجد لك شريكك فوراً!"],
-coJoin:["🤝 Je prends une chambre, trouvez le coloc !","🤝 خذ غرفة، وابحثوا لي عن شريك!"],
+coWait:["Rejoindre la liste d'attente","الانضمام إلى لائحة الانتظار"],coMore:["D'autres personnes peuvent encore s'inscrire : en cas de désistement, vous êtes prévenu(e).","يمكن لآخرين التسجيل: إذا انسحب أحد سنخبرك."],coJoin:["🤝 Je prends une chambre, trouvez le coloc !","🤝 خذ غرفة، وابحثوا لي عن شريك!"],
 coFull:["Groupe complet 🎉 L'agence vous contacte pour visiter.","اكتمل العدد 🎉 الوكالة تتصل بكم لزيارة الشقة."],
 coNext:["Dès que le groupe est réuni, l'agence organise un appel vocal pour faire connaissance, puis on visite l'appartement ensemble avec le propriétaire.","فور اكتمال المجموعة تنظم الوكالة اتصالاً صوتياً للتعارف، ثم نزور الشقة معاً مع المالك."],
 fName:["Prénom","الاسم الأول"],fPhone:["Numéro WhatsApp (confidentiel)","رقم واتساب (سري للوكالة)"],fTags:["Style de vie","نمط العيش"],fBio:["Profession / Études","المهنة أو الدراسة"],iam:["Je suis","أنا"],
 tg_student:["🎓 Étudiant(e)","🎓 طالب(ة)"],tg_work:["💼 Salarié(e)","💼 موظف(ة)"],tg_quiet:["🌙 Calme","🌙 هادئ(ة)"],tg_social:["🎉 Sociable","🎉 اجتماعي(ة)"],tg_nosmoke:["🚭 Non-fumeur","🚭 غير مدخن(ة)"],tg_clean:["🧼 Ordonné(e)","🧼 منظم(ة)"],
-consent:["Mon prénom et mes tags sont visibles. Mon numéro WhatsApp reste STRICTEMENT réservé à l'agence.","أوافق على إظهار اسمي ونبذتي. رقم واتساب يبقى سرياً عند الوكالة فقط."],
+consent:["Mon prénom, mon profil et mes tags sont visibles. Mon numéro WhatsApp reste STRICTEMENT réservé à l'agence. Si je loue un logement présenté par AlloCollo, la commission d'agence est due.","أوافق على إظهار اسمي ونبذتي وتفضيلاتي. رقم واتساب يبقى سرياً عند الوكالة فقط. وإذا كريت سكناً قدمته AlloCollo فعمولة الوكالة مستحقة."],
 send:["Envoyer ma demande","إرسال طلبي"],back:["Retour","رجوع"],
+okVer:["Numéro vérifié ✅ Votre demande est confirmée. On vous écrit sur WhatsApp dès que c'est bon.","تم التحقق من الرقم ✅ طلبك مؤكد. سنراسلك على واتساب فوراً."],
 okJoin:["C'est noté ! On cherche votre colocataire et on vous écrit sur WhatsApp dès que c'est bon.","تم تسجيل طلبك! سنبحث لك عن شريك ونراسلك على واتساب فوراً."],
 subLink:["Vous avez un appartement à proposer en coloc ?","لديك شقة وتقترحها للسكن المشترك؟"],
 subArea:["Quartier","الحي"],subRent:["Loyer total (MAD)","الكراء الإجمالي"],subRooms:["Nb chambres","عدد الغرف"],subDesc:["Description","الوصف"],
 subOk:["Merci ! On vérifie votre proposition avant de la publier.","شكراً! سنراجع اقتراحك قبل النشر."],
 eName:["Indiquez votre prénom.","أدخل اسمك الأول."],ePhone:["Numéro marocain invalide (ex. 06 12 34 56 78).","رقم مغربي غير صالح (مثال: 06 12 34 56 78)."],eGender:["Garçon ou Fille ?","ولد أم بنت؟"],
-eFit:["Ce logement est réservé à un autre profil.","هذا السكن مخصص لملف آخر."],eConsent:["Cochez la case pour continuer.","المرجو الموافقة للمتابعة."],eSub:["Précisez le loyer et au moins 2 chambres.","أدخل الكراء وغرفتين على الأقل."],
+eFit:["Ce logement est réservé à un autre profil.","هذا السكن مخصص لملف آخر."],eBad:["Pas de numéro, lien ou réseau social dans votre profil : vos coordonnées restent privées.","بدون رقم أو رابط أو حساب تواصل في ملفك: بياناتك تبقى سرية."],eConsent:["Cochez la case pour continuer.","المرجو الموافقة للمتابعة."],eSub:["Précisez le loyer et au moins 2 chambres.","أدخل الكراء وغرفتين على الأقل."],
 eDup:["Vous êtes déjà inscrit ici.","أنت مسجل هنا بالفعل."],eNet:["Erreur réseau. Réessayez.","تعذر الاتصال. حاول مجدداً."],
 demo:["Mode Démo.","وضع تجريبي."],oneLeft:["🔥 1 place restante !","🔥 بقي شخص واحد !"]
 };
@@ -281,6 +289,9 @@ const zoneOf=x=>Z.reduce((b,z)=>d2([x.lat,x.lng],z.c)<d2([x.lat,x.lng],b.c)?z:b)
 LISTINGS.forEach(x=>x.z=zoneOf(x));
 
 const DEMO = !CFG.URL;
+   if(!DEMO) LISTINGS = [];
+   let NET_ERR=false;
+   const safeImg=u=>typeof u==="string"&&u.startsWith(CFG.URL+"/storage/v1/object/public/listing-images/")&&/^[A-Za-z0-9_:\/.\-%]+$/.test(u);
 const H = () => ({
   apikey: CFG.KEY,
   Authorization: "Bearer " + CFG.KEY,
@@ -288,18 +299,18 @@ const H = () => ({
 });
 
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"[]");localStorage.setItem(k,JSON.stringify(v));}catch(e){return [];}};
-let INT=SEED_INTERESTS.slice(),cur=null;
+let INT=DEMO?SEED_INTERESTS.slice():[],cur=null;
 
 async function loadListings(){
  if(DEMO) return;
  try{
    const r = await fetch(CFG.URL + "/rest/v1/public_listings?select=*", { headers: H() });
-   if(!r.ok) return;
+   if(!r.ok){NET_ERR=true;render();return;}
    const data = await r.json();
-   if(Array.isArray(data) && data.length > 0){
+   if(Array.isArray(data)){NET_ERR=false;
      LISTINGS = data.map(item => {
-       const forWho = (item.gender_rule === "all" || item.gender_rule === "mixed") 
-         ? ["boy", "girl"] 
+       const forWho = item.gender_rule === "all" ? ["boy", "girl", "family"]
+         : item.gender_rule === "mixed" ? ["boy", "girl"]
          : (item.gender_rule === "family" ? ["family"] : [item.gender_rule]);
        
        const titleFr = (typeof item.title === 'object' && item.title) ? (item.title.fr || "") : String(item.title || "");
@@ -317,9 +328,10 @@ async function loadListings(){
          c: item.category || "share",
          lat: Number(item.lat),
          lng: Number(item.lng),
-         f: Array.isArray(item.features) ? item.features : ["furnished","wifi"],
+         f: Array.isArray(item.features) ? item.features.filter(k => FEATS[k]) : [],
          t: [titleFr, titleAr],
          n: [notesFr, notesAr],
+         photos: (Array.isArray(item.photos)?item.photos:[]).filter(safeImg),
          interested_count: Number(item.interested_count || 0),
          spots_left: Number(item.spots_left !== undefined ? item.spots_left : item.total_rooms),
          is_almost_full: Boolean(item.is_almost_full),
@@ -328,14 +340,12 @@ async function loadListings(){
      });
      render();
    }
- }catch(e){console.warn("Using offline fallback", e);}
+ }catch(e){console.warn("load failed", e);NET_ERR=true;render();}
 }
 
 async function loadInt(){
- try{
-   const apiData = await (await fetch(CFG.URL+"/rest/v1/public_interests?select=*",{headers:H()})).json();
-   INT = Array.isArray(apiData) && apiData.length ? apiData.concat(SEED_INTERESTS) : SEED_INTERESTS.concat(ls("demo_interests"));
- }catch(e){INT = SEED_INTERESTS.concat(ls("demo_interests"));}
+ if(DEMO){INT=SEED_INTERESTS.concat(ls("demo_interests"));render();return;}
+ try{const apiData=await (await fetch(CFG.URL+"/rest/v1/public_interests?select=*",{headers:H()})).json();INT=Array.isArray(apiData)?apiData:[];}catch(e){}
  render();
 }
 
@@ -354,7 +364,8 @@ async function send(table,row){
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const normPhone=s=>{s=s.replace(/[\s.\-()]/g,"");if(s.startsWith("00"))s="+"+s.slice(2);if(s[0]==="0")s="+212"+s.slice(1);else if(s.startsWith("212"))s="+"+s;return s;};
 const TAGS=["student","work","quiet","social","nosmoke","clean"];
-const canShare=x=>x.rooms>=2&&(x.c==="apt"||x.c==="share")&&x.for.some(w=>w!=="family");
+const canShare=x=>x.c!=="studio"&&x.for.some(w=>w!=="family");
+const cntTxt=(f,c)=>(c>1&&f<c)?`${f}/${c}`:`${f}${c>1?" 🎉":""}`;
 const people=id=>INT.filter(i=>i.listing_id===id),cnt=id=>people(id).length;
 
 const pill = x => {
@@ -363,14 +374,14 @@ const pill = x => {
   const isOneLeft = x.is_almost_full || (x.rooms > 1 && (x.rooms - count === 1));
   let h = "";
   if(isOneLeft) h += `<span class="badge-urgent">${t("oneLeft")}</span>`;
-  h += `<span class="sl">👥 ${count}/${x.rooms}</span>`;
+  h += `<span class="sl">👥 ${cntTxt(count,x.rooms)}</span>`;
   return h;
 };
 
 const coBtn=x=>{
   if(!canShare(x)) return "";
   const count = Math.max(x.interested_count || 0, cnt(x.id));
-  return `<button class="co" id="co">👥 ${count}/${x.rooms} · ${t("coCta").replace("{c}", count)}</button>`;
+  return `<button class="co" id="co">👥 ${cntTxt(count,x.rooms)} · ${t("coCta").replace("{c}", count)}</button>`;
 };
 
 const mobile=()=>matchMedia("(max-width:760px)").matches;
@@ -402,15 +413,15 @@ map.on("click",()=>{st.active=null;$("pop").classList.remove("show");showHelp(fa
 
 const base=x=>(!st.zones.size||st.zones.has(x.z.id))&&x.price<=st.max&&(!st.who||st.who==="all"||x.for.includes(st.who))&&(st.fur==="any"||x.f.includes("furnished")===(st.fur==="yes"))&&(st.adv==="any"||(x.adv>0)===(st.adv==="yes"));
 
-const head=x=>`<div class="row" style="--c:${CATS[x.c].color}"><div class="th">${CATS[x.c].e}<span class="au">${AU(x.for)}</span></div><div class="tx"><div class="pr">${fmt(x.price)} ${t("mad")} <span>${x.c==="share"?(R()?"/ غرفة":"/ chambre"):t("mo")}</span></div><div class="tt">${L2(x.t)}</div><div class="wh">${zn(x.z)} · ${t("s_"+x.c)} · ${advTxt(x)}</div>`;
+const head=x=>`<div class="row" style="--c:${CATS[x.c].color}"><div class="th${x.photos&&x.photos[0]?" ph":""}"${x.photos&&x.photos[0]?` style="background-image:url('${x.photos[0]}')"`:""}>${x.photos&&x.photos[0]?"":CATS[x.c].e}<span class="au">${AU(x.for)}</span></div><div class="tx"><div class="pr">${fmt(x.price)} ${t("mad")} <span>${x.c==="share"?(R()?"/ غرفة":"/ chambre"):t("mo")}</span></div><div class="tt">${esc(L2(x.t))}</div><div class="wh">${zn(x.z)} · ${t("s_"+x.c)} · ${advTxt(x)}</div>`;
 const row=x=>`<div class="it ${st.active===x.id?"act2":""}" style="--c:${CATS[x.c].color}" data-id="${x.id}">${head(x)}<div class="ic">${pill(x)}${x.f.slice(0,3).map(f=>FEATS[f][0]).join(" ")}</div></div></div></div>`;
 
 function mini(x){
  const count = Math.max(x.interested_count || 0, cnt(x.id));
- const msg=encodeURIComponent((R()?"مرحبا، أريد حجز غرفة في: ":"Bonjour, je souhaite réserver une chambre dans : ")+`${L2(x.t)} (${fmt(x.price)} MAD, #${x.id})`+(x.c==="share"?(R()?". ابحثوا لي عن الشريك الثاني.":". Trouvez-moi le 2ème colocataire."):""));
+ const msg=encodeURIComponent((R()?"مرحبا، أريد حجز غرفة في: ":"Bonjour, je souhaite réserver une chambre dans : ")+`${L2(x.t)} (${fmt(x.price)} MAD, #${x.id})`+(canShare(x)?(R()?". ابحثوا لي عن شريك سكن.":". Trouvez-moi un(e) colocataire."):""));
  return head(x)+`</div></div><div class="ic2">${pill(x)} ${x.f.map(f=>`<span title="${fl(f)}">${FEATS[f][0]}</span>`).join("")}<button class="link" id="md">${t("details")}</button></div>
- <div class="det">${x.f.map(f=>`<span>${FEATS[f][0]} ${fl(f)}</span>`).join("")}<span>🙋 ${AU(x.for,1)}</span><p>${L2(x.n)}</p></div>
- ${coBtn(x)}<div class="macts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">💬 WhatsApp</a><a class="btn dir" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lng}">${t("dir")}</a><button class="btn x" id="mx">${t("close")}</button></div>`;
+ <div class="det">${x.f.map(f=>`<span>${FEATS[f][0]} ${fl(f)}</span>`).join("")}<span>🙋 ${AU(x.for,1)}</span><p>${esc(L2(x.n))}</p></div>
+ ${coBtn(x)}<div class="macts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">💬 WhatsApp</a><button class="btn x" id="mx">${t("close")}</button></div>`;
 }
 
 function render(fit){
@@ -444,7 +455,7 @@ function render(fit){
   L.marker([x.lat,x.lng],{title:`${t("s_"+x.c)} · ${fmt(x.price)} MAD`,zIndexOffset:a?1000:0,icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="pin ${a?"big":""}" style="--c:${c.color}"><b>${c.e}</b><span class="p">${fmt(x.price)}</span></div>`})})
    .on("click",e=>{L.DomEvent.stopPropagation(e);pick(x.id);}).addTo(pinL);});
  
- const emptyHtml = `<div class="empty">${t("empty")}<br><button class="gotit" style="width:auto;margin-top:10px;padding:6px 14px" id="clr-who">${t("showAllBtn")}</button></div>`;
+ const emptyHtml = `<div class="empty">${NET_ERR?t("eNet"):t("empty")}<br><button class="gotit" style="width:auto;margin-top:10px;padding:6px 14px" id="clr-who">${t("showAllBtn")}</button></div>`;
  $("list").innerHTML=(n?list.map(row).join(""):emptyHtml)+`<button class="cta" id="sub">🏠 ${t("subLink")}</button>`;
  const a=LISTINGS.find(x=>x.id===st.active);
  if(a)$("mini").innerHTML=mini(a);
@@ -461,22 +472,22 @@ function pick(id){
   if(e){const r=e.getBoundingClientRect(),q=pn2.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom)pn2.scrollTop+=r.top-q.top-70;}}
 }
 
-function modal(step){
+function modal(step,dismiss){
  $("mod").innerHTML=step==="lang"?`<div class="mbox"><h2>Langue · اللغة</h2><p>Choisissez votre langue<br>اختر لغتك المفضلة</p><button class="opt" data-l="fr"><span>FR</span>Français</button><button class="opt" data-l="ar"><span>ع</span>العربية</button></div>`
- :`<div class="mbox"><h2>${t("whoQ")}</h2><p>${t("whoS")}</p>${[["boy","👦"],["girl","👧"],["family","👨‍👩‍👧"]].map(o=>`<button class="opt" data-w="${o[0]}"><span>${o[1]}</span><div>${t(o[0])}<small>${t(o[0]+"D")}</small></div></button>`).join("")}<button class="link skip" data-w="all">${t("all")}</button></div>`;
- $("mod").dataset.dis="0";$("mod").classList.add("show");
+ :`<div class="mbox">${dismiss?`<button class="ib sm cx" data-close aria-label="${t("close")}">✕</button>`:""}<h2>${t("whoQ")}</h2><p>${t("whoS")}</p>${[["boy","👦"],["girl","👧"],["family","👨‍👩‍👧"]].map(o=>`<button class="opt" data-w="${o[0]}"><span>${o[1]}</span><div>${t(o[0])}<small>${t(o[0]+"D")}</small></div></button>`).join("")}<button class="link skip" data-w="all">${t("all")}</button></div>`;
+ $("mod").dataset.dis=dismiss?"1":"0";$("mod").classList.add("show");
 }
 
 function dlg(step,x,k){
  cur=x||cur;const m=$("mod"),X=`<button class="ib sm cx" data-close aria-label="${t("close")}">✕</button>`;
  if(step==="co"){
   const ps=people(x.id),f=Math.max(x.interested_count||0, ps.length),c=x.rooms,per=fmt(x.price);
-  m.innerHTML=`<div class="mbox wide">${X}<h2>👥 ${esc(L2(x.t))}</h2><p style="font-weight:700;color:var(--acc)">${t("coShare").replace("{p}",per).replace("{c}",c)}</p>
-  <div class="prog"><i style="width:${Math.min(100,f/c*100)}%"></i></div><small style="font-weight:700">${R()?`${f}/${c} مهتمين حالياً`:`${f}/${c} personnes intéressées`}</small>
-  ${(c-f===1)?`<div style="margin:6px 0" class="badge-urgent">${t("oneLeft")}</div>`:''}
+  m.innerHTML=`<div class="mbox wide">${X}<h2>👥 ${esc(L2(x.t))}</h2>${(x.photos&&x.photos.length)?`<div class="strip">${x.photos.map(u=>`<img src="${u}" loading="lazy" alt="" referrerpolicy="no-referrer">`).join("")}</div>`:""}<p style="font-weight:700;color:var(--acc)">${t("coShare").replace("{p}",per).replace("{c}",c)}</p>
+  <div class="prog"><i style="width:${Math.min(100,f/c*100)}%"></i></div><small style="font-weight:700">${R()?`${cntTxt(f,c)} مهتمين حالياً`:`${cntTxt(f,c)} personne${f>1?"s":""} intéressée${f>1?"s":""}`}</small>
+  ${(c-f===1&&f>=1)?`<div style="margin:6px 0" class="badge-urgent">${t("oneLeft")}</div>`:''}
   <div class="how-box">💡 <b>${R()?"كيف تبدأ؟":"Comment ça marche ?"}</b><br>${t("coNext")}</div>
   <h3>${t("coWho")}</h3>${ps.length?ps.map(p=>`<div class="pp"><b>${p.gender==="girl"?"👧":"👦"} ${esc(p.first_name)}</b><div>${(p.tags||[]).filter(k=>TAGS.includes(k)).map(k=>`<span class="tg">${t("tg_"+k)}</span>`).join("")}</div><div class="bio">${esc(p.bio)}</div></div>`).join(""):`<div class="pp">${t("coNone")}</div>`}
-  ${f>=c?`<div class="pp ok">${t("coFull")}</div>`:`<button class="gotit" data-join>${t("coJoin")}</button>`}</div>`;
+  ${(f>=c&&c>1)?`<div class="pp ok">${t("coFull")}<br><small>${t("coMore")}</small></div>`:""}<button class="gotit" data-join>${(f>=c&&c>1)?t("coWait"):t("coJoin")}</button></div>`;
  }else if(step==="form"||step==="sub"){
   const sub=step==="sub";st.fg=(st.who==="boy"||st.who==="girl")?st.who:null;
   m.innerHTML=`<div class="mbox wide">${X}<h2>${sub?t("subLink"):t("coJoin")}</h2>${DEMO?`<p class="demo">${t("demo")}</p>`:""}
@@ -487,9 +498,10 @@ function dlg(step,x,k){
   <label>${t("fTags")}</label><div>${TAGS.map(k=>`<button type="button" class="tg tb" data-tag="${k}">${t("tg_"+k)}</button>`).join("")}</div>
   <label>${sub?t("subDesc"):t("fBio")}<textarea id="f_bio" maxlength="140" rows="2" placeholder="${R()?"مثال: طالب أو موظف، أبحث عن سكن هادئ...":"Ex: 24 ans, salarié IT, calme et sérieux..."}"></textarea></label>
   ${!sub?`<label class="chk" style="margin-top:8px;background:#f0fdf4;padding:8px 9px;border-radius:9px;border:1px solid #bbf7d0"><input type="checkbox" id="f_alt" checked><span style="color:#166534;font-size:11.5px;line-height:1.3">📲 <b>${R()?"تنبيهات الفرص السريعة:":"Alertes Express WhatsApp :"}</b> ${R()?"إذا توفرت شقة أخرى بقي فيها مقعد واحد، اقترحوها علي لأستأجر أسرع.":"Si un autre logement n'attend plus qu'une personne, prévenez-moi pour louer plus vite."}</span></label>`:''}
-  <label class="chk" style="margin-top:8px"><input type="checkbox" id="f_ok" checked><span>${t("consent")}</span></label><div class="err" id="ferr"></div>
+  <label class="chk" style="margin-top:8px"><input type="checkbox" id="f_ok"><span>${t("consent")}</span></label><div class="err" id="ferr"></div>
   <button class="gotit" data-send data-sub="${sub?1:0}">${t("send")}</button>${sub?"":`<button class="link skip" data-back>${t("back")}</button>`}</div>`;
   m.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",st.fg===b.dataset.v));
+  const s1=sess();if(s1&&$("f_phone"))$("f_phone").value="0"+s1.phone.slice(4);
  }else m.innerHTML=`<div class="mbox wide">${X}<h2>🎉</h2><p>${t(k)}</p><button class="gotit" data-close>${t("gotit")}</button></div>`;
  m.dataset.dis="1";m.classList.add("show");
 }
@@ -497,7 +509,10 @@ function dlg(step,x,k){
 async function submit(){
  const v=id=>($(id)||{}).value||"",btn=document.querySelector("[data-send]"),sub=btn.dataset.sub==="1",err=k=>{$("ferr").textContent=t(k);};
  const name=v("f_name").trim(),ph=normPhone(v("f_phone")),bio=v("f_bio").trim(),tags=[...document.querySelectorAll(".tb.on")].map(b=>b.dataset.tag);
- if(name.length<2)return err("eName");
+ const nd=z=>z.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+    const BAD=/(\d[^A-Za-z\u0600-\u06FF\d]{0,3}){7,}|@|https?:|www\.|wa\.me|t\.me|\.(com|ma|net)\b|instagram|\binsta\b|\bsnap(chat)?\b|whatsapp|watsap|telegram|tiktok|facebook|\bfb\b/i;
+    if(name.length<2||/\d/.test(nd(name))||BAD.test(nd(name)))return err("eName");
+    if(!sub&&BAD.test(nd(bio)))return err("eBad");
  if(!/^\+212[5-7]\d{8}$/.test(ph))return err("ePhone");
  if(!st.fg)return err("eGender");
  if(!sub&&!cur.for.includes(st.fg))return err("eFit");
@@ -505,29 +520,63 @@ async function submit(){
  let table,row;
  if(sub){
    const rent=+v("s_rent"),rooms=+v("s_rooms");if(!(rent>0)||!(rooms>=2))return err("eSub");
-   table="submissions";row={first_name:name,phone:ph,gender:st.fg,zone:v("s_area"),rent,rooms,tags,description:bio};
+   table="submissions";row={first_name:name,phone:ph,gender:st.fg,zone:v("s_area"),rent,rooms,tags,description:bio,terms_accepted:true};
  }else{
    table="interests";
    const altOpt = $("f_alt") ? $("f_alt").checked : true;
-   row={listing_id:cur.id,first_name:name,phone:ph,gender:st.fg,tags,bio,opt_in_alternatives:altOpt};
+   row={listing_id:cur.id,first_name:name,phone:ph,gender:st.fg,tags,bio,opt_in_alternatives:altOpt,terms_accepted:true};
  }
  btn.disabled=true;err("send");
  try{
    await send(table,row);
    if(!sub){await loadInt();await loadListings();}
-   dlg("ok",null,sub?"subOk":"okJoin");
+   const s0=!sub&&sess();
+   if(s0&&s0.phone===ph){try{await fnPost("session",{action:"claim",token:s0.token,listing_id:cur.id});}catch(e){}dlg("ok",null,"okJoin");}
+   else if(!sub){st.vph=ph;verStep();}
+   else dlg("ok",null,"subOk");
  }catch(e){
    btn.disabled=false;
    err(e.message==="dup"?"eDup":"eNet");
  }
 }
 
+const VT=(fr,ar)=>R()?ar:fr;
+const me$=()=>{const b=$("me");if(b)b.style.display=sess()?"":"none";};
+function verStep(){
+ const m=$("mod"),X=`<button class="ib sm cx" data-close aria-label="${t("close")}">✕</button>`;
+ const txt=encodeURIComponent(VT("Bonjour, mon code de vérification AlloCollo","مرحبا، رمز التحقق الخاص بي AlloCollo"));
+ m.innerHTML=`<div class="mbox wide">${X}<h2>${VT("Confirmez votre numéro","أكّد رقمك")}</h2><p>${VT("Envoyez le message prérempli sur WhatsApp, puis saisissez ici le code reçu (valable 10 min).","أرسل الرسالة الجاهزة على واتساب ثم أدخل هنا الرمز الذي ستتلقاه (صالح 10 دقائق).")}</p><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${OTP_WA}?text=${txt}">💬 ${VT("Recevoir mon code","احصل على الرمز")}</a><label style="margin-top:10px">${VT("Code à 6 chiffres","الرمز المكون من 6 أرقام")}<input id="v_code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456"></label><div class="err" id="verr"></div><button class="gotit" data-vcheck>${VT("Valider","تأكيد")}</button><button class="link skip" data-close>${VT("Plus tard","لاحقا")}</button></div>`;
+ m.dataset.dis="1";m.classList.add("show");
+}
+async function checkCode(){
+ const b=document.querySelector("[data-vcheck]"),code=(($("v_code")||{}).value||"").replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).trim();
+ if(!/^\d{6}$/.test(code)){$("verr").textContent=VT("Entrez les 6 chiffres.","أدخل الأرقام الستة.");return;}
+ b.disabled=true;$("verr").textContent="…";
+ try{
+  const r=await fnPost("verify-otp",{phone:st.vph,code});
+  if(!r.ok){b.disabled=false;$("verr").textContent=r.error==="too_many_attempts"?VT("Trop d'essais. Demandez un nouveau code.","محاولات كثيرة. اطلب رمزا جديدا."):VT("Code invalide ou expiré.","الرمز غير صحيح أو منتهي.");return;}
+  try{localStorage.setItem("ac_sess",JSON.stringify({token:r.token,phone:st.vph,exp:Date.now()+90*864e5}));}catch(e){}
+  me$();dlg("ok",null,"okVer");
+ }catch(e){b.disabled=false;$("verr").textContent=t("eNet");}
+}
+async function showMe(){
+ const s=sess();if(!s){me$();return;}
+ const m=$("mod"),X=`<button class="ib sm cx" data-close aria-label="${t("close")}">✕</button>`,head=`${X}<h2>👤 ${VT("Mes demandes","طلباتي")}</h2>`;
+ m.innerHTML=`<div class="mbox wide">${head}<p>…</p></div>`;m.dataset.dis="1";m.classList.add("show");
+ let r;try{r=await fnPost("session",{action:"me",token:s.token});}catch(e){r={ok:false};}
+ if(!r.ok){if(r.error==="invalid_session"){try{localStorage.removeItem("ac_sess");}catch(e){}me$();m.classList.remove("show");}else m.querySelector("p").textContent=t("eNet");return;}
+ const SL={waiting:["⏳ En attente de colocataires","⏳ في انتظار الشركاء"],matched:["👥 Groupe complet : on vous écrit sur WhatsApp","👥 المجموعة مكتملة: سنراسلك على واتساب"],confirmed:["✅ Confirmé","✅ مؤكد"],cancelled:["❌ Annulé","❌ ملغى"]};
+ const rows=(r.items||[]).map(i=>{const x=LISTINGS.find(l=>l.id===i.listing_id);return `<div class="pp"><b>${x?esc(L2(x.t)):"#"+i.listing_id}</b><div>${(SL[i.status]||SL.waiting)[R()?1:0]}${i.verified?"":" · ⚠️ "+VT("numéro à vérifier","الرقم غير متحقق منه")}</div></div>`;}).join("");
+ m.innerHTML=`<div class="mbox wide">${head}${rows||`<div class="pp">${VT("Aucune demande pour le moment.","لا توجد طلبات حاليا.")}</div>`}<button class="link skip" data-logout>${VT("Se déconnecter de cet appareil","تسجيل الخروج من هذا الجهاز")}</button></div>`;
+}
+async function logout(){const s=sess();try{if(s)await fnPost("session",{action:"logout",token:s.token});}catch(e){}try{localStorage.removeItem("ac_sess");}catch(e){}me$();$("mod").classList.remove("show");}
+
 function setLang(l){
  st.lang=l;document.documentElement.lang=l;document.documentElement.dir=R()?"rtl":"ltr";
  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
  $("lg").textContent=R()?"FR":"ع";
  $("help-content").innerHTML=`<h2>${t("hTitle")}</h2><p><b>1.</b> ${t("h1")}</p><p><b>2.</b> ${t("h2")}</p><div class="lg">${Object.entries(CATS).map(([k,c])=>`<div style="--c:${c.color}"><b>${c.e}</b><span><strong>${t("c_"+k)}</strong>${L2(D["d_"+k])}</span></div>`).join("")}</div><p><b>3.</b> ${t("h3")}</p><button class="gotit" id="gi">${t("gotit")}</button>`;
- labels();render();
+ labels();render();me$();
 }
 
 const swap=fn=>{const a=$("app");a.classList.add("fade");setTimeout(()=>{fn();a.classList.remove("fade");},180);};
@@ -545,8 +594,8 @@ document.addEventListener("click",e=>{
   render(x[0]==="z");}
  if(T.closest("[data-clr]"))clearAll();
  if(it)pick(+it.dataset.id);
- if(T.id==="chg")modal("who");
- if(T.id==="clr-who"){st.who="all";render();}
+ if(T.id==="chg")modal("who",true);
+ if(T.id==="clr-who"){st.who="all";clearAll();}
  if(T.id==="mx"){st.active=null;render();}
  if(T.id==="md")$("mini").classList.toggle("full");
  if(T.id==="co")dlg("co",LISTINGS.find(i=>i.id===st.active));
@@ -565,9 +614,12 @@ $("mod").onclick=e=>{
  if(T.closest("[data-back]"))dlg("co",cur);
  if(g)g.classList.toggle("on");
  if(T.closest("[data-send]"))submit();
+ if(T.closest("[data-vcheck]"))checkCode();
+ if(T.closest("[data-logout]"))logout();
 };
 
 $("lg").onclick=()=>swap(()=>setLang(R()?"fr":"ar"));
+$("me").onclick=showMe;
 $("hb").onclick=()=>showHelp(!$("help").classList.contains("show"));
 $("fb").onclick=()=>$("pop").classList.toggle("show");
 $("lb").onclick=()=>{st.side=!st.side;if(st.side&&mobile()){showHelp(false);st.active=null;}render();};
