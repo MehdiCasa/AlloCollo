@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa Coloc · Locations & Colocation Casablanca</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
+<style>
+:root{--ink:#1c2a30;--mut:#6b7b83;--bg:#f2f4f5;--card:#fff;--line:#e3e8ea;--acc:#0f5e6b;--urg:#dc2626}
+@media (prefers-color-scheme:dark){:root{--ink:#e9eff1;--mut:#97a8b0;--bg:#12191d;--card:#1b262c;--line:#2b3b44;--acc:#4fb3c4;--urg:#ef4444}}
+*{box-sizing:border-box}
+html,body{height:100%;height:100dvh;margin:0;overflow:hidden;overscroll-behavior:none;font:14.5px/1.35 Figtree,"Noto Sans Arabic",system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button{font-family:inherit;color:inherit;cursor:pointer}
+#app{position:absolute;inset:0;width:100%;height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0);transition:opacity .18s;overflow:hidden}
+#app.fade{opacity:0}
+header{position:relative;z-index:1200;flex:none;background:var(--card);border-bottom:1px solid var(--line);padding:6px 10px}
+.top{display:flex;align-items:center;gap:6px}
+h1{font-size:15px;font-weight:700;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:12.5px;padding:0}
+.ib.sm{width:36px;height:36px;font-size:11px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:6px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar,.act::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:5px 11px;font-size:12.5px;font-weight:500}
+.chip em{font-style:normal;color:var(--mut);font-size:11px}
+.chip.on{background:var(--c);border-color:var(--c);color:#fff;font-weight:700}.chip.on em{color:#ffffffcc}
+.chip[data-k=all].on,.chip[data-k=all].on em{color:var(--card)}
+.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding-top:6px}
+.aud{display:flex;align-items:center;gap:4px;min-width:0;font-size:12px;color:var(--mut)}
+.aud b{color:var(--ink)}.aud .seg{margin:0;flex:none}.aud .seg button{padding:4px 8px;font-size:11.5px}
+.acts2{display:flex;gap:6px}
+.fbtn{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 10px;font-weight:600;font-size:12px;white-space:nowrap}
+.fbtn.has{border-color:var(--acc);color:var(--acc)}
+.fbtn i{font-style:normal;background:var(--acc);color:var(--card);border-radius:99px;font-size:10px;padding:0 5px;margin-inline-start:4px}
+.fbtn.dark.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.pulse{animation:pl .5s}@keyframes pl{50%{transform:scale(1.1)}}
+.act{display:none;gap:4px;align-items:center;overflow-x:auto;white-space:nowrap;padding-top:6px;scrollbar-width:none}
+.act.show{display:flex}
+.tag{flex:none;background:var(--acc);color:var(--card);border:0;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:600}
+.act .link{flex:none;border:1px solid var(--acc);border-radius:99px;padding:2px 9px;font-size:11px}
+.pop{display:none;position:absolute;inset-inline-end:10px;top:100%;margin-top:4px;width:280px;max-width:calc(100% - 20px);max-height:70vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 12px 32px #0003}
+.pop.show{display:block}
+.pop label{display:block;font-size:12px;font-weight:600;margin-bottom:4px}.pop .g{margin-top:10px}
+.pop input[type=range]{width:100%;accent-color:var(--acc)}
+.pf{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px}.pf .gotit{width:auto;padding:6px 14px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:2px 0 4px}
+.seg button{flex:1;border:0;border-inline-end:1px solid var(--line);background:none;padding:5px 4px;font-size:12px;font-weight:500}
+.seg button:last-child{border:0}.seg button.on{background:var(--acc);color:var(--card);font-weight:600}
+.link{border:0;background:none;color:var(--acc);font-weight:600;font-size:12.5px;padding:0}
+main{flex:1;min-height:0;display:flex;position:relative;--sw:clamp(290px,24vw,370px)}
+#mapw{flex:1;min-width:0;position:relative}
+#map{position:absolute;inset:0;direction:ltr}
+#panel{width:var(--sw);flex:none;overflow:hidden auto;overscroll-behavior:contain;background:var(--bg);border-inline-start:1px solid var(--line);transition:width .3s ease,transform .28s ease}
+main.closed #panel{width:0;border:0}
+.in{width:var(--sw);padding:0 10px 18px}
+.ph2{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;justify-content:space-between;align-items:flex-start;gap:6px;padding:10px 0 8px}
+.ph2 b{display:block;font-size:15px}.ph2 small{color:var(--mut);font-size:12px}
+#bd{display:none}
+.it{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer;transition:box-shadow .2s,border-color .2s}
+.it:hover{border-color:var(--c)}.it.act2{border-color:var(--c);box-shadow:0 0 0 1px var(--c)}
+.row{display:flex;gap:10px;padding:8px}
+.th{position:relative;display:grid;place-items:center;font-size:30px;flex:none;width:76px;height:76px;border-radius:10px;background:var(--c);background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.th.ph{background-size:cover!important;background-position:center!important}
+   .strip{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;margin:8px 0;-webkit-overflow-scrolling:touch}
+   .strip img{flex:none;width:86%;max-width:340px;height:170px;object-fit:cover;border-radius:10px;scroll-snap-align:center;background:var(--line)}
+   .au{position:absolute;inset-inline-start:3px;bottom:3px;background:#fff;color:#1c2a30;font:700 9.5px Figtree,"Noto Sans Arabic",sans-serif;border-radius:5px;padding:1px 5px}
+.tx{min-width:0;flex:1}
+.pr{font-size:15px;font-weight:700}.pr span{font-size:11px;font-weight:400;color:var(--mut)}
+.tt{font-weight:600;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wh{font-size:11.5px;color:var(--mut)}
+.ic{margin-top:4px;font-size:13px;display:flex;align-items:center;flex-wrap:wrap;gap:3px}
+.empty{text-align:center;color:var(--mut);padding:24px 12px}
+#mini{position:absolute;bottom:12px;inset-inline-start:12px;width:310px;max-width:calc(100% - 24px);z-index:1000;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 10px 30px #0004;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .22s,transform .22s}
+#mini.show{opacity:1;transform:none;pointer-events:auto}
+#mini .row{padding:0}#mini .th{width:50px;height:50px;font-size:24px}
+#mini .au{font-size:8.5px;padding:0 3px}#mini .pr{font-size:14.5px}
+.ic2{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin:6px 0;font-size:13px}.ic2 .link{margin-inline-start:auto}
+.det{display:none;flex-wrap:wrap;gap:4px 8px;font-size:12px;margin-bottom:6px;max-height:95px;overflow:auto}.full .det{display:flex}
+.det p{margin:2px 0 0;width:100%;color:var(--mut)}
+.macts{display:flex;gap:5px;align-items:center;margin-top:6px}
+.btn{text-decoration:none;border-radius:8px;padding:6px 9px;font-size:12px;font-weight:600;border:1px solid var(--line);background:none;display:inline-flex;align-items:center;gap:4px}
+.wa{background:#1f8f4e;color:#fff;border-color:#1f8f4e}.dir{color:var(--ink)}.x{margin-inline-start:auto;padding:6px 10px}
+.zl{font:600 10.5px Figtree,"Noto Sans Arabic",sans-serif;color:#124650;text-shadow:0 0 3px #fff,0 0 3px #fff;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none}
+.nolab .zl{display:none}
+.help{display:none;position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(94%,360px);max-height:calc(100% - 20px);overflow-y:auto;-webkit-overflow-scrolling:touch;z-index:1100;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 14px 40px #0006}
+.help.show{display:block}
+.help h2{font-size:14.5px;margin:0 0 8px;padding-inline-end:26px}
+.help p{margin:0 0 6px;font-size:12.5px;color:var(--mut)}.help p b{color:var(--ink)}
+.help .cx-help{position:absolute;top:8px;inset-inline-end:8px}
+.lg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0 10px}
+.lg div{display:flex;gap:6px;align-items:flex-start;font-size:11px;color:var(--mut);line-height:1.25}
+.lg b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--c);display:grid;place-items:center;font-size:12px}
+.lg strong{display:block;color:var(--ink);font-size:11.5px}
+.gotit{width:100%;border:0;border-radius:9px;background:var(--acc);color:var(--card);padding:9px;font-weight:600;font-size:13.5px}
+.mod{position:fixed;inset:0;z-index:3000;background:#000a;display:none;align-items:center;justify-content:center;padding:12px}
+.mod.show{display:flex}
+.mbox{background:var(--card);border-radius:18px;padding:20px 16px 12px;width:min(100%,380px);box-shadow:0 20px 60px #0006;animation:up .25s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}}
+.mbox h2{margin:0 0 4px;font-size:18px}.mbox p{margin:0 0 14px;color:var(--mut);font-size:13px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:15px;font-weight:600}
+.opt:hover,.opt:active{border-color:var(--acc);background:var(--bg)}
+.opt>span{font-size:24px;min-width:30px;text-align:center}.opt small{display:block;font-weight:400;font-size:11.5px;color:var(--mut)}
+.skip{display:block;margin:6px auto 0}
+.leaflet-container{font-family:inherit}
+.sl{margin-inline-start:4px;font:600 11px Figtree,"Noto Sans Arabic",sans-serif;background:#d6455d1a;color:#d6455d;border-radius:99px;padding:1px 7px}
+.badge-urgent{display:inline-flex;align-items:center;gap:2px;background:#fee2e2;color:#b91c1c;border:1px solid #f87171;border-radius:99px;padding:1px 6px;font-size:10.5px;font-weight:700;animation:pulse-border 1.8s infinite}
+@keyframes pulse-border{0%{box-shadow:0 0 0 0 rgba(220,38,38,.45)}70%{box-shadow:0 0 0 4px rgba(220,38,38,0)}100%{box-shadow:0 0 0 0 rgba(220,38,38,0)}}
+.co{display:block;width:100%;margin:5px 0 6px;padding:8px;border:1px solid #d6455d;color:#d6455d;background:#d6455d14;border-radius:9px;font-weight:700;font-size:12.5px;text-align:center}
+.cta{display:block;width:100%;margin:6px 0 12px;padding:10px;border:1px dashed var(--line);border-radius:12px;background:none;color:var(--mut);font-size:12px;text-align:center}
+.mbox{position:relative}
+   .mbox.wide{width:min(100%,440px);max-height:86vh;overflow:auto;position:relative}
+.cx{position:absolute;top:10px;inset-inline-end:10px}
+.mbox h3{font-size:13px;margin:12px 0 0}
+.mbox label{display:block;font-size:12px;font-weight:600;margin-top:10px}
+.mbox input:not([type=checkbox]),.mbox textarea,.mbox select{display:block;width:100%;margin-top:3px;padding:8px 9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:13px}
+.mbox .chk{display:flex;gap:7px;font-weight:400;font-size:12px;color:var(--mut);align-items:flex-start}
+.prog{height:7px;border-radius:8px;background:var(--line);overflow:hidden;margin:8px 0 3px}.prog i{display:block;height:100%;background:#d6455d;transition:width .3s}
+.pp{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0;font-size:12.5px}.pp.ok{border-color:#1f8f4e;color:#1f8f4e;font-weight:600}.bio{color:var(--mut);margin-top:3px;font-size:12px}
+.tg{display:inline-block;font-size:11px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;margin:3px 3px 0 0}
+.tb{cursor:pointer}.tb.on{background:var(--acc);color:var(--card);border-color:var(--acc)}
+.err{color:#d6455d;font-size:12px;min-height:16px;margin:6px 0}
+.how-box{margin:8px 0;padding:8px 10px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;line-height:1.35}
+@media (max-width:760px){
+ #panel,main.closed #panel{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(88%,340px);z-index:900;border:0;box-shadow:-8px 0 30px #0005}
+ main.closed #panel{transform:translateX(108%);box-shadow:none}
+ [dir=rtl] main.closed #panel{transform:translateX(-108%)}
+ .in{width:100%}
+ #bd{display:block;position:absolute;inset:0;z-index:880;background:#0007;opacity:0;pointer-events:none;transition:opacity .28s}
+ main:not(.closed) #bd{opacity:1;pointer-events:auto}
+ #mini{inset-inline:10px;width:auto;max-width:none;bottom:calc(10px + env(safe-area-inset-bottom,0))}
+ .lbl{display:none}
+}
+
+/* ===== Locate me + address search ===== */
+.locb{position:absolute;top:10px;right:10px;z-index:1050;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 13px;font-weight:700;font-size:13px;box-shadow:0 4px 14px #0003}
+.locb.on{border-color:var(--acc);color:var(--acc)}
+.locb i{font-style:normal;background:var(--acc);color:var(--card);border-radius:99px;font-size:10.5px;padding:0 6px}
+.locp{display:none;position:absolute;top:56px;right:10px;z-index:1050;width:min(360px,calc(100% - 20px));max-height:calc(100% - 70px);overflow:auto;-webkit-overflow-scrolling:touch;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 14px 40px #0006}
+.locp.show{display:block}
+.locp h2{font-size:14.5px;margin:0 0 4px;padding-inline-end:34px}
+.cx-loc{position:absolute;top:8px;inset-inline-end:8px}
+.lr{display:flex;align-items:center;gap:8px;margin-top:8px}
+.le{flex:none;width:26px;text-align:center;font-size:18px}
+.lw{flex:1;display:flex;gap:6px;min-width:0}
+.locp input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.locgo{flex:1;border:0;background:var(--acc);color:var(--card);border-radius:10px;padding:10px;font-weight:700;font-size:14px}
+.locgo.busy{opacity:.55}
+.lm{font-size:12px;color:var(--mut);margin:8px 0 0}
+.lm:empty{display:none}
+.sug{margin-inline-start:34px}
+.sg{display:block;width:100%;text-align:start;border:0;border-bottom:1px solid var(--line);background:none;padding:8px 4px;font-size:13px}
+.sg b{display:block;font-weight:600}.sg small{color:var(--mut);font-size:11.5px}
+.sg.osm{color:var(--acc);font-weight:600;font-size:12.5px}
+.lh{font-size:11px;color:var(--mut);margin:10px 0 0;line-height:1.35}
+.pt{--c:#000;transform:translate(-50%,-50%)}
+.pt.me{width:16px;height:16px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c),0 2px 8px #0006;animation:mepl 2s infinite}
+@keyframes mepl{0%{box-shadow:0 0 0 2px var(--c),0 0 0 2px #2563eb88}70%{box-shadow:0 0 0 2px var(--c),0 0 0 14px #2563eb00}100%{box-shadow:0 0 0 2px var(--c),0 0 0 2px #2563eb00}}
+.pt b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--c);border:2.5px solid #fff;font-size:15px;box-shadow:0 2px 8px #0006}
+.dtip{background:var(--card);color:var(--ink);border:1px solid var(--line);font:700 11px Figtree,"Noto Sans Arabic",sans-serif;padding:1px 6px;box-shadow:none}
+.dtip:before{display:none}
+.dch{display:flex;flex-wrap:wrap;gap:2px 10px;font-weight:600;color:var(--ink)}
+.srt{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:11.5px;color:var(--mut)}
+.srt:empty{display:none}
+.sc{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 9px;font-size:11.5px;font-weight:600}
+.sc.on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+@media (max-width:760px){main:not(.closed) #mapw .locb{display:none}}
+@media (prefers-reduced-motion:reduce){.pt.me{animation:none}}
+.ar{font-size:12px;display:flex;flex-direction:column;gap:3px;margin:6px 0;max-height:150px;overflow:auto}
+.lc{--c:#555;border:2px solid var(--c);border-radius:99px;background:none;padding:2px 9px;font-size:12px;font-weight:600;margin:3px 4px 0 0}.lc b{color:var(--c)}.lc.bus{border-style:dotted}.lc.tram{border-radius:8px;background:color-mix(in srgb,var(--c) 14%,transparent)}.lc.on{background:var(--c);color:#fff}.lc.on b{color:#fff}
+.leaflet-container.pick{cursor:crosshair!important}
+.ar a{color:var(--acc);font-weight:700;text-decoration:none;margin-inline-start:3px}
+.toast{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);z-index:1300;max-width:86%;background:var(--ink);color:var(--card);padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}.toast.show{opacity:1}
+.qk{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0 0 34px}.qk button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:3px 9px;font-size:11.5px}
+.leaflet-control-layers{font:600 12px Figtree,"Noto Sans Arabic",sans-serif}
+/* ===== Transit dock, line strip & route annotations ===== */
+.tdock{position:absolute;top:10px;left:10px;z-index:1050;display:flex;gap:2px;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--card) 90%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);box-shadow:0 4px 16px #0003}
+.tbtn{--mc:#d4145a;display:flex;align-items:center;gap:6px;border:0;border-radius:99px;background:none;padding:6px 12px 6px 9px;font-size:13px;font-weight:700;color:var(--ink);transition:background .2s,color .2s,transform .12s}
+.tbtn.bus{--mc:#2563eb}
+.tbtn .te{font-size:19px;line-height:1}
+.tbtn .sw{flex:none;color:var(--mc)}
+.tbtn em{font-style:normal;font-size:11px;font-weight:700;line-height:1.5;min-width:18px;text-align:center;padding:0 5px;border-radius:99px;background:var(--bg);color:var(--mut)}
+.tbtn em[hidden]{display:none}
+.tbtn:hover{background:color-mix(in srgb,var(--mc) 12%,transparent)}
+.tbtn:active{transform:scale(.96)}
+.tbtn[aria-pressed=true]{background:var(--mc);color:#fff}
+.tbtn[aria-pressed=true] .sw{color:#fff}
+.tbtn[aria-pressed=true] .sw path{stroke:var(--mc);opacity:.85}
+.tbtn[aria-pressed=true] em{background:#ffffff38;color:#fff}
+.tbtn.ld em{animation:tmpl 1s ease-in-out infinite}
+@keyframes tmpl{50%{opacity:.35}}
+.tbtn:focus-visible,.lchip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tdock.nudge{animation:tdn 1.6s ease-in-out 3}
+@keyframes tdn{0%,100%{box-shadow:0 4px 16px #0003,0 0 0 0 #0f5e6b00}50%{box-shadow:0 4px 16px #0003,0 0 0 7px #0f5e6b55}}
+.tcoach{position:absolute;top:64px;left:14px;z-index:1049;max-width:230px;background:var(--ink);color:var(--card);font-size:12.5px;font-weight:600;line-height:1.3;padding:7px 12px;border-radius:10px;box-shadow:0 6px 18px #0005;opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .25s,transform .25s}
+.tcoach.show{opacity:1;transform:none}
+.tcoach:before{content:"";position:absolute;top:-4px;left:26px;width:9px;height:9px;background:inherit;transform:rotate(45deg);border-radius:2px}
+
+.tstrip{position:absolute;top:64px;left:10px;right:64px;z-index:1040;display:none;align-items:center;gap:6px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.tstrip.show{display:flex}
+.tstrip::-webkit-scrollbar{display:none}
+.lchip{--c:#555;--k:#fff;flex:none;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--c);border-radius:99px;background:var(--card);color:var(--ink);padding:2px;padding-inline-end:10px;font-size:12px;font-weight:700;box-shadow:0 2px 8px #0003;max-width:75vw}
+.lchip i{font-style:normal;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;font-size:12.5px;font-weight:800}
+.lchip.tram i{border-radius:7px;background:var(--c);color:var(--k)}
+.lchip.bus{border-style:dotted}
+.lchip.bus i{border-radius:99px;background:#fff;color:#1c2a30;box-shadow:inset 0 0 0 2px var(--c)}
+.lchip.on{background:var(--c);color:var(--k)}
+.lchip.on small{color:inherit;opacity:.92}
+.lchip.on.tram i{background:var(--k);color:var(--c)}
+.lchip.on.bus i{background:#fff;color:#1c2a30;box-shadow:none}
+.lchip.clr{border-color:var(--ink);border-style:solid;padding:5px 11px;background:var(--ink);color:var(--card)}
+.tstat{flex:none;max-width:min(82vw,460px);line-height:1.25;display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 11px;font-size:12px;font-weight:600;box-shadow:0 2px 8px #0003}
+.tstat button{border:0;background:var(--acc);color:var(--card);border-radius:99px;padding:2px 10px;font-weight:700;font-size:11.5px}
+
+.bs{display:block;width:11px;height:11px;border-radius:3px;background:#fff;border:3px solid var(--c);transform:translate(-50%,-50%);box-shadow:0 1px 3px #0006}
+.bs.e{width:15px;height:15px;border-width:4px}
+.fl{--c:#444;--k:#fff;position:relative;transform:translate(-50%,calc(-100% - 12px));display:inline-block;white-space:nowrap;background:var(--card);color:var(--ink);border:2.5px solid var(--c);border-radius:9px;padding:3px 9px;font:700 12.5px/1.2 Figtree,"Noto Sans Arabic",sans-serif;box-shadow:0 3px 10px #0006;pointer-events:none}
+.fl:after{content:"";position:absolute;left:50%;bottom:-7px;width:9px;height:9px;background:inherit;border-right:2.5px solid var(--c);border-bottom:2.5px solid var(--c);transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0}
+.fl.end{background:var(--c);color:var(--k)}
+.stip{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:7px;font:600 11.5px Figtree,"Noto Sans Arabic",sans-serif;padding:2px 7px;box-shadow:0 2px 8px #0004}
+.stip:before{display:none}
+.lt{background:var(--ink);color:var(--card);border:0;border-radius:8px;font:600 12px Figtree,"Noto Sans Arabic",sans-serif;padding:4px 9px;box-shadow:0 3px 10px #0005}
+.lt:before{display:none}
+
+/* calmer basemap + dimmed network while one line is in focus */
+/* cheap wash-out (one composited opacity) instead of a per-frame colour filter on every tile */
+.leaflet-tile-pane{transition:opacity .35s}
+#map.tm-on:not(.sat){background:#efeee9}
+.tm-on:not(.sat) .leaflet-tile-pane{opacity:.58}
+.leaflet-container.tpick,.leaflet-container.tpick.leaflet-grab{cursor:pointer}
+.leaflet-tram-pane,.leaflet-bus-pane,.leaflet-tlab-pane{transition:opacity .25s}
+.leaflet-tram-pane,.leaflet-bus-pane{will-change:opacity}
+.has-focus .leaflet-tram-pane,.has-focus .leaflet-bus-pane{opacity:.2}
+.has-focus .leaflet-tlab-pane{opacity:.3}
+.tm-on .zl{opacity:.5}
+
+/* map controls */
+.leaflet-top.leaflet-right{top:54px}
+.leaflet-bar a{width:34px;height:34px;line-height:34px;font-size:18px}
+.leaflet-control-scale-line{font:600 10.5px Figtree,sans-serif}
+@media (max-width:760px){main:not(.closed) .tdock,main:not(.closed) .tstrip,main:not(.closed) .tcoach{display:none}}
+/* the side list takes ~300px on desktop, so "narrow" means below ~1040px of window width: compact dock on its own row */
+@media (max-width:1040px){.tbtn .sw{display:none}.tbtn.lmb .tl,.tbtn.itb .tl{display:none}.tbtn.lmb,.tbtn.itb{padding:6px 9px}}
+@media (max-width:420px){.tbtn em{display:none}.tbtn{padding:6px 10px 6px 8px}.tbtn.lmb,.tbtn.itb{padding:6px 9px}}
+/* narrow phones: the dock moves to its own row under "Ma position" so nothing collides */
+@media (max-width:1040px){.tdock{top:54px}.tstrip,.tcoach{top:108px}}
+@media (max-width:360px){.tbtn{font-size:12px;gap:4px;padding:6px 8px 6px 6px}.tbtn .te{font-size:17px}.tbtn.lmb,.tbtn.itb{padding:6px 8px}}
+@media (prefers-reduced-motion:reduce){.tdock.nudge,.tbtn.ld em{animation:none}.leaflet-tile-pane,.leaflet-tram-pane,.leaflet-bus-pane,.leaflet-tlab-pane{transition:none}}
+
+/* landmarks toggle in the dock */
+.tbtn.lmb{--mc:#1c7c8c}
+/* ===== Property pins : filled plate + pointer. Colour, emoji and plate shape tell the property type ===== */
+.pin{--c:#000;position:relative;display:inline-flex;align-items:center;gap:5px;background:var(--c);color:#fff;border:2px solid #fff;border-radius:99px;padding:2px 10px 2px 2px;box-shadow:0 3px 9px #0006;white-space:nowrap;transform:translate(-50%,calc(-100% - 8px));cursor:pointer}
+.pin:after{content:"";position:absolute;left:50%;bottom:-7.5px;width:9px;height:9px;background:var(--c);border-right:2px solid #fff;border-bottom:2px solid #fff;transform:translateX(-50%) rotate(45deg);border-radius:0 0 3px 0}
+.pin b{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;line-height:1;font-weight:400}
+.pin .p{font:800 12.5px/1 Figtree,sans-serif;letter-spacing:.01em}
+.pin .tn{display:none;font-style:normal;font:700 10.5px/1 Figtree,"Noto Sans Arabic",sans-serif;opacity:.92;padding-inline-start:6px;border-inline-start:1.5px solid #ffffff77}
+.pin.t-studio{border-radius:13px}.pin.t-apt{border-radius:6px}.pin.t-apt b{border-radius:5px}.pin.t-studio b{border-radius:9px 9px 50% 50%}
+.pin.cmp{padding:2px}.pin.cmp .p,.pin.cmp .tn{display:none}
+.z16 .pin:not(.cmp) .tn,.pin.big .tn{display:inline}
+.far .pin .p,.far .pin .tn{display:none}.far .pin{padding:2px}
+.pin.big{transform:translate(-50%,calc(-100% - 8px)) scale(1.14);transform-origin:50% 100%;box-shadow:0 0 0 3px var(--c),0 5px 14px #0006;padding:2px 10px 2px 2px}
+.pin.big .p{display:inline}
+
+/* ===== route shields on the map : flat white signs (tram = square with a colour bar, bus = dotted ring), never filled like pins ===== */
+.rl{--c:#555;--k:#fff;display:inline-flex;align-items:center;transform:translate(-50%,-50%);white-space:nowrap;background:#fff;color:#1c2a30;font:800 10.5px/1 Figtree,"Noto Sans Arabic",sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s;box-shadow:0 0 0 1.5px #ffffffd9}
+.rl i{display:none}
+.rl.tram{border:1.5px solid var(--c);border-left-width:6px;border-radius:3px;padding:2px 5px}
+.rl.bus{border:2px dotted var(--c);border-radius:99px;padding:1px 5px}
+.rl:hover{transform:translate(-50%,-50%) scale(1.1)}
+.rl.big{font-size:12.5px}.rl.big.tram{padding:3px 7px}.rl.big.bus{padding:2px 8px}
+
+/* ===== landmark illustrations ===== */
+.lmk{--lz:1;display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-62%) scale(var(--lz));transform-origin:50% 62%;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .18s}
+.lmk svg{width:46px;height:46px;display:block;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 2px 2px #0003)}
+.lmk span{margin-top:-1px;max-width:92px;text-align:center;font:800 10.5px/1.1 Figtree,"Noto Sans Arabic",sans-serif;color:#1f3a44;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff;white-space:normal}
+.lmk:hover{transform:translate(-50%,-62%) scale(calc(var(--lz) * 1.12))}
+.lmk.nolbl span{display:none}
+.z17 .lmk{opacity:.4;pointer-events:none}
+
+/* ===== route sheet · chooser · explorer · trip planner ===== */
+.rsh{position:absolute;left:10px;right:10px;bottom:10px;z-index:1060;display:flex;flex-direction:column;max-height:min(50%,420px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 32px #0006;overflow:hidden}
+.rsh[hidden]{display:none}
+@media (min-width:761px){.rsh{right:auto;width:410px}}
+.ls-open #mini{display:none!important}
+@media (max-width:760px){main:not(.closed) .rsh{display:none}}
+.rsh-h{display:flex;align-items:center;gap:8px;padding:10px 8px 8px 12px;flex:none}
+.rsh-t{flex:1;min-width:0;font-size:14px;line-height:1.25}
+.rsh-x{flex:none;border:0;background:var(--bg);color:var(--ink);width:30px;height:30px;border-radius:50%;font-size:14px;font-weight:700}
+.rsh-s{padding:0 12px 8px;font-size:12.5px;line-height:1.4;color:var(--mut);display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:none}
+.rsh-s b{color:var(--ink)}
+.rsh-b{overflow-y:auto;padding:2px 10px 12px;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+.rsh-b h5{margin:10px 2px 6px;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.rsh-q{padding:0 12px 8px;flex:none}
+.rsh-q input{width:100%;box-sizing:border-box;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;background:var(--bg);color:var(--ink)}
+.rbtn{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700}
+.rb{--c:#555;--k:#fff;display:inline-flex;align-items:center;gap:3px;flex:none;font-style:normal;font-weight:800;font-size:12.5px;height:24px;padding:0 8px;border-radius:7px;background:var(--c);color:var(--k)}
+.rb.bus{border-radius:99px;background:#fff;color:#1c2a30;box-shadow:inset 0 0 0 2px var(--c)}
+.rrow{display:flex;align-items:center;gap:10px;width:100%;text-align:start;border:0;background:none;padding:9px 4px;border-bottom:1px solid var(--line);color:var(--ink);font-size:13.5px}
+.rrow .rtx{min-width:0}
+.rst{position:relative;display:flex;align-items:center;gap:8px;width:100%;text-align:start;border:0;background:none;padding:7px 4px 7px 28px;color:var(--ink);font-size:13px}
+.rst:before{content:"";position:absolute;inset-inline-start:12px;top:0;bottom:0;width:3px;background:var(--c)}
+.rst:first-child:before{top:50%}.rst:last-child:before{bottom:50%}
+.rst .dot{position:absolute;inset-inline-start:6px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;background:#fff;border:3.5px solid var(--c);box-sizing:border-box}
+.rst.end .dot{inset-inline-start:4px;width:19px;height:19px;margin-top:-9.5px;border-width:5px}
+.rst.end .nm{font-weight:800}
+.rst em{margin-inline-start:auto;font-style:normal;font-size:11px;font-weight:700;color:var(--mut)}
+.itc{display:block;width:100%;text-align:start;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:9px 10px;margin:0 0 8px;color:var(--ink)}
+.itc.on{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.itc-h{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.itc-m{margin-inline-start:auto;font-weight:800;font-size:13px}
+.itc-s{list-style:none;margin:7px 0 0;padding:0;font-size:12.5px;line-height:1.5}
+.itc-s li{padding:2px 0;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.itc-s .wk{color:var(--mut);font-weight:600}
+.rarr{color:var(--mut);font-weight:800}
+.itgo{display:block;width:100%;margin:8px 0 0;border:0;border-radius:12px;background:var(--acc);color:var(--card);padding:10px;font-weight:800;font-size:13.5px}
+.itgo[hidden]{display:none}
+.has-trip .leaflet-tram-pane,.has-trip .leaflet-bus-pane{opacity:.2}
+.has-trip .leaflet-tlab-pane{opacity:.3}
+.arw{display:block;pointer-events:none;filter:drop-shadow(0 1px 1px #0006)}
+.lchip.srch{border-color:var(--ink);padding:5px 11px}
+.lchip small{display:inline-block;vertical-align:middle;max-width:84px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px;font-weight:600;color:var(--mut)}
+.lchip.on small{max-width:150px}
+.sg.apx{border-style:dashed;opacity:.92}
+.sgi{margin-inline-end:5px}
+.tbtn.itb{--mc:#0f5e6b}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+ <div class="top"><h1 data-i="title"></h1><button class="ib" id="lg"></button><button class="ib" id="hb">?</button></div>
+ <div class="chips" id="chips"></div>
+ <div class="bar"><div class="aud" id="aud"></div><div class="acts2"><button class="fbtn" id="fb"></button><button class="fbtn dark" id="lb"></button></div></div>
+ <div class="act" id="act"></div>
+ <div class="pop" id="pop">
+  <label><span data-i="maxRent"></span> : <span id="pv"></span></label>
+  <input type="range" id="price" min="1000" max="9000" step="100" value="9000">
+  <label class="g" data-i="furnishing"></label>
+  <div class="seg" data-k="fur"><button data-v="any" data-i="any"></button><button data-v="yes" data-i="furnished"></button><button data-v="no" data-i="unfurn"></button></div>
+  <label class="g" data-i="advance"></label>
+  <div class="seg" data-k="adv"><button data-v="any" data-i="any"></button><button data-v="no" data-i="none"></button><button data-v="yes" data-i="req"></button></div>
+  <div class="pf"><button class="link" data-clr data-i="clear"></button><button class="gotit" id="pd" data-i="done"></button></div>
+ </div>
+</header>
+<main id="main">
+ <div id="mapw">
+   <div id="map"></div>
+   <div id="mini"></div>
+   <div class="tdock" id="tdock" role="group" aria-label="Transport">
+     <button type="button" class="tbtn tram" id="tb-tram" data-tm="tram" aria-pressed="false"><span class="te">🚊</span><span class="tl"></span><svg class="sw" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><rect x="0" y="1.5" width="26" height="9" rx="2" fill="currentColor"/><path d="M5 1.5v9M10 1.5v9M15 1.5v9M20 1.5v9" stroke="#fff" stroke-width="1.3" opacity=".6"/></svg><em hidden></em></button>
+     <button type="button" class="tbtn bus" id="tb-bus" data-tm="bus" aria-pressed="false"><span class="te">🚌</span><span class="tl"></span><svg class="sw" width="26" height="12" viewBox="0 0 26 12" aria-hidden="true"><g fill="currentColor"><circle cx="3" cy="6" r="2.4"/><circle cx="10" cy="6" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="24" cy="6" r="2.4"/></g></svg><em hidden></em></button>
+     <button type="button" class="tbtn lmb" id="tb-lm" data-lm="1" aria-pressed="true"><span class="te">🏛️</span><span class="tl"></span></button>
+     <button type="button" class="tbtn itb" id="tb-it" data-it="1"><span class="te">🧭</span><span class="tl"></span></button>
+   </div>
+   <div class="tstrip" id="tstrip"></div>
+   <div class="tcoach" id="tcoach" role="status"></div>
+   <div class="rsh" id="rsh" hidden></div>
+      <button class="locb" id="loc"></button>
+   <div class="locp" id="locp">
+     <button class="ib sm cx-loc" id="locx" aria-label="Close">✕</button>
+     <h2 data-i="locTitle"></h2>
+     <div class="lr"><span class="le">📍</span><div class="lw"><button class="locgo" id="locgo" data-i="locUse"></button><button class="ib sm" data-px="me" hidden>✕</button></div></div>
+     <div class="lr"><span class="le">💼</span><div class="lw"><input id="in-work" data-pt="work" dir="auto" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><button class="ib sm" data-pick="work" title="📌">📌</button><button class="ib sm" data-px="work" hidden>✕</button></div></div>
+     <div class="qk" id="qk"></div><div class="sug" id="sug"></div>
+     <p class="lm" id="lmsg"></p>
+    <button type="button" class="itgo" id="itgo" hidden></button>
+     <p class="lh" data-i="locHint"></p>
+   </div>
+   <div class="help" id="help">
+     <button class="ib sm cx-help" id="hx">✕</button>
+     <div id="help-content"></div>
+   </div>
+ </div>
+ <div id="bd"></div>
+ <aside id="panel"><div class="in"><div class="ph2"><div><b id="pt"></b><small id="pc"></small><div class="srt" id="srt"></div></div><button class="ib sm" id="sx" aria-label="Close">✕</button></div><div id="list"></div></div></aside>
+</main>
+</div>
+<div class="mod" id="mod"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+/* ===== LIVE SUPABASE CREDENTIALS ===== */
+const CFG = {
+  URL: "https://iwmdpbszrlzkvzpspwfv.supabase.co",
+  KEY: "sb_publishable_poJ3EF6NljDJ7CDIZYVMXg_M_aH8dOh"
+};
+const WHATSAPP = "212600000000"; // Numéro agence
+const CATS = {room:{e:"🛏️",color:"#3b6fd4"},studio:{e:"🏠",color:"#7a5bd0"},apt:{e:"🏢",color:"#c9822b"},share:{e:"👥",color:"#d6455d"}};
+const FEATS = {furnished:["🛋️","Meublé","مفروش"],empty:["📦","Non meublé","غير مفروش"],kitchen:["🍳","Cuisine","مطبخ"],bath:["🚿","SdB privée","حمام خاص"],ac:["❄️","Clim","تكييف"],wifi:["📶","Wi-Fi","واي فاي"],lift:["🛗","Ascenseur","مصعد"],charges:["🔌","Charges incl.","المصاريف مشمولة"],pets:["🐾","Animaux","حيوانات"]};
+
+const D = {
+title:["Casa Coloc · Casablanca","كراء وسكن مشترك"],filters:["Filtres","تصفية"],
+whoQ:["Pour qui cherchez-vous ?","لمن تبحث؟"],whoS:["On affiche seulement ce qui vous convient.","سنعرض ما يناسبك فقط."],
+boy:["Garçon","ولد"],girl:["Fille","بنت"],family:["Famille","عائلة"],
+boyD:["Chambres et colocations garçons","غرف وسكن للأولاد"],girlD:["Chambres et colocations filles","غرف وسكن للبنات"],
+familyD:["Logements familles & couples","شقق للعائلات والأزواج"],
+all:["Tout afficher","عرض الكل"],looking:["Pour :","أبحث لـ:"],everyone:["Tout le monde","الجميع"],change:["Changer","تغيير"],
+maxRent:["Loyer max","أقصى كراء"],furnishing:["Mobilier","التأثيث"],any:["Tous","الكل"],furnished:["Meublé","مفروش"],unfurn:["Non meublé","غير مفروش"],
+advance:["Avance","التسبيق"],none:["Sans","بدون"],req:["Avec","مع"],reset:["Réinitialiser","إعادة الضبط"],
+c_room:["Chambres","غرف"],c_studio:["Studios","استوديوهات"],c_apt:["Appartements","شقق"],c_share:["Colocation","سكن مشترك"],
+s_room:["Chambre","غرفة"],s_studio:["Studio","استوديو"],s_apt:["Appartement","شقة"],s_share:["Colocation","سكن مشترك"],
+d_room:["Chambre privée en coloc","غرفة خاصة في شقة"],
+d_studio:["Studio indépendant","استوديو مستقل"],
+d_apt:["Logement entier","شقة كاملة"],
+d_share:["Appartement partagé prêt à louer","شقة مشتركة جاهزة للكراء"],
+mo:["/ mois","/ شهر"],mad:["MAD","درهم"],noadv:["Sans avance","بدون تسبيق"],
+tap:["Touchez une zone pour filtrer","اضغط على منطقة للتصفية"],areas:["Zones :","المناطق:"],
+dir:["📍 Plan","📍 الخريطة"],close:["✕","✕"],details:["Détails","التفاصيل"],list:["Liste","القائمة"],
+empty:["Aucun résultat pour ce filtre.<br>Voir tous les logements :","لا توجد نتائج مطابقة.<br>عرض كل السكنات :"],
+showAllBtn:["Afficher tout le monde","عرض الجميع"],
+hTitle:["Comment ça marche ?","كيف تجد سكنك بسهولة؟"],
+h1:["Prenez une chambre : l'agence vous trouve le 2ème colocataire.","احجز غرفتك: الوكالة تبحث لك عن الشريك الثاني."],
+h2:["🔥 '1 place restante' : quelqu'un attend déjà pour signer le bail !","🔥 'بقي شخص واحد' : شخص ينتظر لتوقيع العقد فوراً!"],
+h3:["On organise un appel vocal de présentation, puis la visite physique.","ننظم اتصالاً صوتياً للتعارف ثم نزور الشقة معاً."],
+gotit:["J'ai compris","فهمت"],
+clear:["Effacer","مسح"],done:["Terminer","تم"],listBtn:["Liste","القائمة"],allPlaces:["Tous les logements","كل السكنات"],
+withadv:["Avec avance","مع تسبيق"],ev:["Tout le monde","الجميع"],
+coCta:["🤝 Voir les colocs ({c} attend déjà)","🤝 عرض المهتمين ({c} ينتظر هنا)"],
+coShare:["≈ {p} MAD / chambre à {c}","≈ {p} درهم للغرفة عند {c}"],
+coWho:["Personnes déjà inscrites pour cet appart :","أشخاص مهتمون بهذا السكن حالياً:"],
+coNone:["Personne pour l'instant. Prenez la 1ère chambre, on vous trouve le coloc !","لا أحد حتى الآن. خذ الغرفة الأولى وسنجد لك شريكك فوراً!"],
+coWait:["Rejoindre la liste d'attente","الانضمام إلى لائحة الانتظار"],coMore:["D'autres personnes peuvent encore s'inscrire : en cas de désistement, vous êtes prévenu(e).","يمكن لآخرين التسجيل: إذا انسحب أحد سنخبرك."],coJoin:["🤝 Je prends une chambre, trouvez le coloc !","🤝 خذ غرفة، وابحثوا لي عن شريك!"],
+coFull:["Groupe complet 🎉 L'agence vous contacte pour visiter.","اكتمل العدد 🎉 الوكالة تتصل بكم لزيارة الشقة."],
+coNext:["Dès que le groupe est réuni, l'agence organise un appel vocal pour faire connaissance, puis on visite l'appartement ensemble avec le propriétaire.","فور اكتمال المجموعة تنظم الوكالة اتصالاً صوتياً للتعارف، ثم نزور الشقة معاً مع المالك."],
+fName:["Prénom","الاسم الأول"],fPhone:["Numéro WhatsApp (confidentiel)","رقم واتساب (سري للوكالة)"],fTags:["Style de vie","نمط العيش"],fBio:["Profession / Études","المهنة أو الدراسة"],iam:["Je suis","أنا"],
+tg_student:["🎓 Étudiant(e)","🎓 طالب(ة)"],tg_work:["💼 Salarié(e)","💼 موظف(ة)"],tg_quiet:["🌙 Calme","🌙 هادئ(ة)"],tg_social:["🎉 Sociable","🎉 اجتماعي(ة)"],tg_nosmoke:["🚭 Non-fumeur","🚭 غير مدخن(ة)"],tg_clean:["🧼 Ordonné(e)","🧼 منظم(ة)"],
+consent:["Mon prénom, mon profil et mes tags sont visibles. Mon numéro WhatsApp reste STRICTEMENT réservé à l'agence. Si je loue un logement présenté par AlloCollo, la commission d'agence est due.","أوافق على إظهار اسمي ونبذتي وتفضيلاتي. رقم واتساب يبقى سرياً عند الوكالة فقط. وإذا كريت سكناً قدمته AlloCollo فعمولة الوكالة مستحقة."],
+send:["Envoyer ma demande","إرسال طلبي"],back:["Retour","رجوع"],
+okJoin:["C'est noté ! On cherche votre colocataire et on vous écrit sur WhatsApp dès que c'est bon.","تم تسجيل طلبك! سنبحث لك عن شريك ونراسلك على واتساب فوراً."],
+subLink:["Vous avez un appartement à proposer en coloc ?","لديك شقة وتقترحها للسكن المشترك؟"],
+subArea:["Quartier","الحي"],subRent:["Loyer total (MAD)","الكراء الإجمالي"],subRooms:["Nb chambres","عدد الغرف"],subDesc:["Description","الوصف"],
+subOk:["Merci ! On vérifie votre proposition avant de la publier.","شكراً! سنراجع اقتراحك قبل النشر."],
+eName:["Indiquez votre prénom.","أدخل اسمك الأول."],ePhone:["Numéro marocain invalide (ex. 06 12 34 56 78).","رقم مغربي غير صالح (مثال: 06 12 34 56 78)."],eGender:["Garçon ou Fille ?","ولد أم بنت؟"],
+eFit:["Ce logement est réservé à un autre profil.","هذا السكن مخصص لملف آخر."],eBad:["Pas de numéro, lien ou réseau social dans votre profil : vos coordonnées restent privées.","بدون رقم أو رابط أو حساب تواصل في ملفك: بياناتك تبقى سرية."],eConsent:["Cochez la case pour continuer.","المرجو الموافقة للمتابعة."],eSub:["Précisez le loyer et au moins 2 chambres.","أدخل الكراء وغرفتين على الأقل."],
+eDup:["Vous êtes déjà inscrit ici.","أنت مسجل هنا بالفعل."],eNet:["Erreur réseau. Réessayez.","تعذر الاتصال. حاول مجدداً."],
+demo:["Mode Démo.","وضع تجريبي."],oneLeft:["🔥 1 place restante !","🔥 بقي شخص واحد !"]
+};
+
+const Z = [
+ ["anfa","Anfa","أنفا",33.592,-7.658,"Ain Diab, Corniche, Bourgogne"],
+ ["maarif","Maarif","المعاريف",33.580,-7.640,"Gauthier, Racine, Bir Anzarane, Val Fleuri"],
+ ["centre","Centre-ville","سيدي بليوط",33.598,-7.620,"Medina, Casa Port, Place Mohammed V"],
+ ["mers","Mers Sultan","مرس السلطان",33.583,-7.605,"Habous, 2 Mars, Mers Sultan"],
+ ["fida","Al Fida","الفداء",33.568,-7.617,"Derb Sultan, Derb Ghallef"],
+ ["oasis","Oasis & Californie","الواحة",33.548,-7.638,"Oasis, Californie, Polo"],
+ ["hassani","Hay Hassani","الحي الحسني",33.555,-7.675,"Oulfa, Lissasfa, Tramway T2"],
+ ["maarouf","Sidi Maarouf","سيدي معروف",33.523,-7.645,"Technopark, Casanearshore"],
+ ["chock","Ain Chock","عين الشق",33.538,-7.598,"Facultés, Route d'El Jadida"],
+ ["bensik","Ben M'Sick","ابن امسيك",33.548,-7.568,"Ben M'Sick"],
+ ["sbata","Sbata","سباتة",33.562,-7.548,"Sbata"],
+ ["othmane","Sidi Othmane","سيدي عثمان",33.563,-7.525,"Sidi Othmane"],
+ ["mrachid","Moulay Rachid","مولاي رشيد",33.585,-7.515,"Moulay Rachid"],
+ ["moumen","Sidi Moumen","سيدي مومن",33.588,-7.470,"Sidi Moumen"],
+ ["bernoussi","Sidi Bernoussi","سيدي البرنوصي",33.607,-7.497,"Sidi Bernoussi"],
+ ["sebaa","Ain Sebaa","عين السبع",33.613,-7.548,"Ain Sebaa, Gare"],
+ ["hmoh","Hay Mohammadi","الحي المحمدي",33.592,-7.578,"Hay Mohammadi"],
+ ["roches","Roches Noires","الروش نوار",33.603,-7.596,"Roches Noires, Belvédère"],
+ ["diab","Ain Diab","عين الذئاب",33.5945,-7.686,"Corniche, Plage, Sindibad"],
+ ["gauth","Gauthier & Racine","غوتييه",33.5885,-7.6335,"Gauthier, Racine, Twin Center"],
+ ["bourg","Bourgogne","بورغون",33.5995,-7.6425,"Bourgogne, Wilaya"],
+ ["calif","Californie","كاليفورني",33.5415,-7.656,"Californie, Route de Bouskoura"],
+ ["beauj","Beauséjour","بوسجور",33.564,-7.666,"Beauséjour, Hay Hassani nord"],
+ ["liss","Lissasfa","ليساسفة",33.530,-7.670,"Lissasfa, Oulfa sud"],
+ ["borja","Ain Borja","عين برجة",33.574,-7.574,"Ain Borja, Hay Mohammadi sud"],
+ ["palm","Palmier & CIL","النخيل",33.5615,-7.6385,"Palmier, CIL, Zerktouni sud"]
+].map(a=>({id:a[0],n:a[1],ar:a[2],c:[a[3],a[4]],h:a[5]}));
+
+const LAND=[[33.585,-7.712],[33.598,-7.672],[33.603,-7.640],[33.608,-7.616],[33.617,-7.580],[33.625,-7.540],[33.640,-7.480],[33.650,-7.450],[33.600,-7.440],[33.535,-7.450],[33.500,-7.520],[33.495,-7.600],[33.500,-7.690],[33.545,-7.715]];
+
+/* Realistic Casablanca Seed Listings */
+let LISTINGS=[
+{id:1,rooms:2,adv:1,for:["boy"],c:"share",price:2300,total_rent:4600,lat:33.5820,lng:-7.6380,f:["furnished","wifi","kitchen"],t:["Appart partagé 2 ch, Maarif","شقة مشتركة غرفتان بالمعاريف"],n:["Bd Bir Anzarane, tram à 5 min, salon meublé","قرب شارع بئر انزران والطرامواي"],interested_count:1,spots_left:1,is_almost_full:true},
+{id:2,rooms:3,adv:1,for:["girl"],c:"share",price:2600,total_rent:7800,lat:33.5890,lng:-7.6320,f:["furnished","wifi","kitchen","ac","lift"],t:["Grand appart 3 ch, Gauthier","شقة 3 غرف في غوتيي"],n:["Immeuble sécurisé, idéal jeunes actives","عمارة آمنة، مناسبة للموظفات"],interested_count:2,spots_left:1,is_almost_full:true},
+{id:3,rooms:2,adv:0,for:["boy"],c:"share",price:1400,total_rent:2800,lat:33.5390,lng:-7.6050,f:["furnished","wifi","kitchen"],t:["Coloc étudiante proche Facs, Ain Chock","سكن طلبة قرب الكليات، عين الشق"],n:["10 min à pied de la faculté des sciences","10 دقائق مشياً من الكليات"],interested_count:1,spots_left:1,is_almost_full:true},
+{id:4,rooms:2,adv:1,for:["boy","girl"],c:"share",price:2100,total_rent:4200,lat:33.5240,lng:-7.6430,f:["furnished","wifi","lift","kitchen"],t:["Appart 2 ch Technopark / Sidi Maarouf","شقة غرفتان قرب تكنوبارك سيدي معروف"],n:["Idéal ingénieurs et cadres Casanearshore","مناسبة للمهندسين والموظفين"],interested_count:0,spots_left:2,is_almost_full:false},
+{id:5,rooms:2,adv:1,for:["girl"],c:"share",price:2200,total_rent:4400,lat:33.5960,lng:-7.6520,f:["furnished","wifi","kitchen"],t:["Chambre lumineuse, Bourgogne Ouest","غرفة مشمسة في بوركون"],n:["À 5 min de la corniche et des commerces","5 دقائق من الكورنيش والمحلات"],interested_count:1,spots_left:1,is_almost_full:true},
+{id:6,rooms:1,adv:2,for:["boy","girl"],c:"studio",price:3800,total_rent:3800,lat:33.5980,lng:-7.6180,f:["furnished","kitchen","bath","ac","wifi","lift"],t:["Studio moderne, Casa Port Centre","استوديو عصري قرب محطة الدار البيضاء الميناء"],n:["Vue dégagée, à 2 min de la gare","إطلالة مفتوحة ودقيقتان من المحطة"],interested_count:0,spots_left:1,is_almost_full:false},
+{id:7,rooms:3,adv:2,for:["family"],c:"apt",price:6500,total_rent:6500,lat:33.5480,lng:-7.6380,f:["empty","kitchen","bath","lift","pets"],t:["Appartement familial calme, Oasis","شقة عائلية هادئة بالواحة"],n:["3 chambres, garage fermé, quartier résidentiel","3 غرف مع مرآب في حي سكني راقٍ"],interested_count:0,spots_left:3,is_almost_full:false},
+{id:8,rooms:2,adv:0,for:["girl"],c:"share",price:1600,total_rent:3200,lat:33.5550,lng:-7.6720,f:["furnished","wifi","kitchen"],t:["Coloc calme, Hay Hassani Tram T2","سكن هادئ بالحي الحسني قرب طرام T2"],n:["Rue calme, station tramway à 200m","شارع هادئ ومحطة الطرام على بعد 200 متر"],interested_count:1,spots_left:1,is_almost_full:true}
+];
+
+/* Realistic Colocation Applicants */
+const SEED_INTERESTS = [
+  {listing_id:1,first_name:"Mehdi",gender:"boy",tags:["work","quiet","nosmoke"],bio:"26 ans, ingénieur IT à Sidi Maarouf, calme et respectueux."},
+  {listing_id:2,first_name:"Kenza",gender:"girl",tags:["work","clean","quiet"],bio:"25 ans, architecte d'intérieur sur Gauthier, discrète et ordonnée."},
+  {listing_id:2,first_name:"Sarah",gender:"girl",tags:["work","social"],bio:"24 ans, consultante marketing, sympa et sociable."},
+  {listing_id:3,first_name:"Youssef",gender:"boy",tags:["student","quiet","nosmoke"],bio:"21 ans, étudiant en Master FST, sérieux et studieux."},
+  {listing_id:5,first_name:"Imane",gender:"girl",tags:["work","clean"],bio:"27 ans, cadre bancaire, ordonnée, rentre le soir."},
+  {listing_id:8,first_name:"Hiba",gender:"girl",tags:["student","quiet"],bio:"22 ans, étudiante médecine, cherche une colocataire calme."}
+];
+
+const K=.833, $=id=>document.getElementById(id), fmt=n=>Number(n).toLocaleString("fr-FR");
+const d2=(p,q)=>((p[1]-q[1])*K)**2+(p[0]-q[0])**2;
+function clip(poly,a,b){const f=p=>d2(p,b)-d2(p,a),o=[];
+ poly.forEach((p,i)=>{const q=poly[(i+1)%poly.length],fp=f(p),fq=f(q);
+  if(fp>=0)o.push(p);
+  if((fp>=0)!==(fq>=0)){const t=fp/(fp-fq);o.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}});
+ return o;}
+Z.forEach(z=>{z.poly=Z.reduce((poly,o)=>o===z?poly:clip(poly,z.c,o.c),LAND);});
+const zoneOf=x=>Z.reduce((b,z)=>d2([x.lat,x.lng],z.c)<d2([x.lat,x.lng],b.c)?z:b);
+LISTINGS.forEach(x=>x.z=zoneOf(x));
+
+const DEMO = !CFG.URL;
+   if(!DEMO) LISTINGS = [];
+   let NET_ERR=false;
+   const safeImg=u=>typeof u==="string"&&u.startsWith(CFG.URL+"/storage/v1/object/public/listing-images/")&&/^[A-Za-z0-9_:\/.\-%]+$/.test(u);
+const H = () => ({
+  apikey: CFG.KEY,
+  Authorization: "Bearer " + CFG.KEY,
+  "Content-Type": "application/json"
+});
+
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"[]");localStorage.setItem(k,JSON.stringify(v));}catch(e){return [];}};
+let INT=DEMO?SEED_INTERESTS.slice():[],cur=null;
+
+async function loadListings(){
+ if(DEMO) return;
+ try{
+   const r = await fetch(CFG.URL + "/rest/v1/public_listings?select=*", { headers: H() });
+   if(!r.ok){NET_ERR=true;render();return;}
+   const data = await r.json();
+   if(Array.isArray(data)){NET_ERR=false;
+     LISTINGS = data.map(item => {
+       const forWho = item.gender_rule === "all" ? ["boy", "girl", "family"]
+         : item.gender_rule === "mixed" ? ["boy", "girl"]
+         : (item.gender_rule === "family" ? ["family"] : [item.gender_rule]);
+       
+       const titleFr = (typeof item.title === 'object' && item.title) ? (item.title.fr || "") : String(item.title || "");
+       const titleAr = (typeof item.title === 'object' && item.title) ? (item.title.ar || titleFr) : titleFr;
+       const notesFr = (typeof item.notes === 'object' && item.notes) ? (item.notes.fr || "") : "";
+       const notesAr = (typeof item.notes === 'object' && item.notes) ? (item.notes.ar || notesFr) : notesFr;
+
+       return {
+         id: item.id,
+         rooms: item.total_rooms || 1,
+         price: Number(item.price_per_room || (item.total_rent / (item.total_rooms || 1))),
+         total_rent: Number(item.total_rent),
+         adv: item.advance_months || 0,
+         for: forWho,
+         c: item.category || "share",
+         lat: Number(item.lat),
+         lng: Number(item.lng),
+         f: Array.isArray(item.features) ? item.features.filter(k => FEATS[k]) : [],
+         t: [titleFr, titleAr],
+         n: [notesFr, notesAr],
+         photos: (Array.isArray(item.photos)?item.photos:[]).filter(safeImg),
+         interested_count: Number(item.interested_count || 0),
+         spots_left: Number(item.spots_left !== undefined ? item.spots_left : item.total_rooms),
+         is_almost_full: Boolean(item.is_almost_full),
+         z: Z.find(z => z.id === item.zone_id) || zoneOf(item)
+       };
+     });
+     render();
+   }
+ }catch(e){console.warn("load failed", e);NET_ERR=true;render();}
+}
+
+async function loadInt(){
+ if(DEMO){INT=SEED_INTERESTS.concat(ls("demo_interests"));render();return;}
+ try{const apiData=await (await fetch(CFG.URL+"/rest/v1/public_interests?select=*",{headers:H()})).json();INT=Array.isArray(apiData)?apiData:[];}catch(e){}
+ render();
+}
+
+async function send(table,row){
+ if(DEMO){
+   const a=ls("demo_"+table);
+   if(table==="interests"&&a.some(r=>r.listing_id===row.listing_id&&r.phone===row.phone))throw new Error("dup");
+   ls("demo_"+table,a.concat([row]));
+   return;
+ }
+ const r=await fetch(CFG.URL+"/rest/v1/"+table,{method:"POST",headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify(row)});
+ if(r.status===409)throw new Error("dup");
+ if(!r.ok)throw new Error("net");
+}
+
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const normPhone=s=>{s=s.replace(/[\s.\-()]/g,"");if(s.startsWith("00"))s="+"+s.slice(2);if(s[0]==="0")s="+212"+s.slice(1);else if(s.startsWith("212"))s="+"+s;return s;};
+const TAGS=["student","work","quiet","social","nosmoke","clean"];
+const canShare=x=>x.c!=="studio"&&x.for.some(w=>w!=="family");
+const cntTxt=(f,c)=>(c>1&&f<c)?`${f}/${c}`:`${f}${c>1?" 🎉":""}`;
+const people=id=>INT.filter(i=>i.listing_id===id),cnt=id=>people(id).length;
+
+const pill = x => {
+  if (!canShare(x)) return "";
+  const count = Math.max(x.interested_count || 0, cnt(x.id));
+  const isOneLeft = x.is_almost_full || (x.rooms > 1 && (x.rooms - count === 1));
+  let h = "";
+  if(isOneLeft) h += `<span class="badge-urgent">${t("oneLeft")}</span>`;
+  h += `<span class="sl">👥 ${cntTxt(count,x.rooms)}</span>`;
+  return h;
+};
+
+const coBtn=x=>{
+  if(!canShare(x)) return "";
+  const count = Math.max(x.interested_count || 0, cnt(x.id));
+  return `<button class="co" id="co">👥 ${cntTxt(count,x.rooms)} · ${t("coCta").replace("{c}", count)}</button>`;
+};
+
+const mobile=()=>matchMedia("(max-width:760px)").matches;
+const st={lang:"fr",cat:"all",max:9000,fur:"any",adv:"any",who:null,active:null,side:!mobile(),pts:{},sort:"price"};
+const R=()=>st.lang==="ar",t=k=>D[k][R()?1:0],L2=a=>a[R()?1:0],zn=z=>R()?z.ar:z.n;
+const AUS={boy:["Garçons","أولاد","Garçons uniquement","للأولاد فقط"],girl:["Filles","بنات","Filles uniquement","للبنات فقط"],family:["Famille","عائلة","Familles","للعائلات"],mix:["Mixte","مختلط","Garçons et filles","أولاد وبنات"],all:["Tous","الجميع","Ouvert à tous","مفتوح للجميع"]};
+const AU=(f,full)=>AUS[f.length>2?"all":f.length===2?"mix":f[0]][(full?2:0)+(R()?1:0)];
+const advTxt=x=>!x.adv?t("noadv"):R()?"تسبيق "+(x.adv===1?"شهر":x.adv===2?"شهرين":x.adv+" أشهر"):`${x.adv} mois d'avance`;
+const fl=f=>FEATS[f][R()?2:1];
+let pn=-1;
+
+const map=L.map("map",{zoomControl:false,wheelPxPerZoomLevel:90}).fitBounds(L.latLngBounds(LAND),{padding:[10,10]});
+L.control.zoom({position:"topright"}).addTo(map);L.control.scale({imperial:false,position:"bottomright"}).addTo(map);
+const bl={"🗺️ Plan":L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}),
+ "☀️ Clair":L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}),
+ "🛰️ Satellite":L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,attribution:"Esri"})};
+bl["🗺️ Plan"].addTo(map);[["distPane",405],["busPane",410],["lmPane",520],["tramPane",415],["focusPane",430],["tlabPane",590],["flabPane",595]].forEach(([n,z])=>{map.createPane(n).style.zIndex=z;});
+L.control.layers(bl,null,{position:"bottomright"}).addTo(map);map.on("baselayerchange",e=>$("map").classList.toggle("sat",/Satellite/i.test(e.name)));
+map.setMinZoom(10);map.setMaxBounds([[33.2,-8.0],[33.85,-7.2]]);map.options.maxBoundsViscosity=.8;
+new ResizeObserver(()=>map.invalidateSize()).observe($("map"));
+const labL=L.layerGroup().addTo(map),pinL=L.layerGroup().addTo(map);
+
+
+function labels(){labL.clearLayers();const zm=map.getZoom(),boxes=[];
+ Z.forEach(d=>{const p=map.project(d.c,zm),w=zn(d).length*6.4+12,bx={x1:p.x-w/2,y1:p.y-8,x2:p.x+w/2,y2:p.y+8};
+  if(boxes.some(o=>bx.x1<o.x2&&bx.x2>o.x1&&bx.y1<o.y2&&bx.y2>o.y1))return;boxes.push(bx);
+  L.marker(d.c,{pane:"distPane",interactive:false,keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="zl">${zn(d)}</div>`})}).addTo(labL);});}
+const lab=()=>{const z=map.getZoom(),f=z<12,c=$("map").classList;c.toggle("nolab",f);c.toggle("far",f);c.toggle("z16",z>=16);c.toggle("z17",z>=17);};
+map.on("zoomend",()=>{lab();labels();});lab();
+map.on("click",e=>{if(!pickK&&tmPick(e))return;if(curLine)clearFocus();st.active=null;$("pop").classList.remove("show");showHelp(false);render();});
+
+const base=x=>x.price<=st.max&&(!st.who||st.who==="all"||x.for.includes(st.who))&&(st.fur==="any"||x.f.includes("furnished")===(st.fur==="yes"))&&(st.adv==="any"||(x.adv>0)===(st.adv==="yes"));
+
+const head=x=>`<div class="row" style="--c:${CATS[x.c].color}"><div class="th${x.photos&&x.photos[0]?" ph":""}"${x.photos&&x.photos[0]?` style="background-image:url('${x.photos[0]}')"`:""}>${x.photos&&x.photos[0]?"":CATS[x.c].e}<span class="au">${AU(x.for)}</span></div><div class="tx"><div class="pr">${fmt(x.price)} ${t("mad")} <span>${x.c==="share"?(R()?"/ غرفة":"/ chambre"):t("mo")}</span></div><div class="tt">${esc(L2(x.t))}</div><div class="wh">${zn(x.z)} · ${t("s_"+x.c)} · ${advTxt(x)}</div>${dchips(x)}`;
+const row=x=>`<div class="it ${st.active===x.id?"act2":""}" style="--c:${CATS[x.c].color}" data-id="${x.id}">${head(x)}<div class="ic">${pill(x)}${x.f.slice(0,3).map(f=>FEATS[f][0]).join(" ")}</div></div></div></div>`;
+
+function mini(x){
+ const count = Math.max(x.interested_count || 0, cnt(x.id));
+ const msg=encodeURIComponent((R()?"مرحبا، أريد حجز غرفة في: ":"Bonjour, je souhaite réserver une chambre dans : ")+`${L2(x.t)} (${fmt(x.price)} MAD, #${x.id})`+(canShare(x)?(R()?". ابحثوا لي عن شريك سكن.":". Trouvez-moi un(e) colocataire."):""));
+ return head(x)+`</div></div><div class="ic2">${pill(x)} ${x.f.map(f=>`<span title="${fl(f)}">${FEATS[f][0]}</span>`).join("")}<button class="link" id="md">${t("details")}</button></div>
+ <div class="det">${x.f.map(f=>`<span>${FEATS[f][0]} ${fl(f)}</span>`).join("")}<span>🙋 ${AU(x.for,1)}</span><p>${esc(L2(x.n))}</p></div>
+ <div class="ar" id="ar"></div>${coBtn(x)}<div class="macts"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${msg}">💬 WhatsApp</a><button class="btn x" id="mx">${t("close")}</button></div>`;
+}
+
+function render(fit){
+ const list=LISTINGS.filter(x=>base(x)&&inRad(x)&&(st.cat==="all"||x.c===st.cat)).sort(sorter),n=list.length;
+ if(st.active&&!list.some(x=>x.id===st.active))st.active=null;
+ const chip=(k,lbl,color,cnt)=>`<button class="chip ${st.cat===k?"on":""}" style="--c:${color}" data-k="${k}">${st.cat===k?"✓ ":""}${lbl} <em>${cnt}</em></button>`;
+ $("chips").innerHTML=chip("all",t("any"),"var(--ink)",LISTINGS.filter(base).length)+Object.entries(CATS).map(([k,c])=>chip(k,`${c.e} ${t("c_"+k)}`,c.color,LISTINGS.filter(x=>x.c===k&&base(x)).length)).join("");
+ const chg=`<button class="ib sm" id="chg" title="${t("change")}">✎</button>`;
+ $("aud").innerHTML=(!st.who||st.who==="all")?`<b>${t("ev")}</b>${chg}`:st.who==="family"?`<span class="lbl">${t("looking")}</span><b>${t("family")}</b>${chg}`:`<span class="lbl">${t("looking")}</span><div class="seg" data-k="who"><button data-v="boy">${t("boy")}</button><button data-v="girl">${t("girl")}</button></div>${chg}`;
+ const nf=(st.max<9000)+(st.fur!=="any")+(st.adv!=="any");
+ $("fb").innerHTML=t("filters")+(nf?`<i>${nf}</i>`:"");$("fb").classList.toggle("has",nf>0);
+ $("pv").textContent=fmt(st.max)+" "+t("mad");
+ document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",st[b.parentNode.dataset.k]===b.dataset.v));
+ const tg=[];
+ if(st.cat!=="all")tg.push(["cat",`${CATS[st.cat].e} ${t("c_"+st.cat)}`]);
+ if(st.max<9000)tg.push(["price",`≤ ${fmt(st.max)} ${t("mad")}`]);
+ if(st.fur!=="any")tg.push(["fur",st.fur==="yes"?t("furnished"):t("unfurn")]);
+ if(st.adv!=="any")tg.push(["adv",st.adv==="no"?t("noadv"):t("withadv")]);
+ $("act").classList.toggle("show",tg.length>0);
+ $("act").innerHTML=`<button class="link" data-clr>✕ ${t("clear")}</button>`+tg.map(a=>`<button class="tag" data-x="${a[0]}">${a[1]} ✕</button>`).join("");
+ $("main").classList.toggle("closed",!st.side);
+ $("lb").textContent=`☰ ${t("listBtn")} · ${n}`;$("lb").classList.toggle("on",st.side);
+ if(pn>=0&&pn!==n&&!st.side){$("lb").classList.remove("pulse");void $("lb").offsetWidth;$("lb").classList.add("pulse");}
+ pn=n;
+ $("pt").textContent=st.cat==="all"?t("allPlaces"):`${CATS[st.cat].e} ${t("c_"+st.cat)}`;
+ $("pc").textContent=(R()?`${n} عرض`:`${n} logement${n>1?"s":""}`);
+ PINS=list;drawPins();clearTimeout(plT);plT=setTimeout(placeLabels,150);
+ 
+ const emptyHtml = `<div class="empty">${NET_ERR?t("eNet"):t("empty")}<br><button class="gotit" style="width:auto;margin-top:10px;padding:6px 14px" id="clr-who">${t("showAllBtn")}</button></div>`;
+ $("list").innerHTML=(n?list.map(row).join(""):emptyHtml)+`<button class="cta" id="sub">🏠 ${t("subLink")}</button>`;
+ const a=LISTINGS.find(x=>x.id===st.active);
+ if(a)$("mini").innerHTML=mini(a);
+ $("mini").classList.toggle("show",!!a);
+  locUI();
+}
+
+function pick(id){
+ st.active=id;if(mobile())st.side=false;
+ render();
+ const x=LISTINGS.find(i=>i.id===id),p=map.latLngToContainerPoint([x.lat,x.lng]),h=map.getSize().y;
+ if(p.y>h-230)map.panBy([0,p.y-(h-260)]);else if(p.y<40)map.panBy([0,p.y-120]);
+ if(st.side){const e=document.querySelector(`.it[data-id="${id}"]`),pn2=$("panel");
+  if(e){const r=e.getBoundingClientRect(),q=pn2.getBoundingClientRect();if(r.top<q.top+60||r.bottom>q.bottom)pn2.scrollTop+=r.top-q.top-70;}}
+}
+
+function modal(step,dismiss){
+ $("mod").innerHTML=step==="lang"?`<div class="mbox"><h2>Langue · اللغة</h2><p>Choisissez votre langue<br>اختر لغتك المفضلة</p><button class="opt" data-l="fr"><span>FR</span>Français</button><button class="opt" data-l="ar"><span>ع</span>العربية</button></div>`
+ :`<div class="mbox">${dismiss?`<button class="ib sm cx" data-close aria-label="${t("close")}">✕</button>`:""}<h2>${t("whoQ")}</h2><p>${t("whoS")}</p>${[["boy","👦"],["girl","👧"],["family","👨‍👩‍👧"]].map(o=>`<button class="opt" data-w="${o[0]}"><span>${o[1]}</span><div>${t(o[0])}<small>${t(o[0]+"D")}</small></div></button>`).join("")}<button class="link skip" data-w="all">${t("all")}</button></div>`;
+ $("mod").dataset.dis=dismiss?"1":"0";$("mod").classList.add("show");
+}
+
+function dlg(step,x,k){
+ cur=x||cur;const m=$("mod"),X=`<button class="ib sm cx" data-close aria-label="${t("close")}">✕</button>`;
+ if(step==="co"){
+  const ps=people(x.id),f=Math.max(x.interested_count||0, ps.length),c=x.rooms,per=fmt(x.price);
+  m.innerHTML=`<div class="mbox wide">${X}<h2>👥 ${esc(L2(x.t))}</h2>${(x.photos&&x.photos.length)?`<div class="strip">${x.photos.map(u=>`<img src="${u}" loading="lazy" alt="" referrerpolicy="no-referrer">`).join("")}</div>`:""}<p style="font-weight:700;color:var(--acc)">${t("coShare").replace("{p}",per).replace("{c}",c)}</p>
+  <div class="prog"><i style="width:${Math.min(100,f/c*100)}%"></i></div><small style="font-weight:700">${R()?`${cntTxt(f,c)} مهتمين حالياً`:`${cntTxt(f,c)} personne${f>1?"s":""} intéressée${f>1?"s":""}`}</small>
+  ${(c-f===1&&f>=1)?`<div style="margin:6px 0" class="badge-urgent">${t("oneLeft")}</div>`:''}
+  <div class="how-box">💡 <b>${R()?"كيف تبدأ؟":"Comment ça marche ?"}</b><br>${t("coNext")}</div>
+  <h3>${t("coWho")}</h3>${ps.length?ps.map(p=>`<div class="pp"><b>${p.gender==="girl"?"👧":"👦"} ${esc(p.first_name)}</b><div>${(p.tags||[]).filter(k=>TAGS.includes(k)).map(k=>`<span class="tg">${t("tg_"+k)}</span>`).join("")}</div><div class="bio">${esc(p.bio)}</div></div>`).join(""):`<div class="pp">${t("coNone")}</div>`}
+  ${(f>=c&&c>1)?`<div class="pp ok">${t("coFull")}<br><small>${t("coMore")}</small></div>`:""}<button class="gotit" data-join>${(f>=c&&c>1)?t("coWait"):t("coJoin")}</button></div>`;
+ }else if(step==="form"||step==="sub"){
+  const sub=step==="sub";st.fg=(st.who==="boy"||st.who==="girl")?st.who:null;
+  m.innerHTML=`<div class="mbox wide">${X}<h2>${sub?t("subLink"):t("coJoin")}</h2>${DEMO?`<p class="demo">${t("demo")}</p>`:""}
+  <label>${t("fName")}<input id="f_name" maxlength="30" autocomplete="given-name" placeholder="${R()?"مثال: يوسف أو سلمى":"Ex: Mehdi ou Kenza"}"></label>
+  <label>${t("fPhone")}<input id="f_phone" type="tel" inputmode="tel" placeholder="06 12 34 56 78" autocomplete="tel"></label>
+  <label>${t("iam")}</label><div class="seg" data-k="fg"><button data-v="boy">${t("boy")}</button><button data-v="girl">${t("girl")}</button></div>
+  ${sub?`<label>${t("subArea")}<select id="s_area">${Z.map(z=>`<option value="${z.id}">${zn(z)}</option>`).join("")}</select></label><label>${t("subRent")}<input id="s_rent" type="number" inputmode="numeric"></label><label>${t("subRooms")}<input id="s_rooms" type="number" min="2" max="6" value="2"></label>`:""}
+  <label>${t("fTags")}</label><div>${TAGS.map(k=>`<button type="button" class="tg tb" data-tag="${k}">${t("tg_"+k)}</button>`).join("")}</div>
+  <label>${sub?t("subDesc"):t("fBio")}<textarea id="f_bio" maxlength="140" rows="2" placeholder="${R()?"مثال: طالب أو موظف، أبحث عن سكن هادئ...":"Ex: 24 ans, salarié IT, calme et sérieux..."}"></textarea></label>
+  ${!sub?`<label class="chk" style="margin-top:8px;background:#f0fdf4;padding:8px 9px;border-radius:9px;border:1px solid #bbf7d0"><input type="checkbox" id="f_alt" checked><span style="color:#166534;font-size:11.5px;line-height:1.3">📲 <b>${R()?"تنبيهات الفرص السريعة:":"Alertes Express WhatsApp :"}</b> ${R()?"إذا توفرت شقة أخرى بقي فيها مقعد واحد، اقترحوها علي لأستأجر أسرع.":"Si un autre logement n'attend plus qu'une personne, prévenez-moi pour louer plus vite."}</span></label>`:''}
+  <label class="chk" style="margin-top:8px"><input type="checkbox" id="f_ok"><span>${t("consent")}</span></label><div class="err" id="ferr"></div>
+  <button class="gotit" data-send data-sub="${sub?1:0}">${t("send")}</button>${sub?"":`<button class="link skip" data-back>${t("back")}</button>`}</div>`;
+  m.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on",st.fg===b.dataset.v));
+ }else m.innerHTML=`<div class="mbox wide">${X}<h2>🎉</h2><p>${t(k)}</p><button class="gotit" data-close>${t("gotit")}</button></div>`;
+ m.dataset.dis="1";m.classList.add("show");
+}
+
+async function submit(){
+ const v=id=>($(id)||{}).value||"",btn=document.querySelector("[data-send]"),sub=btn.dataset.sub==="1",err=k=>{$("ferr").textContent=t(k);};
+ const name=v("f_name").trim(),ph=normPhone(v("f_phone")),bio=v("f_bio").trim(),tags=[...document.querySelectorAll(".tb.on")].map(b=>b.dataset.tag);
+ const nd=z=>z.replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776);
+    const BAD=/(\d[^A-Za-z\u0600-\u06FF\d]{0,3}){7,}|@|https?:|www\.|wa\.me|t\.me|\.(com|ma|net)\b|instagram|\binsta\b|\bsnap(chat)?\b|whatsapp|watsap|telegram|tiktok|facebook|\bfb\b/i;
+    if(name.length<2||/\d/.test(nd(name))||BAD.test(nd(name)))return err("eName");
+    if(!sub&&BAD.test(nd(bio)))return err("eBad");
+ if(!/^\+212[5-7]\d{8}$/.test(ph))return err("ePhone");
+ if(!st.fg)return err("eGender");
+ if(!sub&&!cur.for.includes(st.fg))return err("eFit");
+ if(!$("f_ok").checked)return err("eConsent");
+ let table,row;
+ if(sub){
+   const rent=+v("s_rent"),rooms=+v("s_rooms");if(!(rent>0)||!(rooms>=2))return err("eSub");
+   table="submissions";row={first_name:name,phone:ph,gender:st.fg,zone:v("s_area"),rent,rooms,tags,description:bio,terms_accepted:true};
+ }else{
+   table="interests";
+   const altOpt = $("f_alt") ? $("f_alt").checked : true;
+   row={listing_id:cur.id,first_name:name,phone:ph,gender:st.fg,tags,bio,opt_in_alternatives:altOpt,terms_accepted:true};
+ }
+ btn.disabled=true;err("send");
+ try{
+   await send(table,row);
+   if(!sub){await loadInt();await loadListings();}
+   dlg("ok",null,sub?"subOk":"okJoin");
+ }catch(e){
+   btn.disabled=false;
+   err(e.message==="dup"?"eDup":"eNet");
+ }
+}
+
+function setLang(l){
+ st.lang=l;document.documentElement.lang=l;document.documentElement.dir=R()?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+ $("lg").textContent=R()?"FR":"ع";
+ $("help-content").innerHTML=`<h2>${t("hTitle")}</h2><p><b>1.</b> ${t("h1")}</p><p><b>2.</b> ${t("h2")}</p><div class="lg">${Object.entries(CATS).map(([k,c])=>`<div style="--c:${c.color}"><b>${c.e}</b><span><strong>${t("c_"+k)}</strong>${L2(D["d_"+k])}</span></div>`).join("")}</div><p><b>3.</b> ${t("h3")}</p><button class="gotit" id="gi">${t("gotit")}</button>`;
+ labels();locLang();tmUI();render();
+}
+
+const swap=fn=>{const a=$("app");a.classList.add("fade");setTimeout(()=>{fn();a.classList.remove("fade");},180);};
+const showHelp=v=>$("help").classList.toggle("show",v);
+const maybeHelp=()=>{try{if(!localStorage.getItem("seen_v5"))showHelp(true);}catch(e){showHelp(true);}};
+const clearAll=()=>{st.cat="all";st.max=9000;st.fur="any";st.adv="any";$("price").value=9000;render();};
+
+document.addEventListener("click",e=>{
+ const T=e.target,b=T.closest(".seg button"),c=T.closest(".chip"),g=T.closest(".tag"),it=T.closest(".it");
+ if(!T.closest("#pop,#fb"))$("pop").classList.remove("show");
+ if(b){st[b.parentNode.dataset.k]=b.dataset.v;render();}
+ if(c){const k=c.dataset.k;st.cat=st.cat===k?"all":k;if(!mobile())st.side=true;render();}
+ if(g){const x=g.dataset.x;
+  if(x==="cat")st.cat="all";else if(x==="price"){st.max=9000;$("price").value=9000;}else if(x==="fur")st.fur="any";else if(x==="adv")st.adv="any";
+  render();}
+ if(T.closest("[data-clr]"))clearAll();
+ if(it)pick(+it.dataset.id);
+ if(T.id==="chg")modal("who",true);
+ if(T.id==="clr-who"){st.who="all";clearAll();}
+ if(T.id==="mx"){st.active=null;render();}
+ if(T.id==="md")$("mini").classList.toggle("full");
+ if(T.id==="co")dlg("co",LISTINGS.find(i=>i.id===st.active));
+ if(T.id==="sub")dlg("sub");
+ if(T.id==="gi"||T.id==="hx"){showHelp(false);try{localStorage.setItem("seen_v5","1");}catch(e){}tmCoach();}
+ if(T.id==="pd")$("pop").classList.remove("show");
+ if(T.id==="sx"||T.id==="bd"){st.side=false;render();}
+});
+
+$("mod").onclick=e=>{
+ const T=e.target,l=T.closest("[data-l]"),w=T.closest("[data-w]"),g=T.closest("[data-tag]");
+ if(l){setLang(l.dataset.l);modal("who");}
+ if(w){st.who=w.dataset.w;$("mod").classList.remove("show");render();maybeHelp();tmCoach();}
+ if(T.closest("[data-close]")||(T===$("mod")&&$("mod").dataset.dis==="1"))$("mod").classList.remove("show");
+ if(T.closest("[data-join]"))dlg("form");
+ if(T.closest("[data-back]"))dlg("co",cur);
+ if(g)g.classList.toggle("on");
+ if(T.closest("[data-send]"))submit();
+};
+
+$("lg").onclick=()=>swap(()=>setLang(R()?"fr":"ar"));
+$("hb").onclick=()=>showHelp(!$("help").classList.contains("show"));
+$("fb").onclick=()=>$("pop").classList.toggle("show");
+$("lb").onclick=()=>{st.side=!st.side;if(st.side&&mobile()){showHelp(false);st.active=null;}render();};
+$("price").oninput=e=>{st.max=+e.target.value;render();};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if($("mod").dataset.dis==="1")$("mod").classList.remove("show");st.active=null;$("pop").classList.remove("show");showHelp(false);if(mobile())st.side=false;render();}});
+
+/* ===== LOCATE ME + ADDRESS SEARCH (Photon + OpenStreetMap Nominatim + local zones) ===== */
+Object.assign(D,{
+locBtn:["📍 Ma position","📍 موقعي"],locTitle:["Situez-vous sur la carte","حدّد موقعك على الخريطة"],locFrame:["Cet aperçu bloque la localisation et la recherche d'adresses. Ouvrez le site directement dans Safari.","هذه المعاينة تمنع تحديد الموقع والبحث عن العناوين. افتح الموقع مباشرة في المتصفح."],locHttps:["La localisation exige une page sécurisée (https).","تحديد الموقع يتطلب صفحة آمنة (https)."],
+locUse:["📡 Me localiser","📡 حدّد موقعي"],locWorkPh:["Adresse du travail…","عنوان العمل…"],
+locHint:["Distances approximatives à vol d'oiseau. Votre position GPS reste sur votre appareil ; seules les adresses tapées sont envoyées au service de suggestions (OpenStreetMap · Esri).","المسافات تقريبية على خط مستقيم. موقعك يبقى على جهازك، وفقط العناوين التي تكتبها تُرسل لخدمة الاقتراحات (OpenStreetMap · Esri)."],
+locSearching:["Localisation en cours…","جارٍ تحديد موقعك…"],locNone:["Aucune adresse trouvée. Essayez un autre mot.","لم نجد أي عنوان. جرّب كلمة أخرى."],
+locErr:["Suggestions indisponibles. Vérifiez la connexion.","الاقتراحات غير متاحة. تحقق من الاتصال."],
+locOSM:["🔎 Chercher « {q} » sur OpenStreetMap","🔎 ابحث عن «{q}» في OpenStreetMap"],locZone:["Quartier","حي"],
+locDenied:["Localisation refusée. iPhone : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari › autorisez, avec « Position exacte ». Puis rechargez.","تم رفض تحديد الموقع. على الآيفون: الإعدادات › الخصوصية والأمن › خدمات الموقع › مواقع Safari › اسمح وفعّل «الموقع الدقيق»، ثم أعد تحميل الصفحة."],
+locUnavail:["Position introuvable. Vérifiez que la localisation est activée, puis réessayez.","تعذّر تحديد موقعك. تأكد من تفعيل خدمات الموقع ثم أعد المحاولة."],
+locTimeout:["Trop long. Réessayez ou tapez une adresse.","استغرق الأمر وقتا طويلا. أعد المحاولة أو اكتب عنوانا."],
+locFar:["Vous êtes à environ {n} km de Casablanca. Tapez l'adresse de votre hôtel ou de votre travail.","أنت على بعد حوالي {n} كم من الدار البيضاء. اكتب عنوان فندقك أو عملك."],
+locNoGeo:["Localisation indisponible sur cet appareil. Tapez une adresse.","تحديد الموقع غير متاح على هذا الجهاز. اكتب عنوانا."],
+sortBy:["Trier :","ترتيب:"],sortPrice:["Prix","السعر"],sortMe:["Moi","أنا"],sortWork:["Travail","العمل"]});
+const CASA=[33.573,-7.62],BB=[-7.90,33.30,-7.30,33.75]; /* minLon,minLat,maxLon,maxLat (Greater Casablanca) */
+const PK={me:["📍","#2563eb"],work:["💼","#7a5bd0"]},PKS=["me","work"],SN={me:"sortMe",work:"sortWork"};
+const ptL=L.layerGroup().addTo(map),lnL=L.layerGroup().addTo(map);
+const rad=d=>d*Math.PI/180;
+const dkm=(a,b)=>{const h=Math.sin(rad(b.lat-a.lat)/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(rad(b.lng-a.lng)/2)**2;return 12742*Math.asin(Math.sqrt(h));};
+const dtxt=k=>k<1?`≈ ${Math.max(50,Math.round(k*20)*50)} ${R()?"م":"m"}`:`≈ ${(Math.round(k*10)/10).toLocaleString("fr-FR")} ${R()?"كم":"km"}`;
+const have=()=>PKS.filter(k=>st.pts[k]);
+const dchips=x=>{const h=have(),tc=TS.length?`<span title="${esc(tramN(x))}">🚊 ${dtxt(tramD(x))}</span>`:"";return h.length||tc?`<div class="wh dch">${h.map(k=>`<span title="${esc(st.pts[k].name)}">${PK[k][0]} ${dtxt(dkm(st.pts[k],x))} <a href="https://www.google.com/maps/dir/?api=1&origin=${st.pts[k].lat},${st.pts[k].lng}&destination=${x.lat},${x.lng}&travelmode=transit" target="_blank" rel="noopener" onclick="event.stopPropagation()" title="Bus / Tram">🚌</a></span>`).join("")}${tc}</div>`:"";};
+const sorter=(a,b)=>{if(st.sort==="tram"&&TS.length)return tramD(a)-tramD(b);const p=st.pts[st.sort];return p?dkm(p,a)-dkm(p,b):a.price-b.price;};
+const visible=()=>LISTINGS.filter(x=>base(x)&&inRad(x)&&(st.cat==="all"||x.c===st.cat));
+const inFrame=()=>{try{return window.self!==window.top;}catch(e){return true;}};
+const msg=(k,n)=>{$("lmsg").textContent=k?t(k).replace("{n}",n):"";};
+const locBtn=()=>{const n=have().length;$("loc").innerHTML=t("locBtn")+(n?`<i>${n}</i>`:"");};
+function locLang(){$("in-work").placeholder=t("locWorkPh");locBtn();}
+
+function locOpen(v){
+  $("locp").classList.toggle("show",v);$("loc").classList.toggle("on",v);
+  if(!v){$("sug").innerHTML="";return;}
+  if(mobile()){st.side=false;st.active=null;showHelp(false);render();}
+}
+
+function drawPts(){
+  ptL.clearLayers();
+  have().forEach(k=>{const p=st.pts[k];
+    if(k==="me"&&p.acc)L.circle([p.lat,p.lng],{radius:Math.min(p.acc,1500),weight:1,color:PK.me[1],fillOpacity:.1,interactive:false}).addTo(ptL);
+    L.marker([p.lat,p.lng],{zIndexOffset:2000,keyboard:false,title:p.name,icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="pt ${k}" style="--c:${PK[k][1]}">${k==="me"?"":`<b>${PK[k][0]}</b>`}</div>`})}).addTo(ptL);});
+  document.querySelectorAll("[data-px]").forEach(b=>b.hidden=!st.pts[b.dataset.px]);
+  locBtn();itUI();
+}
+function drawLines(){
+  lnL.clearLayers();
+  const a=LISTINGS.find(x=>x.id===st.active);if(!a){stL.clearLayers();rtL.clearLayers();return;}around(a);
+  have().forEach(k=>{const p=st.pts[k];
+    L.polyline([[p.lat,p.lng],[a.lat,a.lng]],{color:PK[k][1],weight:2.5,dashArray:"6 6",interactive:false}).addTo(lnL)
+     .bindTooltip(`${PK[k][0]} ${dtxt(dkm(p,a))}`,{permanent:true,direction:"center",className:"dtip",interactive:false});});
+}
+function locUI(){
+  const h=have(),b=(k,l,a)=>`<button class="sc ${a?"on":""}" data-sort="${k}">${l}</button>`;
+  $("srt").innerHTML=h.length||TS.length?`<span>${t("sortBy")}</span>`+b("price","💰 "+t("sortPrice"),st.sort==="price")+h.map(k=>b(k,PK[k][0]+" "+t(SN[k]),st.sort===k)).join("")+(TS.length?b("tram","🚊 Tram",st.sort==="tram"):"")
+    +(h.length?`<span>${t("rad")}</span>`+[0,1,2,5].map(r=>`<button class="sc ${(st.rad||0)===r?"on":""}" data-rad="${r}">${r?"≤ "+r+" km":t("radAll")}</button>`).join(""):""):"";
+  drawLines();
+}
+function setPt(k,p,quiet){
+  const far=dkm(p,{lat:CASA[0],lng:CASA[1]});if(far>60){msg("locFar",far>100?Math.round(far/10)*10:Math.round(far));return false;}
+  st.pts[k]=p;st.sort=k;msg("");drawPts();
+  if(!quiet){const b=L.latLngBounds([[p.lat,p.lng]]);
+  visible().sort((x,y)=>dkm(p,x)-dkm(p,y)).slice(0,3).forEach(x=>b.extend([x.lat,x.lng]));
+  map.fitBounds(b,{padding:[60,60],maxZoom:15});}
+  render();
+  if(!quiet&&mobile())locOpen(false);
+  return true;
+}
+function clearPt(k){
+  if(k==="me")gpsStop();delete st.pts[k];if(k!=="me")$("in-"+k).value="";
+  if(st.sort===k)st.sort=have()[0]||"price";
+  drawPts();render();
+}
+/* --- address suggestions --- */
+const nrm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const inBB=(la,lo)=>lo>=BB[0]&&lo<=BB[2]&&la>=BB[1]&&la<=BB[3];
+let SG=[],sgN=0,sgT=0,sgC=null,curK=null,curQ="",osmT=0;
+const localHits=q=>{const n=nrm(q);if(n.length<2)return[];
+ const zs=Z.filter(z=>nrm(z.n).includes(n)||nrm(z.h).includes(n)||z.ar.includes(q.trim())).slice(0,3).map(z=>({title:zn(z),sub:t("locZone"),lat:z.c[0],lng:z.c[1]}));
+ const ls=LM.filter(l=>nrm(l[0]).includes(n)).slice(0,3).map(l=>({title:l[0],sub:t("lmk").replace(/[:\uFF1A]\s*$/,"").trim(),lat:l[1],lng:l[2]}));
+ return ls.concat(zs);};
+async function nomi(q,sig){ /* OpenStreetMap policy: max 1 request/second, only on explicit search (never as-you-type) */
+  const w=1100-(Date.now()-osmT);if(w>0)await new Promise(r=>setTimeout(r,w));osmT=Date.now();
+  const r=await fetch(`https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=ma&bounded=1&viewbox=${BB[0]},${BB[3]},${BB[2]},${BB[1]}&accept-language=${R()?"ar":"fr"}&q=${encodeURIComponent(q)}`,{signal:sig});
+  if(!r.ok)throw new Error("nominatim");
+  return (await r.json()).map(o=>{const a=String(o.display_name||"").split(", "),n=/^\d+\w?$/.test(a[0])&&a[1];
+    return{title:n?a[0]+" "+a[1]:(o.name||a[0]),sub:a.slice(n?2:1,n?4:3).join(", "),lat:+o.lat,lng:+o.lon};}).filter(x=>x.title&&inBB(x.lat,x.lng));
+}
+async function omg(q,sig){ /* Open-Meteo geocoding: free, no key */
+  const r=await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=8&language=${R()?"ar":"fr"}&format=json&countryCode=MA`,{signal:sig});
+  if(!r.ok)throw new Error("omg");
+  return ((await r.json()).results||[]).map(o=>({title:o.name,sub:[o.admin2||o.admin1,o.country].filter(Boolean).join(", "),lat:o.latitude,lng:o.longitude})).filter(x=>x.title&&inBB(x.lat,x.lng));
+}
+async function ovg(q){ /* last resort: search OSM names through the Overpass mirrors */
+  const w=q.trim().replace(/[\\"^$.|?*+()\[\]{}]/g," ").replace(/\s+/g," ").trim();if(w.length<3)return[];
+  const j=await ovp(`[out:json][timeout:20];nwr["name"~"${w}",i](${BB[1]},${BB[0]},${BB[3]},${BB[2]});out center 8;`);
+  return j.elements.map(e=>{const c=ctr(e),g=e.tags||{};return{title:g.name,sub:[g["addr:street"],g["addr:suburb"]||g["addr:city"]].filter(Boolean).join(", ")||g.amenity||g.shop||g.highway||"",lat:c&&c.lat,lng:c&&c.lng};}).filter(x=>x.title&&x.lat!==undefined&&inBB(x.lat,x.lng));
+}
+const merge=a=>{const s=[];return a.filter(x=>s.some(y=>Math.abs(y.lat-x.lat)<.0008&&Math.abs(y.lng-x.lng)<.0008&&nrm(y.title)===nrm(x.title))?false:(s.push(x),true));};
+$("loc").onclick=()=>{const o=!$("locp").classList.contains("show");locOpen(o);if(o&&!st.pts.me&&!locBusy)locate();};
+$("locp").addEventListener("click",async e=>{
+  const T=e.target,g=T.closest("[data-n]"),x=T.closest("[data-px]");
+  if(T.closest("#locx"))locOpen(false);
+  if(T.closest("#locgo"))locate();
+  if(x)clearPt(x.dataset.px);
+  if(T.closest("[data-osm]"))suggest(curQ,true);
+  if(g){const s=SG[+g.dataset.n];if(s){const k=curK;$("in-"+k).value=s.title;$("sug").innerHTML="";
+    if(s.pred){try{const pl=s.pred.toPlace();await pl.fetchFields({fields:["location"]});s.lat=pl.location.lat();s.lng=pl.location.lng();gTok=null;}catch(x){msg("locErr");return;}}
+    setPt(k,{lat:s.lat,lng:s.lng,name:s.title});}}
+});
+document.querySelectorAll("#locp input").forEach(i=>{
+  i.addEventListener("input",()=>{curK=i.dataset.pt;if(!i.value.trim()&&st.pts[curK])clearPt(curK);suggest(i.value,false);});
+  i.addEventListener("focus",()=>{curK=i.dataset.pt;$("sug").innerHTML="";});
+  i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();curK=i.dataset.pt;suggest(i.value,true);}});
+});
+$("srt").onclick=e=>{const b=e.target.closest("[data-sort]"),r=e.target.closest("[data-rad]");if(b){st.sort=b.dataset.sort;render();}if(r){st.rad=+r.dataset.rad;render();}};
+map.on("click",async e=>{if(pickK){const k=pickK;pickK=null;$("map").classList.remove("pick");const p={lat:e.latlng.lat,lng:e.latlng.lng,name:t(k==="me"?"sortMe":"sortWork")};
+  if(setPt(k,p)){const nm=await rev(p.lat,p.lng);if(nm&&st.pts[k]){st.pts[k].name=nm;if(k==="work")$("in-work").value=nm;drawPts();}}return;}locOpen(false);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")locOpen(false);});
+
+/* ===== MAP+ : transit, real routes, nearby stops/services, radius, pick-on-map ===== */
+Object.assign(D,{locPick:["Touchez la carte pour placer le point.","المس الخريطة لوضع النقطة."],locApprox:["Position approximative (réseau). Précisez avec 📌.","موقع تقريبي (الشبكة). دقّقه بـ 📌."],locNear:["Vous êtes près de : {n}","أنت قرب: {n}"],rad:["Rayon :","النطاق:"],radAll:["Tout","الكل"],arAdd:["Ajoutez votre travail ou position (📍/💼) pour voir les trajets.","أضف عملك أو موقعك لعرض المسارات."],arNone:["aucun à moins de 900 m","لا يوجد في 900 م"],lmk:["Repères :","معالم:"],arNoGeo:["Tracé indisponible pour cette ligne.","المسار غير متوفر لهذا الخط."],arNoLines:["Lignes non renseignées sur OSM : utilisez 🚌 (Google Maps).","الخطوط غير مسجلة في OSM: استعمل 🚌 (Google Maps)."],trErr:["Données transport indisponibles pour le moment. Réessayez dans un instant.","بيانات النقل غير متاحة حاليا. أعد المحاولة بعد قليل."],trLoad:["Chargement des lignes…","جارٍ تحميل الخطوط…"],busZoom:["Zoomez sur la carte pour voir les lignes de bus.","قرّب الخريطة لعرض خطوط الحافلات."],arHint:["Touchez une ligne pour la voir sur la carte :","المس خطا لعرضه على الخريطة:"]});
+let pickK=null,arN=0,tramDone=false,tzT=0;
+const RC={},SC={},stL=L.layerGroup().addTo(map),rtL=L.layerGroup().addTo(map);
+const inRad=x=>{const p=st.pts[st.sort];return !st.rad||!p||dkm(p,x)<=st.rad;};
+/* Overpass: every mirror is raced (staggered 0.4 s apart) and the first valid answer wins. A stale copy is served if all of them fail. */
+const OP=["https://overpass-api.de/api/interpreter","https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter","https://maps.mail.ru/osm/tools/overpass/api/interpreter","https://overpass.openstreetmap.fr/api/interpreter"];
+function ovp(q){
+  return new Promise((ok,ko)=>{
+    let fails=0,done=false;const cs=[],stat={net:0,busy:0,slow:0};
+    const end=(f,v)=>{if(done)return;done=true;cs.forEach(c=>{try{c.abort();}catch(e){}});f(v);};
+    const bad=k=>{stat[k]++;if(++fails>=OP.length)end(ko,Object.assign(new Error("overpass"),{stat}));};
+    OP.forEach((u,i)=>setTimeout(()=>{
+      if(done)return;
+      const c=new AbortController(),tm=setTimeout(()=>c.abort(),32000);cs.push(c);
+      fetch(u,{method:"POST",body:"data="+encodeURIComponent(q),signal:c.signal})
+        .then(r=>{if(!r.ok)throw{k:"busy"};return r.json();})
+        .then(j=>{clearTimeout(tm);if(!j||!Array.isArray(j.elements)||(!j.elements.length&&/error|timed out|too many|memory/i.test(j.remark||"")))throw{k:"busy"};end(ok,j);})
+        .catch(e=>{clearTimeout(tm);if(done)return;bad(e&&e.k||(e&&e.name==="AbortError"?"slow":"net"));});
+    },i*400));
+  });
+}
+async function ovc(key,q){
+  let c=null;try{c=JSON.parse(localStorage.getItem(key)||"null");}catch(e){}
+  if(c&&c.j&&Date.now()-c.t<864e5)return c.j;
+  try{const j=await ovp(q);try{localStorage.setItem(key,JSON.stringify({t:Date.now(),j}));}catch(e){}return j;}
+  catch(e){if(c&&c.j)return c.j;throw e;} /* offline or servers down: an old copy beats nothing */
+}
+const tz=document.createElement("div");tz.className="toast";$("mapw").appendChild(tz);
+function toast(k){tz.textContent=t(k);tz.classList.add("show");clearTimeout(tzT);tzT=setTimeout(()=>tz.classList.remove("show"),4500);}
+/* ===== TRANSIT : direct dock, distinct tram/bus styling, smart route labels (fast build) =====
+   speed notes: data is compacted (simplified + delta-encoded) and cached, tram is prefetched,
+   buses come from one light query (ways de-duplicated), lines are drawn on canvas (not hundreds of SVG nodes),
+   taps/hover are resolved by our own picker, labels are diffed instead of rebuilt. */
+Object.assign(D,{
+tmTram:["Tramway","الطرامواي"],tmBus:["Bus","الحافلات"],tmLoad:["Chargement des lignes…","جارٍ تحميل الخطوط…"],
+tmErr:["Données indisponibles","البيانات غير متاحة"],tmRetry:["Réessayer","أعد المحاولة"],
+tmZoom:["Zoomez pour voir les bus","قرّب لعرض الحافلات"],tmZoomGo:["Zoomer","تقريب"],
+tmNone:["Aucun bus ici : déplacez la carte","لا حافلات هنا: حرّك الخريطة"],tmAll:["Tout le réseau","كل الشبكة"],
+tmCoach:["Touchez 🚊 ou 🚌 pour voir les lignes","المس 🚊 أو 🚌 لعرض الخطوط"],
+tmBlocked:["Cet aperçu bloque internet : ouvrez le site directement dans Safari ou Chrome","هذه المعاينة تمنع الإنترنت: افتح الموقع مباشرة في المتصفح"],
+tmNetFail:["Serveurs de cartes injoignables : vérifiez la connexion, le VPN ou le bloqueur de pubs","تعذّر الوصول لخوادم الخرائط: تحقق من الاتصال أو الـVPN"],
+tmBusy:["Serveurs de cartes surchargés, nouvel essai automatique…","خوادم الخرائط مشغولة، إعادة محاولة تلقائية…"],
+tmOffline:["Pas de connexion internet","لا يوجد اتصال بالإنترنت"]});
+const TM={tram:{on:false,state:"idle",why:"",tries:0},bus:{on:false,state:"idle",why:"",tries:0,q:0,cov:[],restored:false,pending:[],warming:null}};
+const NET={tram:[],bus:[]},LN={},GC={},GP={},NM={},BS={};
+let TS=[],curLine=0,tmT=0,tmSig="",permZ=false,coT=0,tramP=null;
+const netL={tram:L.layerGroup(),bus:L.layerGroup()},stopsN=L.layerGroup(),
+  tlabG=L.layerGroup().addTo(map),lineL=L.layerGroup().addTo(map),stopL=L.layerGroup().addTo(map),flabL=L.layerGroup().addTo(map);
+/* canvas renderers : one bitmap per network instead of hundreds of SVG paths */
+const rdT=L.canvas({pane:"tramPane",padding:.3}),rdB=L.canvas({pane:"busPane",padding:.3});
+const zMin=14,zLoad=14,DAY=864e5;
+
+/* --- naming & colour --- */
+const hash=s=>{let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))>>>0;return h;};
+const TC=["#d4145a","#00873c","#f28c00","#0072bc","#7a3b96","#0d9488"],BC=["#2563eb","#0891b2","#7c3aed","#059669","#c026d3","#b45309","#4338ca","#65a30d","#0284c7","#be185d","#0f766e","#6d28d9","#1d4ed8","#a21caf","#15803d","#9a3412"];
+const isTram=g=>/^(tram|light_rail)$/.test(g.route||"");
+const ends=g=>{const n=String(g.name||"").replace(/^[^:]{1,24}:\s*/,""),p=n.split(/\s*(?:=>|⇒|→|➔|⟶|->)\s*/);
+  return[g.from||(p.length>1?p[0]:""),g.to||(p.length>1?p[p.length-1]:"")].map(s=>String(s||"").trim().slice(0,32));};
+const lineRef=g=>{const nm=String(g.name||"");let r=String(g.ref||"").trim();
+  if(!r){const m=nm.match(/\b(T\s?\d{1,2}[A-Z]?|[A-Z]{0,2}\d{1,3}[A-Z]?)\b/);if(m)r=m[1].replace(/\s/g,"");}
+  if(!r)r=(ends(g)[1]||nm).trim();
+  r=r||(isTram(g)?"Tram":"Bus");return r.length>9?r.slice(0,8)+"…":r;};
+const lineTxt=g=>{const e=ends(g);return e[0]&&e[1]?e[0]+" → "+e[1]:String(g.name||"");};
+/* tram = OSM colour when usable (warm family by default) ; bus = cool family, stable per line number */
+const lcol=(g,i)=>{if(isTram(g)){const c=String(g.colour||g.color||"").trim();
+    if(/^#?[0-9a-f]{6}$/i.test(c)&&!/^#?f{6}$/i.test(c))return c[0]==="#"?c:"#"+c;
+    if(/^[a-z]{3,12}$/i.test(c)&&!/^(white|none|transparent)$/i.test(c))return c;
+    return TC[hash(lineRef(g))%TC.length];}
+  return BC[hash(g.ref||lineRef(g)||i)%BC.length];};
+const ink=c=>{const m=/^#([0-9a-f]{6})$/i.exec(c);if(!m)return"#fff";const n=parseInt(m[1],16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))>170?"#1c2a30":"#fff";};
+const byRef=(a,b)=>String(a.ref).localeCompare(String(b.ref),undefined,{numeric:true});
+const lineKey=l=>l.mode+"|"+(l.g.network||"")+"|"+(l.g.ref||l.id);
+const bbI=(ln,mb)=>{const b=ln.bb;return!(b[2]<mb.getSouth()||b[0]>mb.getNorth()||b[3]<mb.getWest()||b[1]>mb.getEast());};
+const vis=(ln,mb)=>{if(!bbI(ln,mb))return false;const s=mb.getSouth(),w=mb.getWest(),n=mb.getNorth(),e=mb.getEast();
+  for(const pl of ln.parts)for(const q of pl)if(q[0]>=s&&q[0]<=n&&q[1]>=w&&q[1]<=e)return true;return false;};
+const netOn=m=>TM[m].on&&(m==="tram"||map.getZoom()>=zMin);
+
+/* --- compact line format : simplified geometry, integer deltas (1e-5° ≈ 1 m), only the tags we use --- */
+function simp(pl,tol){tol=tol||2.5;const n=pl.length;if(n<3)return pl;
+  const X=pl.map(q=>q[1]*83300),Y=pl.map(q=>q[0]*1e5),k=new Uint8Array(n);k[0]=k[n-1]=1;const st=[[0,n-1]];
+  while(st.length){const[a,b]=st.pop(),dx=X[b]-X[a],dy=Y[b]-Y[a],l2=dx*dx+dy*dy;let mx=0,ix=-1;
+    for(let i=a+1;i<b;i++){let d;if(!l2)d=Math.hypot(X[i]-X[a],Y[i]-Y[a]);
+      else{const t=Math.max(0,Math.min(1,((X[i]-X[a])*dx+(Y[i]-Y[a])*dy)/l2));d=Math.hypot(X[i]-X[a]-t*dx,Y[i]-Y[a]-t*dy);}
+      if(d>mx){mx=d;ix=i;}}
+    if(mx>tol&&ix>0){k[ix]=1;st.push([a,ix],[ix,b]);}}
+  return pl.filter((_,i)=>k[i]);}
+const enc=P=>P.map(pl=>{const o=[];let a=0,b=0;pl.forEach(q=>{const x=Math.round(q[0]*1e5),y=Math.round(q[1]*1e5);o.push(x-a,y-b);a=x;b=y;});return o;});
+const dec=E=>E.map(o=>{const pl=[];let a=0,b=0;for(let i=0;i<o.length;i+=2){a+=o[i];b+=o[i+1];if(i&&!o[i]&&!o[i+1])continue;pl.push([a/1e5,b/1e5]);}return pl;});
+const r5=v=>Math.round(v*1e5)/1e5;
+function compactRel(el,W){ /* W: way id -> [[lat,lon]..] when ways arrive separately (de-duplicated), else members carry their geometry */
+  const g=el.tags||{},ms=el.members||[],parts=[],stops=[];
+  ms.forEach(m=>{
+    if(m.type==="way"&&!/platform|stop/.test(m.role||"")){
+      const pts=m.geometry?m.geometry.filter(Boolean).map(p=>[p.lat,p.lon]):(W&&W[m.ref]);
+      if(pts&&pts.length>1)parts.push(simp(pts));
+    }else if(m.type==="node"&&/stop/.test(m.role||""))stops.push(m.lat!==undefined?[m.ref,r5(m.lat),r5(m.lon)]:[m.ref]);});
+  if(!parts.length)return null;
+  const t={};["route","ref","name","from","to","colour","color","network"].forEach(k=>{if(g[k])t[k]=g[k];});
+  return{id:el.id,g:t,p:enc(parts),s:stops};
+}
+function mkLine(c){
+  const g=c.g||{},parts=dec(c.p).filter(p=>p.length>1);if(!parts.length)return null;
+  let s=90,w=180,n=-90,e=-180;parts.forEach(pl=>pl.forEach(q=>{if(q[0]<s)s=q[0];if(q[0]>n)n=q[0];if(q[1]<w)w=q[1];if(q[1]>e)e=q[1];}));
+  const ee=ends(g);
+  return{id:c.id,c,mode:isTram(g)?"tram":"bus",g,ref:lineRef(g),col:lcol(g,c.id),alts:(c.a||[]).slice(),parts,ll:parts.map(pl=>pl.map(q=>L.latLng(q))),
+    b:L.latLngBounds([[s,w],[n,e]]),bb:[s,w,n,e],stops:c.s.filter(x=>x.length>1).map(x=>({id:x[0],lat:x[1],lng:x[2]})),sid:c.s.map(x=>x[0]),from:ee[0],to:ee[1]};
+}
+
+/* --- the network : tram = solid rail with ties, bus = dotted trail (canvas, non-interactive: picking is done by pickNet) ---
+   weights follow the zoom (thin when zoomed out, full when zoomed in) so the network never looks heavy */
+const zf=z=>Math.max(.55,Math.min(1.12,.55+(z-11)*.13));
+const SPEC={
+  tram:[{c:"#1c2a30",w:13,o:.12,cap:"round"},{c:"#fff",w:10,o:.96,cap:"round"},{c:"COL",w:6.5,o:1,cap:"butt"},{c:"#fff",w:6.5,o:.6,cap:"butt",d:[1.6,8]}],
+  bus:[{c:"#fff",w:8.5,o:.92,cap:"round",d:[.1,10]},{c:"COL",w:5.5,o:.95,cap:"round",d:[.1,10]}]};
+const dash=(d,f)=>d?d[0]+" "+(d[1]*f).toFixed(1):null;
+function addNet(ln){
+  const f=zf(map.getZoom()),sp=SPEC[ln.mode],g=netL[ln.mode],o={renderer:ln.mode==="tram"?rdT:rdB,interactive:false,lineJoin:"round",smoothFactor:1.5};
+  ln.sp=sp;ln.ls=sp.map(s=>L.polyline(ln.ll,{...o,color:s.c==="COL"?ln.col:s.c,weight:s.w*f,opacity:s.o,lineCap:s.cap,dashArray:dash(s.d,f)}));
+  ln.ls.forEach(l=>g.addLayer(l));NET[ln.mode].push(ln);
+}
+let lastZi=null;
+function restyle(){const z=map.getZoom();if(z===lastZi)return;lastZi=z;const f=zf(z);
+  ["tram","bus"].forEach(m=>NET[m].forEach(ln=>(ln.ls||[]).forEach((l,i)=>{const s=ln.sp[i];l.setStyle({weight:s.w*f,dashArray:dash(s.d,f)});})));
+  stopsN.getLayers().forEach(l=>l.setRadius(4.5*f));}
+function dropNet(ln){(ln.ls||[]).forEach(l=>netL[ln.mode].removeLayer(l));ln.ls=null;const a=NET[ln.mode],i=a.indexOf(ln);if(i>=0)a.splice(i,1);}
+function addBatch(list,done){ /* a few lines per frame : the page stays responsive even with 200+ lines */
+  let i=0;const step=()=>{const e=Math.min(i+14,list.length);for(;i<e;i++)addNet(list[i]);
+    if(i<list.length)requestAnimationFrame(step);else if(done)done();};step();}
+
+/* --- route shields : repeated along each line, collision-free, always readable --- */
+const HIT=(a,b)=>a.x1<b.x2&&a.x2>b.x1&&a.y1<b.y2&&a.y2>b.y1;
+const pxOf=(ln,z)=>{if(ln._z===z)return ln._px;ln._z=z;return ln._px=ln.parts.map(pl=>pl.map(q=>{const p=map.project(q,z);return[p.x,p.y];}));};
+function labelPts(ln,spacing,w,h,boxes){
+  const z=map.getZoom(),pb=map.getPixelBounds(),out=[],STEP=44,X0=pb.min.x+26,X1=pb.max.x-26,Y0=pb.min.y+96,Y1=pb.max.y-26;
+  let acc=0,last=-1e9,carry=hash(ln.id)%STEP;
+  pxOf(ln,z).forEach(pl=>{for(let i=1;i<pl.length;i++){
+    const a=pl[i-1],b=pl[i],dx=b[0]-a[0],dy=b[1]-a[1],sl=Math.hypot(dx,dy);if(!sl)continue;
+    let d=carry;
+    for(;d<=sl;d+=STEP){
+      if(acc+d-last<spacing)continue;
+      const x=a[0]+dx*d/sl,y=a[1]+dy*d/sl;
+      if(x<X0||x>X1||y<Y0||y>Y1)continue;
+      const bx={x1:x-w/2-5,y1:y-h/2-5,x2:x+w/2+5,y2:y+h/2+5};
+      if(boxes.some(o=>HIT(bx,o)))continue;
+      boxes.push(bx);out.push([x,y]);last=acc+d;}
+    carry=d-sl;acc+=sl;}});
+  return out;
+}
+function mkLabel(ln,x,y,big){
+  const tr=ln.mode==="tram";
+  return L.marker(map.unproject([x,y]),{pane:big?"flabPane":"tlabPane",keyboard:false,title:lineTxt(ln.g),
+    icon:L.divIcon({className:"",iconSize:[0,0],html:`<span class="rl ${ln.mode}${big?" big":""}" style="--c:${ln.col};--k:${ink(ln.col)}"><i>${tr?"🚊":"🚌"}</i><b>${esc(ln.ref)}</b></span>`})})
+    .on("click",e=>{L.DomEvent.stopPropagation(e);showLine(ln.id);});
+}
+const lbN=new Map(),lbF=new Map();
+function syncLbl(grp,store,list,big,z){ /* add what is new, remove what left, never touch the rest : no flicker while panning */
+  const keep=new Set();
+  list.forEach(a=>{const k=z+"|"+a[0].id+"|"+Math.round(a[1])+","+Math.round(a[2]);keep.add(k);
+    if(!store.has(k)){const m=mkLabel(a[0],a[1],a[2],big);store.set(k,m);grp.addLayer(m);}});
+  store.forEach((m,k)=>{if(!keep.has(k)){grp.removeLayer(m);store.delete(k);}});
+}
+const lblGap=(m,z)=>m==="tram"?(z<=13?700:z<=15?520:380):(z<=14?800:z===15?600:460);
+function placeLabels(){
+  const z=map.getZoom(),boxes=obstacles(z);
+  if(curLine&&LN[curLine]){ /* focus mode : only the chosen line is labelled, a bit denser and bigger */
+    syncLbl(tlabG,lbN,[],false,z);
+    const ln=LN[curLine];
+    syncLbl(flabL,lbF,labelPts(ln,260,(ln.mode==="tram"?34:30)+9*ln.ref.length,24,boxes).map(p=>[ln,p[0],p[1]]),true,z);syncArrows(ln,z);return;
+  }
+  syncLbl(flabL,lbF,[],true,z);syncArrows(null,z);
+  const act=["tram","bus"].filter(netOn);
+  if(!act.length){syncLbl(tlabG,lbN,[],false,z);return;}
+  const mb=map.getBounds().pad(.05),pl=[];let cap=26;
+  act.forEach(m=>NET[m].forEach(ln=>{if(cap<=0||!bbI(ln,mb))return;
+    labelPts(ln,lblGap(m,z),(m==="tram"?30:22)+7*ln.ref.length,m==="tram"?20:18,boxes).forEach(p=>{if(cap-->0)pl.push([ln,p[0],p[1]]);});}));
+  syncLbl(tlabG,lbN,pl,false,z);
+}
+
+/* --- picking : one cheap pass instead of a hit-test per line (tap = focus, hover = name) --- */
+const sdist=(px,py,ax,ay,bx,by)=>{const dx=bx-ax,dy=by-ay,l2=dx*dx+dy*dy;let t=l2?((px-ax)*dx+(py-ay)*dy)/l2:0;t=t<0?0:t>1?1:t;return Math.hypot(px-ax-t*dx,py-ay-t*dy);};
+function pickNets(ll,tol,max){
+  const z=map.getZoom(),p=map.project(ll,z),dg=tol*1.5*360/(256*Math.pow(2,z)),found=[];
+  ["tram","bus"].forEach(m=>{if(!netOn(m))return;NET[m].forEach(ln=>{const b=ln.bb;
+    if(ll.lat<b[0]-dg||ll.lat>b[2]+dg||ll.lng<b[1]-dg||ll.lng>b[3]+dg)return;
+    let bd=tol+1;
+    pxOf(ln,z).forEach(pl=>{for(let i=1;i<pl.length;i++){const a=pl[i-1],c=pl[i];
+      if(Math.max(a[0],c[0])<p.x-tol||Math.min(a[0],c[0])>p.x+tol||Math.max(a[1],c[1])<p.y-tol||Math.min(a[1],c[1])>p.y+tol)continue;
+      const d=sdist(p.x,p.y,a[0],a[1],c[0],c[1]);if(d<bd)bd=d;}});
+    if(bd<=tol)found.push({ln,d:bd+(m==="bus"?2:0)});});});
+  return found.sort((a,b)=>a.d-b.d).slice(0,max||6);
+}
+const pickNet=(ll,tol)=>{const f=pickNets(ll,tol,1);return f.length?f[0].ln:null;};
+function tmPick(e){ /* called first by the map click handler : true when a line was tapped */
+  if(!(TM.tram.on||TM.bus.on))return false;
+  const f=pickNets(e.latlng,(L.Browser&&L.Browser.mobile)?18:11,8);if(!f.length)return false;
+  if(f.length===1)showLine(f[0].ln.id);else openChooser(f.map(x=>x.ln)); /* a road shared by several lines : pick by destination */
+  return true;}
+const hvTip=L.tooltip({direction:"top",offset:[0,-8],className:"lt"});let hvT=0,hvId="";
+if(window.matchMedia&&matchMedia("(hover:hover)").matches)map.on("mousemove",e=>{
+  const n=Date.now();if(n-hvT<70)return;hvT=n;
+  const on=TM.tram.on||TM.bus.on,f=on&&!pickK?pickNets(e.latlng,9,3):[],c=map.getContainer();
+  if(!f.length){if(hvId){map.closeTooltip(hvTip);hvId="";c.classList.remove("tpick");}return;}
+  const sig=f.map(x=>x.ln.id).join();
+  if(hvId!==sig){hvId=sig;hvTip.setContent(f.map(x=>`${x.ln.mode==="tram"?"🚊":"🚌"} <b>${esc(x.ln.ref)}</b>${x.ln.to?" → "+esc(x.ln.to):""}`).join("<br>"));c.classList.add("tpick");}
+  hvTip.setLatLng(e.latlng);if(!map.hasLayer(hvTip))hvTip.openOn(map);});
+
+/* --- layers visibility & tram stops (network level) --- */
+function syncLayers(){["tram","bus"].forEach(m=>{const on=netOn(m);if(on!==map.hasLayer(netL[m]))on?netL[m].addTo(map):map.removeLayer(netL[m]);});}
+function syncStops(){
+  const on=!!(TM.tram.on&&TS.length&&map.getZoom()>=14);
+  if(on&&!stopsN.getLayers().length)TS.forEach(s=>L.circleMarker([s.lat,s.lng],{renderer:rdT,radius:4.5,weight:2.5,color:"#1c2a30",fillColor:"#fff",fillOpacity:1,interactive:false}).addTo(stopsN));
+  if(on!==netL.tram.hasLayer(stopsN))on?netL.tram.addLayer(stopsN):netL.tram.removeLayer(stopsN);
+}
+
+/* --- focus mode : one line highlighted, termini flagged, stops named --- */
+const nearTS=s=>{let b=null,m=.08;TS.forEach(p=>{const d=dkm(p,s);if(d<m){m=d;b=p;}});return b?b.name:"";};
+function drawStops(ln){
+  stopL.clearLayers();
+  const nm=NM[ln.id]||{},perm=map.getZoom()>=17,n=ln.stops.length,tr=ln.mode==="tram";permZ=perm;
+  ln.stops.forEach((s,i)=>{
+    const end=i===0||i===n-1,name=nm[s.id]||(tr?nearTS(s):"");
+    const mk=tr?L.circleMarker([s.lat,s.lng],{pane:"focusPane",radius:end?8:5,weight:end?5:3.5,color:ln.col,fillColor:"#fff",fillOpacity:1})
+      :L.marker([s.lat,s.lng],{pane:"flabPane",keyboard:false,icon:L.divIcon({className:"",iconSize:[0,0],html:`<i class="bs${end?" e":""}" style="--c:${ln.col}"></i>`})});
+    if(name)mk.bindTooltip(esc(name),{direction:"top",offset:[0,end?-10:-6],permanent:perm&&!end,className:"stip"});
+    mk.addTo(stopL);});
+  [[ln.stops[0],"",ln.from,"fl"],[n>1?ln.stops[n-1]:null,"➜ ",ln.to,"fl end"]].forEach(([s,pre,tag,cls])=>{
+    if(!s)return;const txt=tag||nm[s.id]||(tr?nearTS(s):"");if(!txt)return;
+    L.marker([s.lat,s.lng],{pane:"flabPane",interactive:false,keyboard:false,zIndexOffset:300,
+      icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="${cls}" style="--c:${ln.col};--k:${ink(ln.col)}">${pre}${esc(txt)}</div>`})}).addTo(stopL);});
+}
+async function getNames(ln){ /* stop names (and, for buses, stop positions) arrive after the line is already on screen */
+  if(NM[ln.id]||ln.nmReq||!ln.sid.length)return;ln.nmReq=1;
+  try{const j=await ovp(`[out:json][timeout:25];rel(${ln.id});node(r);out;`),m={},pos={};
+    j.elements.forEach(e=>{const g=e.tags||{},n=g.name||g["name:fr"]||g["name:ar"];if(n)m[e.id]=n;if(e.lat!==undefined)pos[e.id]={id:e.id,lat:e.lat,lng:e.lon};});
+    if(!ln.stops.length)ln.stops=ln.sid.map(id=>pos[id]).filter(Boolean);
+    NM[ln.id]=m;if(curLine===ln.id){drawStops(ln);placeLabels();rshSync();}}catch(e){ln.nmReq=0;}
+}
+function drawFocus(ln){
+  lineL.clearLayers();
+  const tr=ln.mode==="tram",o={pane:"focusPane",interactive:false,lineJoin:"round"},P=ln.ll;
+  if(tr){
+    L.polyline(P,{...o,color:"#fff",weight:15,opacity:.97,lineCap:"round"}).addTo(lineL);
+    L.polyline(P,{...o,color:ln.col,weight:10,opacity:1,lineCap:"butt"}).addTo(lineL);
+    L.polyline(P,{...o,color:"#fff",weight:10,opacity:.6,lineCap:"butt",dashArray:"2 11"}).addTo(lineL);
+  }else{
+    L.polyline(P,{...o,color:"#fff",weight:12,opacity:.97,lineCap:"round",dashArray:"0.1 13"}).addTo(lineL);
+    L.polyline(P,{...o,color:ln.col,weight:8,opacity:1,lineCap:"round",dashArray:"0.1 13"}).addTo(lineL);
+  }
+  drawStops(ln);getNames(ln);placeLabels();
+}
+const getRel=id=>GC[id]?Promise.resolve(GC[id]):(GP[id]||(GP[id]=ovp(`[out:json][timeout:25];rel(${id});out geom;`).then(j=>{delete GP[id];
+  const e=j.elements.find(x=>x.type==="relation"),c=e&&compactRel(e,{});if(c)GC[id]=c;return c;}).catch(e=>{delete GP[id];throw e;})));
+const syncChips=()=>document.querySelectorAll("[data-line]").forEach(b=>b.classList.toggle("on",+b.dataset.line===curLine));
+function clearFocus(){
+  curLine=0;lineL.clearLayers();stopL.clearLayers();
+  $("map").classList.remove("has-focus");rshHideLine();syncChips();placeLabels();tmUI();
+}
+async function showLine(id,from){
+  if(curLine===id){clearFocus();return;}
+  curLine=id;syncChips();tmUI();
+  let el;try{el=await getRel(id);}catch(e){if(curLine===id){curLine=0;syncChips();tmUI();toast("locErr");}return;}
+  if(curLine!==id)return;
+  const ln=LN[id]||(LN[id]=el&&mkLine(el));
+  if(!ln){toast("arNoGeo");curLine=0;syncChips();tmUI();return;}
+  if(from&&!ln.alts.includes(from))ln.alts.push(from);
+  $("map").classList.add("has-focus");
+  drawFocus(ln);
+  const mini=$("mini").classList.contains("show");
+  map.fitBounds(ln.b,{paddingTopLeft:[36,112],paddingBottomRight:[36,mini?250:56],maxZoom:16});
+  clearTimeout(tmT);tmT=setTimeout(()=>{placeLabels();tmUI();},450);
+  rshShowLine();
+  tmUI();const c=$("tstrip").querySelector(".lchip.on");
+  if(c&&!R())$("tstrip").scrollTo({left:c.offsetLeft-$("tstrip").clientWidth/2+c.offsetWidth/2,behavior:"smooth"});
+}
+
+/* --- why did it fail ? (shown to the user instead of a vague "unavailable") --- */
+const whyKey=e=>{const s=(e&&e.stat)||{};
+  if(navigator.onLine===false)return"tmOffline";
+  if(s.net&&!s.busy&&!s.slow)return inFrame()?"tmBlocked":"tmNetFail";
+  return s.busy||s.slow?"tmBusy":"tmErr";};
+function autoRetry(m){const S=TM[m];
+  if(S.rt||S.tries>=3||S.why==="tmBlocked"||S.why==="tmOffline"||S.why==="tmNetFail")return;
+  S.tries++;S.rt=setTimeout(()=>{S.rt=0;if(S.on&&S.state==="err"){if(m==="tram"){S.state="idle";loadTram();}else loadBus(true);}},6000);}
+addEventListener("online",()=>{["tram","bus"].forEach(m=>{const S=TM[m];if(S.on&&S.state==="err"){S.tries=0;if(m==="tram"){S.state="idle";loadTram();}else loadBus(true);}});});
+
+/* --- tram data : cache first, prefetched at start, silently refreshed when old --- */
+const TQ=()=>`[out:json][timeout:30];(relation["route"="tram"](${BB[1]},${BB[0]},${BB[3]},${BB[2]});relation["route"="light_rail"](${BB[1]},${BB[0]},${BB[3]},${BB[2]}););out geom;`;
+function tramData(){
+  let c=null;try{c=JSON.parse(localStorage.getItem("casa_tram_v3")||"null");}catch(e){}
+  if(!c||!c.l||!c.l.length){ /* upgrade the previous raw cache instantly for returning visitors */
+    try{const o=JSON.parse(localStorage.getItem("casa_tram_v2")||"null");
+      if(o&&o.j&&o.j.elements){const l=o.j.elements.filter(e=>e.type==="relation").map(e=>compactRel(e,{})).filter(Boolean);if(l.length)c={t:o.t,l};}}catch(e){}}
+  const fetchNew=async()=>{const j=await ovp(TQ()),l=j.elements.filter(e=>e.type==="relation").map(e=>compactRel(e,{})).filter(Boolean);
+    if(!l.length)throw new Error("empty");try{localStorage.setItem("casa_tram_v3",JSON.stringify({t:Date.now(),l}));}catch(e){}return l;};
+  if(c&&c.l&&c.l.length){if(Date.now()-c.t>3*DAY)fetchNew().catch(()=>{});return Promise.resolve(c.l);}
+  return fetchNew();
+}
+setTimeout(()=>{if(!tramP)tramP=tramData().catch(()=>{tramP=null;});},1200); /* warm-up while the user is still reading the map */
+function fitTram(){
+  if(!NET.tram.length)return;const mb=map.getBounds();
+  if(NET.tram.some(l=>vis(l,mb)))return;
+  const b=L.latLngBounds([]);NET.tram.forEach(l=>b.extend(l.b));
+  map.fitBounds(b,{paddingTopLeft:[24,112],paddingBottomRight:[24,60]});
+}
+async function loadTram(){
+  const S=TM.tram;if(S.state==="load"||S.state==="ok")return;
+  S.state="load";tmUI();
+  try{
+    const cs=await(tramP||(tramP=tramData()));
+    NET.tram.slice().forEach(dropNet);
+    const seen={},ls=[];
+    cs.forEach(c=>{GC[c.id]=c;const ln=LN[c.id]||(LN[c.id]=mkLine(c));if(!ln)return;const k=lineKey(ln);if(seen[k]){if(!seen[k].alts.includes(ln.id)){seen[k].alts.push(ln.id);seen[k].c.a=seen[k].alts.slice();}return;}seen[k]=ln;ls.push(ln);});
+    ls.sort(byRef);if(!ls.length)throw new Error("empty");
+    S.state="ok";S.tries=0;S.why="";
+    addBatch(ls);
+    if(S.on)fitTram();
+  }catch(e){tramP=null;S.state="err";S.why=whyKey(e);autoRetry("tram");}
+  syncLayers();syncStops();placeLabels();tmUI();
+}
+
+/* --- bus data : persistent cache + one light query (relations as light "body", each way sent once) ---
+   saved lines are parsed in the background, the first screen is prefetched silently, drawing happens only when 🚌 is on */
+const BK="casa_bus_v3";
+let busSaveT=0;
+function busSave(){clearTimeout(busSaveT);busSaveT=setTimeout(()=>{
+  try{const S=TM.bus;localStorage.setItem(BK,JSON.stringify({t:Date.now(),cv:S.cov.slice(-8),l:NET.bus.concat(S.pending).slice(-240).map(l=>l.c)}));}
+  catch(e){try{localStorage.removeItem(BK);}catch(x){}}},1500);}
+function busAdd(cs){const fresh=[];cs.slice(0,260).forEach(c=>{GC[c.id]=c;const ln=LN[c.id]||(LN[c.id]=mkLine(c));if(!ln)return;
+  const k=lineKey(ln),keep=BS[k];if(keep){if(keep.id!==ln.id&&!keep.alts.includes(ln.id)){keep.alts.push(ln.id);keep.c.a=keep.alts.slice();}return;}BS[k]=ln;fresh.push(ln);});return fresh;}
+function busParse(j){const W={};
+  j.elements.forEach(e=>{if(e.type==="way"&&e.geometry)W[e.id]=e.geometry.filter(Boolean).map(p=>[p.lat,p.lon]);});
+  return j.elements.filter(e=>e.type==="relation").map(e=>compactRel(e,W)).filter(Boolean);}
+function busPrep(){
+  const S=TM.bus;if(S.restored)return;S.restored=true;
+  let c=null;try{c=JSON.parse(localStorage.getItem(BK)||"null");}catch(e){}
+  if(!c||!c.l||Date.now()-c.t>7*DAY)return;
+  S.cov=(c.cv||[]).filter(x=>Date.now()-x[4]<3*DAY);
+  S.pending=S.pending.concat(busAdd(c.l));
+}
+function busFlush(cb){const S=TM.bus;if(!S.pending.length){if(cb)cb();return;}addBatch(S.pending.splice(0),cb);}
+const bbq=b=>[b.getSouth(),b.getWest(),b.getNorth(),b.getEast()].map(v=>v.toFixed(4)).join(",");
+const covHas=(c,vb)=>c[0]<=vb.getSouth()&&c[1]<=vb.getWest()&&c[2]>=vb.getNorth()&&c[3]>=vb.getEast();
+function viewAt(z){const sz=map.getSize(),c=map.project(map.getCenter(),z);
+  return L.latLngBounds([map.unproject([c.x-sz.x/2,c.y-sz.y/2],z),map.unproject([c.x+sz.x/2,c.y+sz.y/2],z)]);}
+async function busFetch(vb){
+  let err=null;
+  for(const [pd,lim] of [[.25,0],[.25,120],[.08,50]]){ /* light query first, then the classic one, then a smaller area */
+    const b=vb.pad(pd),key=bbq(b);
+    const q=lim?`[out:json][timeout:30];relation["route"="bus"](${key});out geom ${lim};`
+      :`[out:json][timeout:30];relation["route"="bus"](${key})->.r;.r out body;way(r.r);out geom qt;`;
+    try{const j=await ovp(q),cs=busParse(j);if(!cs.length&&lim===0&&j.elements.some(e=>e.type==="relation"))throw new Error("nogeom");return{cs,b};}
+    catch(e){err=e;}}
+  throw err;
+}
+const covAdd=b=>{const S=TM.bus;S.cov.push([b.getSouth(),b.getWest(),b.getNorth(),b.getEast(),Date.now()]);S.cov=S.cov.slice(-8);};
+async function busWarm(){ /* silent: when the visitor taps 🚌 the first screen is already there */
+  const S=TM.bus,cn=navigator.connection;
+  if(S.warming||S.state==="load"||(cn&&(cn.saveData||/2g/.test(cn.effectiveType||""))))return;
+  busPrep();const vb=viewAt(zLoad);
+  if(S.cov.some(c=>Date.now()-c[4]<3*DAY&&covHas(c,vb)))return;
+  S.warming=(async()=>{try{const r=await busFetch(vb);S.pending=S.pending.concat(busAdd(r.cs));covAdd(r.b);busSave();}catch(e){}
+    finally{S.warming=null;if(S.on)busFlush(()=>{placeLabels();tmUI();});}})();
+}
+setTimeout(()=>{busPrep();},3000);setTimeout(busWarm,5500);
+async function loadBus(force){
+  const S=TM.bus;if(!S.on)return;
+  busPrep();busFlush(()=>{placeLabels();tmUI();});
+  const z=map.getZoom(),vb=z<zLoad?viewAt(zLoad):map.getBounds();
+  if(!force&&S.state==="err")return;
+  if(S.warming){try{await S.warming;}catch(e){}}
+  if(S.state==="load"){S.q=1;return;}
+  if(!force&&S.cov.some(c=>Date.now()-c[4]<3*DAY&&covHas(c,vb))){busFlush(()=>{placeLabels();tmUI();});if(S.state!=="ok"){S.state="ok";tmUI();}return;}
+  S.state="load";tmUI();
+  try{
+    const r=await busFetch(vb);
+    S.pending=S.pending.concat(busAdd(r.cs));covAdd(r.b);
+    S.state="ok";S.tries=0;S.why="";
+    busFlush(()=>{placeLabels();tmUI();busSave();});
+    if(NET.bus.length+S.pending.length>300){const mb=map.getBounds().pad(.6);
+      NET.bus.slice().forEach(l=>{if(!bbI(l,mb)){dropNet(l);delete BS[lineKey(l)];}});S.cov=S.cov.slice(-1);}
+  }catch(e){S.state="err";S.why=whyKey(e);autoRetry("bus");}
+  placeLabels();tmUI();
+  if(S.q){S.q=0;if(S.state==="ok")loadBus();}
+}
+
+/* --- dock + strip UI --- */
+function tmUI(){
+  const mb=map.getBounds(),z=map.getZoom(),ar=R()?"←":"→",foc=LN[curLine];
+  ["tram","bus"].forEach(m=>{
+    const S=TM[m],b=$("tb-"+m),e=b.querySelector("em"),n=netOn(m)?NET[m].filter(l=>vis(l,mb)).length:0;
+    b.setAttribute("aria-pressed",String(S.on));b.classList.toggle("ld",S.on&&S.state==="load");
+    b.querySelector(".tl").textContent=t(m==="tram"?"tmTram":"tmBus");
+    const txt=!S.on?"":S.state==="load"&&!n?"…":n?String(n):"";
+    e.textContent=txt;e.hidden=!txt;});
+  const chip=l=>`<button type="button" class="lchip ${l.mode}${l.id===curLine?" on":""}" data-line="${l.id}" style="--c:${l.col};--k:${ink(l.col)}" title="${esc(lineTxt(l.g))}"><i>${l.mode==="tram"?"🚊":"🚌"} ${esc(l.ref)}</i>${l.to?`<small>${ar} ${esc(l.to)}</small>`:""}</button>`;
+  const h=[];
+  if(TM.tram.on||TM.bus.on)h.push(`<button type="button" class="lchip srch" data-ex>🔎 ${t("tmEx")}</button>`);
+  if(curLine)h.push(`<button type="button" class="lchip clr" data-clrf>✕ ${t("tmAll")}</button>`);
+  if(foc&&!NET[foc.mode].some(l=>l.id===foc.id))h.push(chip(foc));
+  ["tram","bus"].forEach(m=>{
+    const S=TM[m];if(!S.on)return;
+    const arr=netOn(m)?NET[m].filter(l=>m==="tram"||vis(l,mb)).sort(byRef).slice(0,60):[];
+    if(S.state==="load"&&!arr.length)h.push(`<span class="tstat">⏳ ${t("tmLoad")}</span>`);
+    else if(S.state==="err")h.push(`<span class="tstat">${S.why==="tmBusy"?"⏳":"⚠️"} ${t(S.why||"tmErr")} <button type="button" data-retry="${m}">${t("tmRetry")}</button></span>`);
+    else if(m==="bus"&&z<zLoad)h.push(`<span class="tstat">🔍 ${t("tmZoom")} <button type="button" data-zb>${t("tmZoomGo")}</button></span>`);
+    if(m==="bus"&&S.state==="ok"&&z>=zLoad&&!arr.length)h.push(`<span class="tstat">${t("tmNone")}</span>`);
+    arr.forEach(l=>h.push(chip(l)));});
+  const html=h.join(""),strip=$("tstrip");
+  strip.classList.toggle("show",!!html);
+  if(html!==tmSig){tmSig=html;const sl=strip.scrollLeft;strip.innerHTML=html;strip.scrollLeft=sl;}
+  lmUI();itUI();
+}
+function tmSet(m,on){
+  const S=TM[m];S.on=on;
+  if(on){if(S.state==="err")S.state="idle";if(m==="tram"){loadTram();fitTram();}else loadBus();}
+  else{const f=LN[curLine];if(f&&f.mode===m)clearFocus();}
+  syncLayers();
+  $("map").classList.toggle("tm-on",TM.tram.on||TM.bus.on);
+  syncStops();placeLabels();tmUI();
+}
+const tmCoachOff=()=>{clearTimeout(coT);$("tcoach").classList.remove("show");$("tdock").classList.remove("nudge");};
+function tmCoach(){
+  try{if(localStorage.getItem("seen_tm1"))return;}catch(e){}
+  if($("help").classList.contains("show")||TM.tram.on||TM.bus.on)return;
+  clearTimeout(coT);coT=setTimeout(()=>{if($("help").classList.contains("show"))return;
+    $("tcoach").textContent=t("tmCoach");$("tcoach").classList.add("show");$("tdock").classList.add("nudge");
+    try{localStorage.setItem("seen_tm1","1");}catch(e){}coT=setTimeout(tmCoachOff,9000);},900);
+}
+$("tdock").onclick=e=>{const b=e.target.closest("[data-tm]");if(!b)return;tmCoachOff();tmSet(b.dataset.tm,!TM[b.dataset.tm].on);};
+$("tstrip").onclick=e=>{const T=e.target,c=T.closest("[data-line]"),r=T.closest("[data-retry]");
+  if(c)showLine(+c.dataset.line);
+  else if(T.closest("[data-clrf]"))clearFocus();
+  else if(r){const m=r.dataset.retry;TM[m].tries=0;if(m==="tram"){TM.tram.state="idle";loadTram();}else loadBus(true);}
+  else if(T.closest("[data-ex]"))openExplorer();
+  else if(T.closest("[data-zb]"))map.setZoom(Math.max(map.getZoom(),zLoad));};
+map.on("moveend",()=>{clearTimeout(tmT);tmT=setTimeout(()=>{
+  syncLayers();restyle();loadBus();placeLabels();syncStops();
+  const pz=map.getZoom()>=17;if(curLine&&LN[curLine]&&pz!==permZ)drawStops(LN[curLine]);
+  tmUI();},160);});
+
+/* ===== EXTRAS : type-coded property pins · illustrated landmarks · "locate me" that always answers ===== */
+Object.assign(D,{
+tmLm:["Repères","معالم"],
+locFile:["Cet aperçu de fichier bloque le GPS. Ouvrez le site par son lien https dans Safari.","معاينة الملف تمنع GPS. افتح الموقع عبر رابط https في Safari."],
+locCoarse:["Position trop vague. Activez « Position exacte » : Réglages › Confidentialité et sécurité › Service de localisation › Sites web Safari.","الموقع غير دقيق. فعّل «الموقع الدقيق»: الإعدادات › الخصوصية والأمن › خدمات الموقع › مواقع Safari."]});
+const OBS={pins:null,lm:null};
+let PINS=[],plT=0;
+
+/* obstacles for the route shields : the screen space already taken by pins and landmark drawings */
+function obstacles(z){const o=[];
+  if(OBS.pins&&OBS.pins.z===z)o.push(...OBS.pins.boxes);
+  if(OBS.lm&&OBS.lm.z===z)o.push(...OBS.lm.boxes);
+  return o;}
+
+/* --- property pins : filled plate + pointer, colour + emoji + plate shape = property type; crowded pins shrink to their emoji --- */
+function drawPins(){
+  pinL.clearLayers();
+  const z=map.getZoom(),far=z<12,res=[],all=[];
+  PINS.slice().sort((a,b)=>(st.active===b.id)-(st.active===a.id)||a.price-b.price).forEach(x=>{
+    const a=st.active===x.id,c=CATS[x.c],pr=fmt(x.price),p=map.project([x.lat,x.lng],z),
+      w=((z>=16||a)?96:46)+7.6*String(pr).length,bx={x1:p.x-w/2,y1:p.y-44,x2:p.x+w/2,y2:p.y+3};
+    let cmp=far&&!a;
+    if(!cmp&&!a&&res.some(o=>HIT(bx,o)))cmp=true;
+    if(!cmp){res.push(bx);all.push(bx);}else all.push({x1:p.x-17,y1:p.y-40,x2:p.x+17,y2:p.y+3});
+    L.marker([x.lat,x.lng],{title:`${t("s_"+x.c)} · ${pr} MAD`,zIndexOffset:a?1000:0,
+      icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="pin t-${x.c}${a?" big":""}${cmp?" cmp":""}" style="--c:${c.color}"><b>${c.e}</b><span class="p">${pr}</span><em class="tn">${t("s_"+x.c)}</em></div>`})})
+      .on("click",e=>{L.DomEvent.stopPropagation(e);pick(x.id);}).addTo(pinL);});
+  OBS.pins={z,boxes:all};
+}
+map.on("zoomend",()=>{drawPins();});
+
+/* --- landmark illustrations : small drawings so a visitor can find his bearings and tap to zoom --- */
+/* Small flat illustrations of the Casablanca landmarks (64x64, dark teal outline, soft colours) */
+const LMSVG={
+/* Casa Voyageurs : front of a train on its rails */
+train:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M23 12 L32 4 L41 12" fill="none"/><path d="M27 4 H37" fill="none"/>
+<rect x="15" y="12" width="34" height="38" rx="9" fill="#f3f6f8"/>
+<path d="M15 23 a9 9 0 0 1 9-11 h16 a9 9 0 0 1 9 11z" fill="#1c8a9a" stroke="none"/>
+<rect x="15" y="12" width="34" height="38" rx="9" fill="none"/>
+<rect x="20" y="17" width="24" height="12" rx="3.5" fill="#27495c"/>
+<path d="M23 20 l5-0 -4 6 -3 0z" fill="#9fd3e6" stroke="none" opacity=".7"/>
+<rect x="26" y="36" width="12" height="6" rx="1.5" fill="#1c8a9a"/>
+<circle cx="21.5" cy="39" r="3.2" fill="#ffd23f"/><circle cx="42.5" cy="39" r="3.2" fill="#ffd23f"/>
+<path d="M10 56 H54" stroke-width="2.6" stroke="#5b6e77"/>
+<path d="M17 50 l-3 6 M47 50 l3 6" stroke-width="2.2"/></g></svg>`,
+
+/* Casa Port : ferry in the harbour */
+port:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<rect x="39" y="10" width="7" height="18" rx="1.5" fill="#f2a93b"/><path d="M39 14 H46" stroke-width="2.4"/>
+<path d="M42.5 10 V5 l7 2.5 -7 2.5" fill="#d94f45" stroke-width="1.4"/>
+<rect x="16" y="26" width="31" height="13" rx="2.5" fill="#fbfbf8"/>
+<rect x="23" y="18" width="16" height="9" rx="2" fill="#fbfbf8"/>
+<g fill="#3a7d95" stroke="none"><circle cx="21" cy="32" r="1.9"/><circle cx="27" cy="32" r="1.9"/><circle cx="33" cy="32" r="1.9"/><circle cx="39" cy="32" r="1.9"/><rect x="26" y="20.5" width="10" height="3.5" rx="1"/></g>
+<path d="M7 39 H57 L51 52 H15 Z" fill="#d94f45"/><path d="M10 44 H54" stroke="#fff" stroke-width="2"/>
+<path d="M5 56 q4.5-4 9 0 t9 0 t9 0 t9 0 t9 0 t9 0" fill="none" stroke="#3b9cc4" stroke-width="2.4"/></g></svg>`,
+
+/* Twin Center : two towers, one taller */
+twin:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M41 8 V3" stroke-width="1.6"/>
+<path d="M34 16 L41 9 L48 16 Z" fill="#a9c7d8"/>
+<rect x="34" y="16" width="14" height="40" fill="#6f9db6"/>
+<path d="M13 28 L19.5 22 L26 28 Z" fill="#a9c7d8"/>
+<rect x="13" y="28" width="13" height="28" fill="#85b0c6"/>
+<g stroke="#e4f3fb" stroke-width="2.6" stroke-dasharray="2.4 3.4" stroke-linecap="butt" opacity=".85">
+<path d="M37.5 20 V54"/><path d="M41.5 20 V54"/><path d="M45.5 20 V54"/>
+<path d="M16.5 32 V54"/><path d="M20.5 32 V54"/><path d="M24 32 V54"/></g>
+<path d="M8 56.5 H56" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`,
+
+/* Morocco Mall : big horseshoe arch, shopping bag, palm */
+mall:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(40 4)"><path d="M0 9 H14 L13 20 H1 Z" fill="#d6455d"/><path d="M4 9 V6.5 a3 3 0 0 1 6 0 V9" fill="none"/></g>
+<rect x="6" y="28" width="52" height="26" rx="2" fill="#f3e7d2"/>
+<rect x="6" y="28" width="52" height="6" fill="#c9822b"/>
+<path d="M22 54 V44 a10 10 0 0 1 20 0 V54 Z" fill="#3a7d95"/>
+<path d="M27 54 V45 a5 5 0 0 1 10 0 V54" fill="#9fd3e6" stroke-width="1.4"/>
+<g fill="#3a7d95" stroke-width="1.4"><rect x="10" y="39" width="8" height="8" rx="1.5"/><rect x="46" y="39" width="8" height="8" rx="1.5"/></g>
+<g stroke-width="1.8"><path d="M13 28 V20" /><path d="M13 20 q-6 0 -8 5" fill="none" stroke="#2e8b6a"/><path d="M13 20 q6 0 8 5" fill="none" stroke="#2e8b6a"/><path d="M13 20 q-3-6 -8-5" fill="none" stroke="#2e8b6a"/><path d="M13 20 q3-6 8-5" fill="none" stroke="#2e8b6a"/></g>
+<path d="M4 56.5 H60" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`,
+
+/* Technopark : tech building with a microchip and wifi arcs */
+tech:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<g fill="none" stroke="#6a4fd6" stroke-width="2.4"><path d="M24 14 a11 11 0 0 1 16 0"/><path d="M27.5 18 a6 6 0 0 1 9 0"/></g><circle cx="32" cy="21.5" r="1.8" fill="#6a4fd6" stroke="none"/>
+<rect x="9" y="26" width="46" height="29" rx="3.5" fill="#e8edf6"/>
+<g stroke="#8d7be0" stroke-width="1.6"><path d="M20 33 H15 M20 37.5 H15 M20 42 H15 M20 46.5 H15 M44 33 H49 M44 37.5 H49 M44 42 H49 M44 46.5 H49"/></g>
+<rect x="21" y="29.5" width="22" height="22" rx="3" fill="#6a4fd6"/>
+<rect x="26" y="34.5" width="12" height="12" rx="2" fill="#efeaff" stroke-width="1.4"/><rect x="29.5" y="38" width="5" height="5" rx="1" fill="#6a4fd6" stroke="none"/>
+<path d="M4 57 H60" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`,
+
+/* Casanearshore : office blocks + call-centre headset */
+near:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M19 22 a13 13 0 0 1 26 0" fill="none" stroke="#e0832e" stroke-width="3.2"/>
+<rect x="14.5" y="19" width="6.5" height="11" rx="3" fill="#e0832e"/><rect x="43" y="19" width="6.5" height="11" rx="3" fill="#e0832e"/>
+<path d="M46 29 q-2 7 -9 7.5" fill="none" stroke-width="1.8"/><circle cx="35.5" cy="36.5" r="2.4" fill="#e0832e"/>
+<rect x="9" y="38" width="20" height="18" fill="#3fa7b5"/><rect x="33" y="34" width="22" height="22" fill="#2f8fa6"/>
+<g stroke="#e6f6fa" stroke-width="2.4" stroke-dasharray="2.2 3" stroke-linecap="butt" opacity=".9"><path d="M13.5 41 V51.5"/><path d="M19 41 V51.5"/><path d="M24.5 41 V51.5"/><path d="M38 37.5 V52"/><path d="M44 37.5 V52"/><path d="M50 37.5 V52"/></g>
+<path d="M5 57 H59" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`,
+
+/* Mosquée Hassan II : the tall minaret, green roof, arches, ocean */
+mosque:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<circle cx="43" cy="4.8" r="1.8" fill="#f2c14e" stroke-width="1.2"/><path d="M43 6.5 V9" stroke-width="1.4"/>
+<path d="M37.5 16 L43 9 L48.5 16 Z" fill="#2e8b6a"/>
+<rect x="37.5" y="16" width="11" height="36" fill="#efe7d5"/>
+<g stroke="#2e8b6a" stroke-width="2.6"><path d="M37.5 22 H48.5"/><path d="M37.5 31 H48.5"/><path d="M37.5 40 H48.5"/></g>
+<rect x="40.5" y="24.5" width="5" height="4.5" rx="2.5" fill="#3a7d95" stroke-width="1.2"/><rect x="40.5" y="33.5" width="5" height="4.5" rx="2.5" fill="#3a7d95" stroke-width="1.2"/>
+<path d="M6 36 H36 L33 30 H9 Z" fill="#2e8b6a"/>
+<rect x="8" y="36" width="28" height="16" fill="#efe7d5"/>
+<g fill="#3a7d95" stroke-width="1.4"><path d="M12 52 V45 a3.5 3.5 0 0 1 7 0 V52 Z"/><path d="M22.5 52 V45 a3.5 3.5 0 0 1 7 0 V52 Z"/></g>
+<path d="M3 57 q4.5-4 9 0 t9 0 t9 0 t9 0 t9 0 t9 0" fill="none" stroke="#3b9cc4" stroke-width="2.4"/></g></svg>`,
+
+/* Aeria Mall : curved glass mall on the old Anfa airfield (a plane flies over it) */
+aeria:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(33 4) rotate(14)"><path d="M0 7 L20 4.5 Q26 5.5 20 8 Z" fill="#fff"/><path d="M8 6 L3 -2 L7.5 -2 L14.5 5.5Z" fill="#e0832e"/><path d="M8 7 L4 14.5 L8.5 14.5 L15 7.5Z" fill="#e0832e"/><path d="M2.5 6.5 L-1 1.5 L1.5 1.5 L5 6Z" fill="#e0832e"/></g>
+<rect x="7" y="32" width="50" height="22" rx="2" fill="#f3ece0"/>
+<path d="M7 32 Q32 12 57 32 Z" fill="#59b7cc"/>
+<path d="M17 29 Q32 18 47 29" fill="none" stroke="#e6f6fa" stroke-width="1.6" opacity=".9"/><path d="M26 27 Q32 21 38 27" fill="none" stroke="#e6f6fa" stroke-width="1.6" opacity=".9"/>
+<circle cx="32" cy="25.5" r="5.2" fill="#e0832e"/><path d="M29.4 28.6 L32 22.4 L34.6 28.6 M30.4 26.6 H33.6" fill="none" stroke="#fff" stroke-width="1.5"/>
+<rect x="25" y="41" width="14" height="13" rx="1.5" fill="#3a7d95"/><path d="M32 41 V54" stroke-width="1.3"/>
+<g fill="#59b7cc" stroke-width="1.4"><rect x="10" y="40" width="11" height="8" rx="1.5"/><rect x="43" y="40" width="11" height="8" rx="1.5"/></g>
+<path d="M4 56.5 H60" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`,
+
+/* Terminus 50 (Errahma) : the big "50" bus sign above a city bus */
+terminus:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<rect x="12" y="3" width="40" height="25" rx="5" fill="#2563eb"/>
+<g fill="none" stroke="#fff" stroke-width="3.2"><path d="M30 9 H21 V16 H29.5 V23 H21"/><path d="M34 9 H43 V23 H34 Z"/></g>
+<path d="M32 28 V33" stroke-width="2"/>
+<rect x="5" y="33" width="54" height="19" rx="4.5" fill="#fbfbf8"/>
+<path d="M5 45 H59 V47.5 a4.5 4.5 0 0 1 -4.5 4.5 H9.5 a4.5 4.5 0 0 1 -4.5 -4.5 Z" fill="#2563eb"/>
+<g fill="#9fd3e6" stroke-width="1.4"><rect x="9" y="36" width="9" height="7" rx="1.5"/><rect x="20" y="36" width="9" height="7" rx="1.5"/><rect x="31" y="36" width="9" height="7" rx="1.5"/><rect x="45" y="36" width="10" height="9" rx="2"/></g>
+<g fill="#3b4a52"><circle cx="17" cy="52" r="4.6"/><circle cx="47" cy="52" r="4.6"/></g><g fill="#cfd8dc" stroke="none"><circle cx="17" cy="52" r="1.7"/><circle cx="47" cy="52" r="1.7"/></g>
+<path d="M2 58 H62" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`,
+
+/* Gare Oasis : station building, clock and a palm (the "oasis") */
+oasis:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<g><path d="M12 56 Q10 44 14 34" fill="none" stroke="#8a5a2b" stroke-width="3"/>
+<g fill="none" stroke="#2e8b6a" stroke-width="2.4"><path d="M14 34 Q6 30 3 36"/><path d="M14 34 Q9 26 4 27"/><path d="M14 34 Q14 24 9 21"/><path d="M14 34 Q20 27 25 28"/><path d="M14 34 Q22 32 25 38"/></g></g>
+<path d="M22 32 L40 20 L58 32 Z" fill="#c8553d"/>
+<rect x="24" y="32" width="32" height="22" fill="#f3ece0"/>
+<circle cx="40" cy="27" r="4.4" fill="#fff"/><path d="M40 24.5 V27 H42.2" fill="none" stroke-width="1.3"/>
+<path d="M30 54 V45 a3.4 3.4 0 0 1 6.8 0 V54 Z M43.5 54 V45 a3.4 3.4 0 0 1 6.8 0 V54 Z" fill="#3a7d95" stroke-width="1.4"/>
+<path d="M22 54 H58" stroke-width="2.4"/>
+<path d="M4 58 H60" stroke="#5b6e77" stroke-width="2.6"/><path d="M12 61 H52" stroke="#5b6e77" stroke-width="1.6"/></g></svg>`,
+
+/* Gare Bouskoura : commuter train beside a pine (Bouskoura forest) */
+bouskoura:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path d="M16 6 L8 19 H13 L6 31 H12 L4 43 H28 L20 31 H26 L19 19 H24 Z" fill="#2e8b6a"/><path d="M16 43 V50" stroke="#8a5a2b" stroke-width="3"/>
+<rect x="24" y="30" width="36" height="20" rx="5" fill="#f3f6f8"/>
+<path d="M24 41 H60 V45 a5 5 0 0 1 -5 5 H29 a5 5 0 0 1 -5 -5 Z" fill="#1c8a9a"/>
+<g fill="#27495c" stroke-width="1.3"><rect x="28" y="33" width="9" height="7" rx="1.5"/><rect x="39" y="33" width="9" height="7" rx="1.5"/><rect x="50" y="33" width="8" height="7" rx="2"/></g>
+<circle cx="57" cy="44" r="1.8" fill="#ffd23f" stroke="none"/>
+<g fill="#3b4a52"><circle cx="31" cy="51" r="3.2"/><circle cx="51" cy="51" r="3.2"/></g>
+<path d="M2 56 H62" stroke="#5b6e77" stroke-width="2.6"/><path d="M8 59 V56 M20 59 V56 M32 59 V56 M44 59 V56 M56 59 V56" stroke="#5b6e77" stroke-width="2"/></g></svg>`,
+
+/* Ouled Ziane : the intercity coach station - a coach under the platform canopy */
+ouled:`<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><g stroke="#1f3a44" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<rect x="4" y="8" width="56" height="7" rx="2" fill="#1c8a9a"/><path d="M9 15 V55 M55 15 V55" stroke-width="2.4"/>
+<rect x="12" y="24" width="46" height="26" rx="6" fill="#fbfbf8"/>
+<path d="M12 41 H58 V44 a6 6 0 0 1 -6 6 H18 a6 6 0 0 1 -6 -6 Z" fill="#2e8b6a"/>
+<rect x="16" y="27" width="31" height="10" rx="2.5" fill="#27495c"/><path d="M26 27 L22 37 M37 27 L33 37" stroke="#9fd3e6" stroke-width="1.2" opacity=".8"/>
+<path d="M48 27 H54 a3 3 0 0 1 3 3 V37 H48 Z" fill="#27495c"/>
+<rect x="23" y="41" width="9" height="5.5" rx="1" fill="#e8edf0" stroke-width="1.2"/><rect x="35" y="41" width="9" height="5.5" rx="1" fill="#e8edf0" stroke-width="1.2"/>
+<g fill="#3b4a52"><circle cx="22" cy="50.5" r="4.6"/><circle cx="47" cy="50.5" r="4.6"/></g><g fill="#cfd8dc" stroke="none"><circle cx="22" cy="50.5" r="1.7"/><circle cx="47" cy="50.5" r="1.7"/></g>
+<path d="M2 58 H62" stroke="#5b6e77" stroke-width="2.6"/></g></svg>`
+};
+
+let lmReady=false;const lmS={on:true};try{lmS.on=localStorage.getItem("casa_lm_off")!=="1";}catch(e){}
+const lmG=L.layerGroup().addTo(map);
+function lmUI(){const b=$("tb-lm");if(!b)return;b.setAttribute("aria-pressed",String(lmS.on));const n=t("tmLm");b.querySelector(".tl").textContent=n;b.title=n;}
+function lmGo(l){const z=map.getZoom();map.flyTo([l[1],l[2]],z>=16?z:16,{duration:.8});}
+function drawLM(){
+  lmG.clearLayers();OBS.lm=null;
+  const z=map.getZoom(),sc=z<=10?.55:z===11?.62:z===12?.72:z===13?.84:z===14?.96:z===15?1.05:1.1;
+  map.getContainer().style.setProperty("--lz",sc);
+  if(!lmS.on||!lmReady)return;
+  const boxes=[],lbl=z>=12;
+  LM.forEach(l=>{const p=map.project([l[1],l[2]],z),tw=l[0].length*6.4,bw=Math.max(54,lbl?Math.min(tw,92):0)*sc,top=p.y-.62*60*sc,
+      bx={x1:p.x-bw/2-3,y1:top-3,x2:p.x+bw/2+3,y2:top+(60+(lbl?(tw>92?24:12):0))*sc+3};
+    if(boxes.some(o=>HIT(bx,o)))return;boxes.push(bx);
+    L.marker([l[1],l[2]],{pane:"lmPane",keyboard:false,title:l[0],
+      icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="lmk${lbl?"":" nolbl"}">${LMSVG[l[3]]}<span>${esc(l[0])}</span></div>`})})
+      .on("click",e=>{L.DomEvent.stopPropagation(e);lmGo(l);}).addTo(lmG);});
+  OBS.lm={z,boxes};
+}
+/* Two places could not be pinned from a map source I can read here (a bus terminus and a bus station), so each starts from a
+   careful estimate and is then snapped, once, to the first stop of the OpenStreetMap bus route that starts there (cached 30 days).
+   The estimate stays if the data is missing or lands implausibly far away. */
+const LMREF=[["Terminus 50 Errahma",14785923,4],["Ouled Ziane",6268421,1.5]]; /* [landmark, OSM route relation, max move in km] */
+function lmRefine(){
+  let cache={};try{cache=JSON.parse(localStorage.getItem("casa_lm_ref_v1")||"{}");}catch(e){}
+  const snap=(name,max,la,lo)=>{const l=LM.find(x=>x[0]===name);if(!l||dkm({lat:l[1],lng:l[2]},{lat:la,lng:lo})>max)return false;l[1]=la;l[2]=lo;return true;};
+  let moved=false;
+  LMREF.forEach(([name,rel,max])=>{
+    const c=cache[rel];
+    if(c&&Date.now()-c.t<30*864e5){if(snap(name,max,c.lat,c.lng))moved=true;return;}
+    ovp(`[out:json][timeout:25];rel(${rel});out geom;`).then(j=>{
+      const e=j.elements.find(x=>x.type==="relation"),k=e&&compactRel(e,{}),s0=k&&k.s.find(x=>x.length>1);
+      if(s0&&snap(name,max,s0[1],s0[2])){cache[rel]={t:Date.now(),lat:s0[1],lng:s0[2]};
+        try{localStorage.setItem("casa_lm_ref_v1",JSON.stringify(cache));}catch(x){}drawLM();}}).catch(()=>{});});
+  if(moved)drawLM();
+}
+function lmInit(){lmReady=true;drawLM();lmUI();setTimeout(lmRefine,6500);}
+map.on("zoomend",()=>{if(lmReady)drawLM();});
+$("tdock").addEventListener("click",e=>{if(!e.target.closest("[data-lm]"))return;
+  tmCoachOff();lmS.on=!lmS.on;try{localStorage.setItem("casa_lm_off",lmS.on?"0":"1");}catch(x){}
+  drawLM();lmUI();placeLabels();});
+
+/* --- locate me : automatic, device GPS only. No IP guess, no cached spot, no manual pin:
+   the dot is where the phone really is, or it is not shown. Starts on load, then follows. --- */
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let locBusy=false,gpsW=null,gpsT=0,gpsTold=false,gpsNamed=false;
+const locWhy=k=>location.protocol!=="https:"&&location.hostname!=="localhost"?"locFile":inFrame()?"locFrame":k;
+function gpsIdle(){clearTimeout(gpsT);locBusy=false;$("locgo").classList.remove("busy");}
+function gpsStop(){gpsIdle();if(gpsW!==null)navigator.geolocation.clearWatch(gpsW);gpsW=null;}
+function gpsFail(k,n){gpsIdle();if(!gpsTold){gpsTold=true;locOpen(true);}msg(k,n);} /* open the panel once, so the reason is seen */
+function gpsFix(g){
+  const p={lat:g.coords.latitude,lng:g.coords.longitude,acc:g.coords.accuracy},old=st.pts.me;
+  if(p.acc>1000){if(!old)msg("locCoarse");return;} /* that vague is a network guess */
+  const d=dkm(p,{lat:CASA[0],lng:CASA[1]});
+  if(d>60){gpsStop();gpsFail("locFar",Math.round(d));return;}
+  const moved=old?dkm(old,p)*1000:0;
+  if(!old||(old.acc>150&&moved>150)){gpsIdle();msg("");setPt("me",{...p,name:t("sortMe")});}
+  else if(moved>15||p.acc<old.acc*.7){st.pts.me={...old,...p};drawPts();if(moved>100)render();}
+  if(!gpsNamed&&p.acc<=150){gpsNamed=true;rev(p.lat,p.lng).then(n=>{if(n&&st.pts.me){st.pts.me.name=n;msg("locNear",n);}});}
+}
+function locate(){
+  if(st.pts.me&&gpsW!==null){setPt("me",st.pts.me);return;} /* already following: recentre */
+  gpsStop();
+  if(!navigator.geolocation||window.isSecureContext===false){gpsFail(locWhy("locNoGeo"));return;}
+  locBusy=true;$("locgo").classList.add("busy");msg("locSearching");
+  gpsT=setTimeout(()=>{if(!st.pts.me)gpsFail($("lmsg").textContent===t("locCoarse")?"locCoarse":locWhy("locUnavail"));},20000);
+  gpsW=navigator.geolocation.watchPosition(gpsFix,e=>{if(e.code===1){gpsStop();gpsFail(locWhy("locDenied"));}},{enableHighAccuracy:true,maximumAge:0,timeout:20000});
+}
+/* back from Settings: try again by itself */
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!st.pts.me&&!locBusy)locate();});
+
+/* ===== SMART SEARCH : understands "what + where", brands, categories and typos; escalates instead of answering blank =====
+   1  split the query into WHAT (McDonald's, pharmacie, café de France…) and WHERE (a district or landmark we know)
+   2  search OpenStreetMap around that place + Photon + Esri + Open-Meteo (+ Nominatim on explicit search)
+   3  nothing? widen the radius, search each word, fix typos, ask a free AI to interpret the query, and as a last resort
+      return a clearly labelled estimate (the district, or the nearest landmarks) – the list is never empty. */
+Object.assign(D,{
+sgWide:["Recherche élargie…","جارٍ توسيع البحث…"],
+sgAi:["Recherche intelligente…","بحث ذكي…"],
+sgFuzzy:["Vouliez-vous dire :","هل تقصد:"],
+sgApx:["≈ estimation, à vérifier","≈ تقدير، يرجى التحقق"],
+sgNoExact:["Lieu exact introuvable : le plus proche que je connaisse","لم أجد المكان بدقة: هذا أقرب ما أعرفه"],
+sgNoneHelp:["Rien de précis. Essayez le quartier ou un repère proche (ex. « café Maarif »).","لا شيء دقيق. جرّب الحي أو معلما قريبا (مثال: «café Maarif»)."],
+sgNear:["{d} de {a}","{d} من {a}"],sgNearMe:["{d} de vous","{d} منك"],sgFixed:["Résultats pour « {q} »","نتائج «{q}»"]});
+
+/* --- text helpers --- */
+const qn=s=>nrm(s).replace(/[’'`´]/g,"").replace(/[-_/,;:.()!?"]+/g," ").replace(/\s+/g," ").trim();
+const SGSTOP=new Set(["a","au","aux","de","du","des","d","la","le","les","l","pres","proche","autour","near","in","dans","sur","chez","vers","et","the","at","casablanca","casa","maroc","morocco"]);
+const AC={a:"[aàâäá]",e:"[eéèêë]",i:"[iîïí]",o:"[oôöó]",u:"[uùûü]",c:"[cç]",n:"[nñ]"},SEP="['’ -]*";
+const nameRe=s=>/[\u0600-\u06FF]/.test(s)?String(s).replace(/[^\u0600-\u06FF ]/g,"").trim().replace(/ +/g,"[ ]*"):[...qn(s).replace(/[^a-z0-9]/g,"")].map(c=>AC[c]||c).join(SEP);
+function lev(a,b){if(a===b)return 0;if(Math.abs(a.length-b.length)>3)return 9;
+  let p=Array.from({length:b.length+1},(_,i)=>i);
+  for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}
+  return p[b.length];}
+const tmo=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error("timeout")),ms))]);
+const fx=async(url,sig,ms)=>{const c=new AbortController(),tm=setTimeout(()=>c.abort(),ms||7000),f=()=>c.abort();if(sig)sig.addEventListener("abort",f);
+  try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw new Error("http"+r.status);return await r.json();}
+  finally{clearTimeout(tm);if(sig)sig.removeEventListener("abort",f);}};
+
+/* --- brands people type in all kinds of ways (spelling variants → what OpenStreetMap calls them) --- */
+const BR=[
+ ["mc ?do(?:nalds?)?|mac ?do(?:nalds?)?|ماكدونالدز|ماك دونالدز","McDonald","🍔"],
+ ["kfc|kentucky(?: fried chicken)?","KFC","🍗"],["burger ?king|bk","Burger King","🍔"],["pizza ?hut","Pizza Hut","🍕"],
+ ["dominos?|domino s","Domino","🍕"],["quick","Quick","🍔"],["o ?tacos","Tacos","🌮"],["starbucks?","Starbucks","☕"],
+ ["paul","Paul","🥐"],["costa(?: coffee)?","Costa","☕"],["columbus(?: cafe)?","Columbus","☕"],
+ ["marjane","Marjane","🛒"],["carrefour","Carrefour","🛒"],["acima","Acima","🛒"],["label ?vie","LabelVie","🛒"],["aswak(?: assalam)?","Aswak","🛒"],
+ ["bim","BIM","🛒"],["auchan","Auchan","🛒"],["decathlon","Decathlon","🏃"],["zara","Zara","🛍️"],
+ ["attijari(?:wafa)?(?: bank)?","Attijari","🏦"],["bmce|bank of africa|bankofafrica","Bank of Africa|BMCE","🏦"],["cih(?: bank)?","CIH","🏦"],
+ ["societe generale|sgma","Societe Generale","🏦"],["credit agricole","Credit Agricole","🏦"],["bmci","BMCI","🏦"],["banque populaire|bcp","Banque Populaire","🏦"],
+ ["maroc telecom|iam","Maroc Telecom","📱"],["orange","Orange","📱"],["inwi","Inwi","📱"],
+ ["afriquia","Afriquia","⛽"],["total(?:energies)?","Total","⛽"],["shell","Shell","⛽"],["winxo","Winxo","⛽"],["petrom","Petrom","⛽"],
+ ["megarama","Megarama","🎬"]
+].map(b=>({re:new RegExp("(^| )(?:"+b[0]+")(?= |$)"),n:b[1],i:b[2]}));
+
+/* --- categories (what is sought, not a name) --- */
+const CT=[
+ ["pharmacies?|pharmacy|pharma|صيدلية","💊",'["amenity"="pharmacy"]',"Pharmacie"],
+ ["cafes?|coffee|salon de the|قهوة|مقهى","☕",'["amenity"="cafe"]',"Café"],
+ ["restaurants?|resto|restau|مطعم","🍽️",'["amenity"="restaurant"]',"Restaurant"],
+ ["fast ?food|snack|tacos|burgers?|pizzeria","🍔",'["amenity"~"^(fast_food|restaurant)$"]',"Fast-food"],
+ ["hopital|hospital|clinique|urgences?|مستشفى","🏥",'["amenity"~"^(hospital|clinic)$"]',"Santé"],
+ ["banques?|bank|atm|guichet|dab|بنك","🏦",'["amenity"~"^(bank|atm)$"]',"Banque"],
+ ["mosquee|mosque|masjid|مسجد","🕌",'["amenity"="place_of_worship"]["religion"="muslim"]',"Mosquée"],
+ ["hotels?|riad|auberge|hostel|فندق","🏨",'["tourism"~"^(hotel|guest_house|hostel|apartment)$"]',"Hôtel"],
+ ["supermarche|hypermarche|epicerie|superette","🛒",'["shop"~"^(supermarket|convenience|mall)$"]',"Supermarché"],
+ ["station service|station essence|essence|carburant|fuel","⛽",'["amenity"="fuel"]',"Station-service"],
+ ["ecoles?|lycee|college|school","🏫",'["amenity"~"^(school|college|kindergarten)$"]',"École"],
+ ["universite|faculte|campus","🎓",'["amenity"~"^(university|college)$"]',"Université"],
+ ["gare|train station","🚉",'["railway"="station"]',"Gare"],
+ ["arrets? bus|bus stop|arret de bus","🚏",'["highway"="bus_stop"]',"Arrêt de bus"],
+ ["plage|beach","🏖️",'["natural"="beach"]',"Plage"],
+ ["parc|jardin|garden|park","🌳",'["leisure"~"^(park|garden)$"]',"Parc"],
+ ["musee|museum","🏛️",'["tourism"="museum"]',"Musée"],["cinema","🎬",'["amenity"="cinema"]',"Cinéma"],
+ ["mall|centre commercial|galerie marchande","🛍️",'["shop"="mall"]',"Centre commercial"],
+ ["gym|fitness|salle de sport","🏋️",'["leisure"="fitness_centre"]',"Salle de sport"],
+ ["poste|barid","📮",'["amenity"="post_office"]',"Poste"],["police|commissariat","🚓",'["amenity"="police"]',"Police"],
+ ["boulangerie|patisserie","🥖",'["shop"~"^(bakery|pastry)$"]',"Boulangerie"],["coiffeur|barbier","💈",'["shop"~"^(hairdresser|barber)$"]',"Coiffeur"],
+ ["parking","🅿️",'["amenity"="parking"]',"Parking"]
+].map(c=>({re:new RegExp("(^| )(?:"+c[0]+")(?= |$)"),i:c[1],f:c[2],l:c[3]}));
+
+const KV={fast_food:"🍔",restaurant:"🍽️",cafe:"☕",pharmacy:"💊",hospital:"🏥",clinic:"🏥",bank:"🏦",atm:"🏦",place_of_worship:"🕌",fuel:"⛽",school:"🏫",college:"🎓",university:"🎓",
+  cinema:"🎬",post_office:"📮",police:"🚓",parking:"🅿️",supermarket:"🛒",convenience:"🛒",mall:"🛍️",bakery:"🥖",hairdresser:"💈",hotel:"🏨",guest_house:"🏨",hostel:"🏨",
+  museum:"🏛️",attraction:"📸",park:"🌳",garden:"🌳",fitness_centre:"🏋️",station:"🚉",bus_stop:"🚏",beach:"🏖️"};
+const icoTags=g=>{for(const k of["amenity","shop","tourism","leisure","railway","highway","natural"])if(g[k]&&KV[g[k]])return KV[g[k]];return"";};
+const icoType=s=>{s=nrm(s);return/fast/.test(s)?"🍔":/restaurant/.test(s)?"🍽️":/coffee|cafe/.test(s)?"☕":/pharm/.test(s)?"💊":/hospital|clinic/.test(s)?"🏥":/bank|atm/.test(s)?"🏦":/mosque|worship/.test(s)?"🕌":/hotel/.test(s)?"🏨":/station|rail/.test(s)?"🚉":/shop|store|market|mall/.test(s)?"🛒":"";};
+
+/* --- places we can anchor a query to (districts, hints, landmarks) --- */
+const EXTRA=[["Bouskoura",33.4489,-7.6486],["Mohammedia",33.6861,-7.3828],["Errahma",33.5343,-7.7323],["Corniche",33.5945,-7.6860]];
+const GEN=new Set(["gare","plage","centre","ville","moulay","hassan","tramway t2","polo"]);
+function gaz(){
+  const g=[],add=(name,label,lat,lng,p,raw)=>{const k=raw?String(name).trim():qn(name);if(k.length>=(raw?2:4)&&!GEN.has(k))g.push({k,label,lat,lng,p,raw:!!raw});};
+  Z.forEach(z=>{
+    add(z.n.replace(/&/g," "),zn(z),z.c[0],z.c[1],3);
+    String(z.h||"").split(",").forEach(h=>{const x=h.trim();if(x.length>=5)add(x,zn(z)+" · "+x,z.c[0],z.c[1],1);});
+    if(z.ar)add(z.ar,z.ar,z.c[0],z.c[1],3,true);
+    qn(z.n.replace(/&/g," ")).split(" ").filter(w=>w.length>=5).forEach(w=>add(w,zn(z),z.c[0],z.c[1],0));});
+  LM.forEach(l=>add(l[0],l[0],l[1],l[2],3));
+  EXTRA.forEach(a=>add(a[0],a[0],a[1],a[2],3));
+  return g.sort((a,b)=>b.k.length-a.k.length||b.p-a.p);
+}
+
+/* --- understanding a query --- */
+function parseQ(q){
+  const n=qn(q);let rest=n,area=null,brand=null,cat=null;
+  for(const g of gaz()){
+    if(g.raw){if(String(q).includes(g.k)){area=g;rest=n.split(g.k).join(" ").replace(/ +/g," ").trim();break;}continue;}
+    const i=(" "+rest+" ").indexOf(" "+g.k+" ");
+    if(i>=0){area=g;rest=(" "+rest+" ").replace(" "+g.k+" "," ").trim();break;}}
+  for(const b of BR){const m=b.re.exec(rest);if(m){brand={name:b.n,ico:b.i};rest=(rest.slice(0,m.index)+" "+rest.slice(m.index+m[0].length)).replace(/ +/g," ").trim();break;}}
+  if(!brand){ /* typo-tolerant brand ("mcdonlds", "starbuks") */
+    for(const w of rest.split(" ")){if(w.length<5)continue;
+      const b=BR.find(x=>x.n.split("|")[0].length>=5&&lev(w,qn(x.n.split("|")[0]))<=(w.length>=8?2:1));
+      if(b){brand={name:b.n,ico:b.i};rest=rest.split(" ").filter(x=>x!==w).join(" ");break;}}}
+  if(!brand)for(const c of CT){const m=c.re.exec(rest);if(m){cat=c;rest=(rest.slice(0,m.index)+" "+rest.slice(m.index+m[0].length)).replace(/ +/g," ").trim();break;}}
+  const toks=rest.split(" ").filter(Boolean),keep=toks.filter(w=>!SGSTOP.has(w)),what=(keep.length?keep:toks).join(" ");
+  const need=brand?[qn(brand.name.split("|")[0])]:keep.filter(w=>w.length>1);
+  return{q:String(q).trim(),n,area,brand,cat,what,need};
+}
+const myRef=()=>{const m=st.pts&&st.pts.me;if(m&&inBB(m.lat,m.lng))return{lat:m.lat,lng:m.lng,label:"",kind:"me"};
+  const c=map.getCenter();return inBB(c.lat,c.lng)?{lat:c.lat,lng:c.lng,label:"",kind:"map"}:{lat:CASA[0],lng:CASA[1],label:"",kind:"map"};};
+const refOf=P=>P.area?{lat:P.area.lat,lng:P.area.lng,label:P.area.label,kind:"area"}:myRef();
+
+/* --- providers --- */
+function ovItem(e,cat){
+  const g=e.tags||{};let c;try{c=ctr(e);}catch(x){return null;}
+  const title=g.name||g["name:fr"]||g["name:en"]||g["name:ar"]||g.brand||(cat&&cat.l)||"";
+  if(!title||!(c.lat>0)||!inBB(c.lat,c.lng))return null;
+  const street=[g["addr:housenumber"],g["addr:street"]].filter(Boolean).join(" "),zone=g["addr:suburb"]||g["addr:neighbourhood"]||g["addr:city"]||"";
+  return{title,sub:[street,zone].filter(Boolean).join(", ")||g.operator||"",lat:c.lat,lng:c.lng,ico:icoTags(g)||(cat&&cat.i)||"",src:"ov"};}
+async function ovName(re,ref,Rm){
+  if(!re)return[];const a=`(around:${Rm},${ref.lat},${ref.lng})`;
+  const j=await tmo(ovp(`[out:json][timeout:20];(nwr["name"~"${re}",i]${a};nwr["brand"~"${re}",i]${a};nwr["name:fr"~"${re}",i]${a};);out center 30;`),11000);
+  return j.elements.map(e=>ovItem(e)).filter(Boolean);}
+async function ovCat(c,ref,Rm,nre){
+  const a=`(around:${Rm},${ref.lat},${ref.lng})`,nf=nre?`["name"~"${nre}",i]`:"";
+  const j=await tmo(ovp(`[out:json][timeout:20];nwr${c.f}${nf}${a};out center 40;`),11000);
+  return j.elements.map(e=>ovItem(e,c)).filter(Boolean).map(x=>Object.assign(x,{cat:true}));}
+async function photonQ(q,ref,sig){
+  const j=await fx(`https://photon.komoot.io/api/?q=${encodeURIComponent(q)}&limit=8&lat=${ref.lat}&lon=${ref.lng}&location_bias_scale=0.3&bbox=${BB.join(",")}${R()?"":"&lang=fr"}`,sig);
+  return (j.features||[]).map(f=>{const p=f.properties||{},c=f.geometry.coordinates,road=[p.housenumber,p.street].filter(Boolean).join(" "),title=p.name||road||p.district||p.city||"";
+    const sub=[p.name?road:"",p.district||p.suburb||p.locality,p.city].filter((v,i,a)=>v&&v!==title&&a.indexOf(v)===i).join(", ");
+    return{title,sub,lat:c[1],lng:c[0],ico:icoTags({[p.osm_key]:p.osm_value}),src:"ph"};}).filter(x=>x.title&&inBB(x.lat,x.lng));}
+async function arcQ(q,ref,sig,tight){
+  const d=tight?.05:.3,ext=[ref.lng-d,ref.lat-d,ref.lng+d,ref.lat+d].map(v=>v.toFixed(4)).join(",");
+  const j=await fx(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?f=json&SingleLine=${encodeURIComponent(q)}&countryCode=MAR&maxLocations=8&outFields=PlaceName,Neighborhood,City,Type&location=${ref.lng},${ref.lat}&searchExtent=${ext}&langCode=${R()?"AR":"FR"}`,sig);
+  return (j.candidates||[]).filter(c=>c.score>=65).map(c=>{const a=c.attributes||{};
+    return{title:a.PlaceName||String(c.address).split(",")[0],sub:[a.Neighborhood,a.City].filter(Boolean).join(", "),lat:c.location.y,lng:c.location.x,ico:icoType(a.Type),src:"ar"};}).filter(x=>x.title&&inBB(x.lat,x.lng));}
+
+/* free, key-less language model : used ONLY to interpret the wording (spelling, brand, district); every place it names is then
+   looked up in the real map data. If the real data has nothing, its own guess is shown, clearly labelled as an estimate. */
+const aiMem={};
+async function aiParse(q,sig){
+  if(aiMem[q]!==undefined)return aiMem[q];aiMem[q]=null;
+  const sys='You help a map search for Casablanca, Morocco. Reply with ONLY compact JSON: {"what":"the main place, brand or category in its usual spelling","alts":["up to 3 other spellings or names"],"area":"Casablanca neighbourhood if stated or obvious, else null","lat":number or null,"lng":number or null,"conf":0 to 1}. Give lat and lng only if you genuinely know where that place is, otherwise null.';
+  const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000),f=()=>c.abort();if(sig)sig.addEventListener("abort",f);
+  try{
+    const r=await fetch("https://text.pollinations.ai/openai",{method:"POST",headers:{"Content-Type":"application/json"},signal:c.signal,
+      body:JSON.stringify({model:"openai",messages:[{role:"system",content:sys},{role:"user",content:q}],jsonMode:true,private:true})});
+    if(!r.ok)throw new Error("ai");
+    const raw=await r.text();let txt=raw;try{const j=JSON.parse(raw);txt=(j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content)||raw;}catch(e){}
+    const m=String(txt).match(/\{[\s\S]*\}/);if(!m)throw new Error("ai-json");
+    const o=JSON.parse(m[0]),what=String(o.what||"").slice(0,80).trim();if(!what)throw new Error("ai-empty");
+    return aiMem[q]={what,alts:(Array.isArray(o.alts)?o.alts:[]).map(x=>String(x).slice(0,80)).filter(Boolean).slice(0,3),area:o.area?String(o.area).slice(0,60):"",
+      lat:Number.isFinite(+o.lat)&&o.lat!==null?+o.lat:null,lng:Number.isFinite(+o.lng)&&o.lng!==null?+o.lng:null,conf:Math.max(0,Math.min(1,+o.conf||0))};
+  }catch(e){return null;}finally{clearTimeout(tm);if(sig)sig.removeEventListener("abort",f);}
+}
+
+/* --- search stages --- */
+const nreOf=P=>P.brand?P.brand.name.split("|").map(nameRe).join("|"):(P.what?nameRe(P.what):"");
+const nameOf=P=>P.brand?P.brand.name.split("|")[0]:P.what;
+function jobsFast(P,ref,sig){ /* quick public geocoders, biased to the district / the user */
+  const J=[],nameQ=nameOf(P);
+  if(nameQ&&(P.brand||P.area||P.cat)){J.push(photonQ(nameQ+(P.area?"":" casablanca"),ref,sig),arcQ(nameQ,ref,sig,!!P.area));}
+  J.push(photonQ(P.q,ref,sig),arcQ(P.q+(P.area?"":", Casablanca"),ref,sig,false),omg(P.q,sig));
+  return J;}
+function jobsSlow(P,ref,full,sig){ /* OpenStreetMap itself, around the district */
+  const J=[],Rm=P.area?2500:5000,nre=nreOf(P),len=P.brand?9:(P.what||"").replace(/ /g,"").length;
+  if(P.cat)J.push(ovCat(P.cat,ref,Rm,P.what?nameRe(P.what):""));
+  else if(nre&&len>=(full?3:4))J.push(ovName(nre,ref,Rm));
+  if(full){J.push(nomi(P.q,sig));const nameQ=nameOf(P);if(P.area&&nameQ)J.push(nomi(nameQ+" "+P.area.label,sig));}
+  return J;}
+function jobs2(P,ref,sig){ /* wider radius, word by word, other OSM spellings */
+  const J=[],nre=nreOf(P);
+  if(P.cat)J.push(ovCat(P.cat,ref,9000,""));else if(nre)J.push(ovName(nre,ref,9000));
+  const toks=(P.what||"").split(" ").filter(w=>w.length>=4);if(!P.brand&&toks.length>1)toks.forEach(w=>J.push(ovName(nameRe(w),ref,6000)));
+  J.push(nomi((nameOf(P)||P.q)+" "+(P.area?P.area.label:"casablanca"),sig),ovg(P.q));
+  return J;}
+function correct(q){ /* "ain dyab" → "ain diab" */
+  const toks=qn(q).split(" "),G=gaz().filter(g=>!g.raw&&g.p>=1);
+  for(let n=3;n>=1;n--)for(let i=0;i+n<=toks.length;i++){
+    const win=toks.slice(i,i+n).join(" ");if(win.length<4)continue;
+    let best=null,bd=9;for(const g of G){if(Math.abs(g.k.length-win.length)>2)continue;const d=lev(win,g.k);if(d<bd){bd=d;best=g;}}
+    if(best&&bd>0&&bd<=(win.length>=8?2:1))return{q:toks.slice(0,i).concat(best.k.split(" "),toks.slice(i+n)).join(" "),to:best.label};}
+  return null;}
+
+/* --- ranking & display --- */
+function rankSG(items,P,ref){
+  const ranked=items.map(it=>{
+    const hay=qn(it.title+" "+(it.sub||"")),hit=P.need.length?P.need.filter(w=>hay.includes(w)).length/P.need.length:1,d=ref?dkm(it,ref):0;
+    const s=hit*3+(P.brand&&hay.includes(P.need[0]||"~")?1.5:0)+(ref?2/(1+d):0)+({ov:.4,ph:.2,ar:.1,lc:.8}[it.src]||0)-(it.apx?2:0);
+    return Object.assign({},it,{_h:hit,_d:d,_s:s});}).sort((a,b)=>b._s-a._s);
+  const good=ranked.filter(x=>x._h>0||x.src==="lc");return(good.length?good:ranked).slice(0,8);}
+function dress(items,P,ref){
+  return items.map(it=>{
+    if(it.src==="lc"||it.src==="fb"||!ref||ref.kind==="map")return it;
+    const d=dtxt(dkm(it,ref)),extra=ref.kind==="area"?t("sgNear").replace("{d}",d).replace("{a}",ref.label):t("sgNearMe").replace("{d}",d);
+    return Object.assign({},it,{sub:[it.sub,extra].filter(Boolean).join(" · ")});});}
+/* a query is "solved" when a real result carries every word it asked for (and, if a district was named, sits near it) */
+const solved=(acc,P,ref)=>!P.need.length?acc.length>0
+  :acc.some(x=>x.src!=="lc"&&x.src!=="fb"&&P.need.every(w=>qn(x.title+" "+(x.sub||"")).includes(w))&&(!ref||ref.kind!=="area"||dkm(x,ref)<4))||(P.cat&&acc.some(x=>x.cat));
+
+/* --- the orchestrator --- */
+async function smartSearch(q,full,sig,n,emit){
+  const stale=()=>n!==sgN;let P0=parseQ(q),fixedNote="";
+  /* "mcdonalds ain dyab" : a brand or category with an unknown last word is almost always "thing + district" with a typo */
+  if(!P0.area&&(P0.brand||P0.cat)&&P0.what){const c=correct(q),P1=c&&parseQ(c.q);if(P1&&P1.area){P0=P1;q=c.q;fixedNote="!"+t("sgFixed").replace("{q}",c.q);}}
+  const ref0=refOf(P0);
+  let P=P0,ref=ref0,acc=localHits(q).map(x=>Object.assign({},x,{src:"lc"}));
+  const show=note=>{if(!stale())emit(dress(rankSG(acc,P,ref),P,ref),note);};
+  const live=J=>Promise.allSettled(J.map(p=>p.then(v=>{if(!stale()){acc=merge(acc.concat(v));show("");}return v;})));
+  if(navigator.onLine===false){show("tmOffline");return;}
+  /* 1 quick geocoders, then OpenStreetMap around the district (after the typing pause) */
+  await live(jobsFast(P,ref,sig));if(stale())return;
+  if(!solved(acc,P,ref)){if(!full){await sleep(450);if(stale())return;}await live(jobsSlow(P,ref,full,sig));if(stale())return;}
+  if(solved(acc,P,ref)||(q.trim().length<4&&!full)){show(fixedNote);return;}
+  /* 2 a typo in the district name ("ain dyab") */
+  const fx1=correct(q);
+  if(fx1){const P2=parseQ(fx1.q);
+    if(P2.area){P=P2;ref=refOf(P2);show("sgWide");await live(jobsFast(P,ref,sig).concat(jobsSlow(P,ref,true,sig)));if(stale())return;
+      if(solved(acc,P,ref)){show("!"+t("sgFixed").replace("{q}",fx1.q));return;}P=P0;ref=ref0;}}
+  /* 3 wider radius, word by word */
+  show("sgWide");await live(jobs2(P,ref,sig));if(stale())return;
+  if(solved(acc,P,ref)){show("");return;}
+  /* 4 ask a free AI to interpret the wording, then verify it on real map data */
+  if(full||q.trim().length>=6){
+    show("sgAi");const ai=await aiParse(q,sig);if(stale())return;
+    if(ai){
+      const names=[ai.what].concat(ai.alts).filter((v,i,a)=>v&&a.indexOf(v)===i).slice(0,3),
+        ga=ai.area?gaz().find(g=>!g.raw&&g.k===qn(ai.area)):null,
+        ref2=ga?{lat:ga.lat,lng:ga.lng,label:ga.label,kind:"area"}:(ai.lat!==null&&inBB(ai.lat,ai.lng)?{lat:ai.lat,lng:ai.lng,label:ai.area||"",kind:"area"}:ref0),
+        P2=Object.assign({},P0,{need:qn(ai.what).split(" ").filter(w=>w.length>1&&!SGSTOP.has(w)),brand:null,cat:null,what:ai.what,area:ga||P0.area});
+      P=P2;ref=ref2;
+      await live(names.flatMap(nm=>[ovName(nameRe(nm),ref2,4000),photonQ(nm,ref2,sig),arcQ(nm,ref2,sig,true)]));if(stale())return;
+      if(solved(acc,P,ref)){show("");return;}
+      if(ai.lat!==null&&inBB(ai.lat,ai.lng)&&ai.conf>=.35){acc=merge(acc.concat([{title:ai.what,sub:t("sgApx"),lat:ai.lat,lng:ai.lng,apx:true,ico:"🤖",src:"fb"}]));show("");return;}
+      P=P0;ref=ref0;}}
+  /* 5 last resort : never blank. The district if one was named, close spellings, else the nearest landmarks */
+  const out=[];
+  if(P0.area)out.push({title:P0.area.label,sub:t("sgNoExact"),lat:P0.area.lat,lng:P0.area.lng,apx:true,ico:"📍",src:"fb"});
+  const qt=qn(q).split(" ").filter(w=>w.length>=4);
+  gaz().filter(g=>!g.raw&&g.p>=1).map(g=>({g,d:Math.min(9,...qt.flatMap(w=>g.k.split(" ").filter(k=>k.length>=4).map(k=>lev(w,k))))}))
+    .filter(x=>x.d<=2).sort((a,b)=>a.d-b.d).filter((x,i,a)=>a.findIndex(y=>y.g.label===x.g.label)===i).slice(0,3)
+    .forEach(x=>out.push({title:x.g.label,sub:t("sgFuzzy"),lat:x.g.lat,lng:x.g.lng,apx:true,ico:"❓",src:"fb"}));
+  if(!out.length){const r=myRef();LM.slice().sort((a,b)=>dkm({lat:a[1],lng:a[2]},r)-dkm({lat:b[1],lng:b[2]},r)).slice(0,3)
+    .forEach(l=>out.push({title:l[0],sub:t("sgNoExact"),lat:l[1],lng:l[2],apx:true,ico:"📍",src:"fb"}));}
+  acc=merge(acc.concat(out));show("sgNoneHelp");
+}
+
+function drawSug(note,more){
+  const row=document.getElementById("in-"+curK).closest(".lr");row.after($("sug"));
+  $("sug").innerHTML=SG.map((x,i)=>`<button class="sg${x.apx?" apx":""}" data-n="${i}"><b>${x.ico?`<span class="sgi">${x.ico}</span>`:""}${esc(x.title)}</b>${x.sub?`<small>${esc(x.sub)}</small>`:""}</button>`).join("")
+    +(note?`<p class="lm">${note[0]==="!"?esc(note.slice(1)):t(note)}</p>`:"")
+    +(more&&curQ.trim().length>=3?`<button class="sg osm" data-osm>${t("locOSM").replace("{q}",esc(curQ.trim()))}</button>`:"");
+}
+function suggest(q,full){
+  clearTimeout(sgT);if(sgC)sgC.abort();
+  const n=++sgN;curQ=q;
+  if(q.trim().length<2){SG=[];drawSug("",false);return;}
+  const loc=localHits(q).map(x=>Object.assign({},x,{src:"lc"}));SG=loc;drawSug(q.trim().length>=3?"locSearching":"",!full);
+  sgT=setTimeout(async()=>{
+    sgC=new AbortController();const sig=sgC.signal;let failed=false;
+    try{await smartSearch(q,full,sig,n,(items,note)=>{if(n!==sgN)return;SG=items;drawSug(note,!full);});}
+    catch(e){failed=true;}
+    if(n!==sgN)return;
+    if(failed&&!SG.length)drawSug(navigator.onLine===false?"tmOffline":inFrame()?"locFrame":"locErr",!full);
+  },full?0:300);
+}
+
+/* ===== ROUTES : make lines identifiable and help plan a trip =====
+   · line sheet     : which way it goes (from → to), ordered stops, the other direction, arrows drawn on the map
+   · chooser        : tap a road shared by several lines and pick one by its destination
+   · explorer       : search every loaded line by number or destination
+   · trip planner   : from your position to a destination, which bus / tram to take (direct, or one change), built from the
+                      OpenStreetMap stop sequences of the lines passing near both ends */
+Object.assign(D,{
+tmGo:["Itinéraire","المسار"],
+rsStops:["arrêts","محطات"],rsStop:["Arrêt","محطة"],rsNoStops:["arrêts non renseignés","المحطات غير متوفرة"],rsRev:["Sens inverse","الاتجاه المعاكس"],
+rsStart:["Départ","البداية"],rsEnd:["Terminus","النهاية"],rsHere:["Lignes ici","خطوط هنا"],rsPick:["Touchez une ligne pour voir son trajet","المس خطا لرؤية مساره"],
+rsFind:["Numéro ou destination…","رقم أو وجهة…"],rsLines:["Toutes les lignes","كل الخطوط"],rsLoadStops:["Chargement des arrêts…","جارٍ تحميل المحطات…"],rsNone:["Aucune ligne ne correspond.","لا خط مطابق."],
+tmEx:["Lignes","الخطوط"],
+tripNeed:["Indiquez votre départ (📍) et votre destination (💼), puis touchez 🧭.","حدّد الانطلاق (📍) والوجهة (💼) ثم المس 🧭."],
+tripGo:["🧭 Quel bus ou tram prendre ?","🧭 أي حافلة أو ترام؟"],tripTitle:["Itinéraire bus & tram","مسار الحافلة والترام"],
+tripLoad:["Recherche des lignes qui relient les deux points…","جارٍ البحث عن الخطوط التي تربط النقطتين…"],
+tripNone:["Aucune ligne trouvée entre ces deux points dans les données OpenStreetMap. Essayez un point voisin ou marchez jusqu'à un grand axe.","لا خطوط بين النقطتين في بيانات OpenStreetMap. جرّب نقطة قريبة أو امشِ إلى شارع رئيسي."],
+tripDirect:["Lignes directes","خطوط مباشرة"],tripXfer:["Avec 1 correspondance","مع تغيير واحد"],
+tripBoard:["Montez","اصعد"],tripAlight:["Descendez","انزل"],tripChange:["Changez","غيّر"],tripWalk:["à pied","مشيا"],
+tripNote:["Durées estimées (hors attente) d'après les arrêts OpenStreetMap : à vérifier sur place.","مدد تقديرية (دون انتظار) حسب محطات OpenStreetMap: تحقق ميدانيا."],
+tripFrom:["De","من"],tripTo:["À","إلى"],tripMin:["min","د"],tripSwap:["Sens inverse","عكس الاتجاه"],
+locWorkPh:["Destination ou adresse du travail…","الوجهة أو عنوان العمل…"],
+locHint:["Distances approximatives à vol d'oiseau. Votre position GPS reste sur votre appareil ; seules les adresses tapées sont envoyées aux services de recherche (OpenStreetMap, Photon, Esri, Open-Meteo) et, en dernier recours, à un service d'IA gratuit pour interpréter la saisie.","المسافات تقريبية على خط مستقيم. موقعك يبقى على جهازك، وفقط العناوين التي تكتبها تُرسل لخدمات البحث (OpenStreetMap وPhoton وEsri وOpen-Meteo) وكخيار أخير لخدمة ذكاء اصطناعي مجانية لتفسير النص."]});
+
+const WALK=75,SPD={bus:14,tram:19},DWELL={bus:.35,tram:.4};
+const hav=(a,b)=>dkm(a,b)*1000,mtxt=m=>m<950?Math.max(10,Math.round(m/10)*10)+" m":(m/1000).toFixed(1)+" km";
+const arw=()=>R()?"←":"→";
+const rb=l=>`<i class="rb ${l.mode}" style="--c:${l.col};--k:${ink(l.col)}">${l.mode==="tram"?"🚊":"🚌"} ${esc(l.ref)}</i>`;
+const lineKm=ln=>{let m=0;ln.parts.forEach(pl=>{for(let i=1;i<pl.length;i++)m+=hav({lat:pl[i-1][0],lng:pl[i-1][1]},{lat:pl[i][0],lng:pl[i][1]});});return Math.round(m/100)/10;};
+const stopName=(ln,s)=>(NM[ln.id]&&NM[ln.id][s.id])||s.name||(ln.mode==="tram"?nearTS(s):"")||"";
+
+/* ---------- the sheet ---------- */
+let rshMode="",rshData=null,xq="",tripSeq=0;
+const tripL=L.layerGroup().addTo(map);
+function rshOpen(mode){rshMode=mode;$("rsh").hidden=false;$("mapw").classList.add("ls-open");rshRender();}
+function rshHide(){rshMode="";$("rsh").hidden=true;$("mapw").classList.remove("ls-open");}
+function rshClose(){const m=rshMode;rshHide();if(m==="line"&&curLine)clearFocus();if(m==="trip")clearTrip();}
+function rshHead(title,extra){return`<div class="rsh-h">${title}${extra||""}<button type="button" class="rsh-x" data-rx aria-label="✕">✕</button></div>`;}
+function rshRender(){
+  const el=$("rsh");if(!rshMode){return;}
+  const old=el.querySelector(".rsh-b"),sc=old?old.scrollTop:0;
+  if(rshMode==="line")el.innerHTML=rshLineHTML();
+  else if(rshMode==="choose")el.innerHTML=rshChooseHTML();
+  else if(rshMode==="explore")el.innerHTML=rshExploreHTML();
+  else if(rshMode==="trip")el.innerHTML=rshTripHTML();
+  const nb=el.querySelector(".rsh-b");if(nb&&sc)nb.scrollTop=sc;
+}
+const rshSync=()=>{if(rshMode==="line")rshRender();};
+const rshHideLine=()=>{if(rshMode==="line")rshHide();};
+
+/* line sheet : header (badge, from → to), the other direction, then the ordered stops */
+function rshLineHTML(){
+  const ln=LN[curLine];if(!ln)return"";
+  const n=ln.stops.length,km=lineKm(ln),nm=NM[ln.id]||{};
+  const title=`${rb(ln)}<b class="rsh-t">${esc(ln.from||"…")} ${arw()} ${esc(ln.to||"…")}</b>`;
+  const sub=`<div class="rsh-s">${n?`${n} ${t("rsStops")}`:(ln.sid.length&&!NM[ln.id]?t("rsLoadStops"):t("rsNoStops"))}${km?` · ${km} km`:""}${ln.alts.length?`<button type="button" class="rbtn" data-rv>⇄ ${t("rsRev")}</button>`:""}</div>`;
+  const rows=ln.stops.map((s,i)=>{const name=stopName(ln,s),tag=i===0?t("rsStart"):i===n-1?t("rsEnd"):"";
+    return`<button type="button" class="rst${i===0||i===n-1?" end":""}" data-st="${i}" style="--c:${ln.col}"><span class="dot"></span><span class="nm">${esc(name||t("rsStop")+" "+(i+1))}</span>${tag?`<em>${tag}</em>`:""}</button>`;}).join("");
+  return rshHead(title)+sub+`<div class="rsh-b">${rows}</div>`;
+}
+function stopGo(i){const ln=LN[curLine],s=ln&&ln.stops[i];if(s)map.flyTo([s.lat,s.lng],Math.max(map.getZoom(),16),{duration:.6});}
+function rshShowLine(){if(curLine&&LN[curLine]){clearTrip();rshOpen("line");}}
+
+/* chooser : lines sharing the tapped road */
+function rshChooseHTML(){
+  const rows=(rshData||[]).map(l=>`<button type="button" class="rrow" data-line="${l.id}">${rb(l)}<span class="rtx"><b>${esc(l.from||"…")} ${arw()} ${esc(l.to||"…")}</b></span></button>`).join("");
+  return rshHead(`<b class="rsh-t">${t("rsHere")} (${(rshData||[]).length})</b>`)+`<div class="rsh-s">${t("rsPick")}</div><div class="rsh-b">${rows}</div>`;
+}
+function openChooser(lines){rshData=lines;rshOpen("choose");}
+
+/* explorer : every loaded line, searchable */
+function exploreList(){
+  const q=qn(xq),all=NET.tram.concat(NET.bus);
+  const f=q?all.filter(l=>qn([l.ref,l.g.name,l.from,l.to,l.g.network].join(" ")).includes(q)):all;
+  return f.slice().sort(byRef).slice(0,80);}
+function exploreRows(){const rows=exploreList();return rows.length?rows.map(l=>`<button type="button" class="rrow" data-line="${l.id}">${rb(l)}<span class="rtx"><b>${esc(l.from||"…")} ${arw()} ${esc(l.to||"…")}</b></span></button>`).join(""):`<p class="rsh-s">${t("rsNone")}</p>`;}
+function rshExploreHTML(){
+  return rshHead(`<b class="rsh-t">${t("rsLines")}</b>`)+`<div class="rsh-q"><input id="rsq" type="search" inputmode="search" autocomplete="off" placeholder="${t("rsFind")}" value="${esc(xq)}"></div><div class="rsh-b" id="rsl">${exploreRows()}</div>`;
+}
+function openExplorer(){xq="";rshOpen("explore");const i=$("rsq");if(i&&!mobile())i.focus();}
+
+/* ---------- direction arrows (focus mode) : placed between consecutive stops, aligned with the road ---------- */
+const arrG=L.layerGroup().addTo(map),arrS=new Map();
+function arrowPts(ln,z){
+  const S=ln.stops;if(S.length<2)return[];
+  const px=pxOf(ln,z),pb=map.getPixelBounds(),out=[];let lx=-1e9,ly=-1e9;
+  for(let i=0;i+1<S.length;i++){
+    const a=map.project([S[i].lat,S[i].lng],z),b=map.project([S[i+1].lat,S[i+1].lng],z),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    if(mx<pb.min.x-30||mx>pb.max.x+30||my<pb.min.y+90||my>pb.max.y+30)continue;
+    if(Math.hypot(mx-lx,my-ly)<120)continue;
+    let best=null,bd=1e12; /* nearest point on the road (a straight road may have only two vertices) */
+    px.forEach(pl=>{for(let k=1;k<pl.length;k++){const A=pl[k-1],B=pl[k],ex=B[0]-A[0],ey=B[1]-A[1],l2=ex*ex+ey*ey;
+      let u=l2?((mx-A[0])*ex+(my-A[1])*ey)/l2:0;u=u<0?0:u>1?1:u;const X=A[0]+u*ex,Y=A[1]+u*ey,d=(X-mx)*(X-mx)+(Y-my)*(Y-my);
+      if(d<bd){bd=d;best={X,Y,ex,ey};}}});
+    if(!best||bd>50*50)continue;
+    let dx=best.ex,dy=best.ey;if(!dx&&!dy)continue;
+    if(dx*(b.x-a.x)+dy*(b.y-a.y)<0){dx=-dx;dy=-dy;} /* the stops give the travel direction, the road gives the exact angle */
+    out.push([best.X,best.Y,Math.round(Math.atan2(dy,dx)*180/Math.PI)]);lx=mx;ly=my;}
+  return out;}
+function syncArrows(ln,z){
+  const want=ln?arrowPts(ln,z):[],keep=new Set();
+  want.forEach(a=>{const k=z+"|"+ln.id+"|"+Math.round(a[0])+","+Math.round(a[1]);keep.add(k);
+    if(!arrS.has(k)){const m=L.marker(map.unproject([a[0],a[1]]),{pane:"flabPane",interactive:false,keyboard:false,zIndexOffset:-50,
+      icon:L.divIcon({className:"",iconSize:[0,0],html:`<svg class="arw" width="16" height="16" viewBox="-8 -8 16 16" style="transform:translate(-50%,-50%) rotate(${a[2]}deg)"><path d="M-4.5 -5.5 L5.5 0 L-4.5 5.5 Z" fill="#fff" stroke="${ln.col}" stroke-width="2" stroke-linejoin="round"/></svg>`})});
+      arrS.set(k,m);arrG.addLayer(m);}});
+  arrS.forEach((m,k)=>{if(!keep.has(k)){arrG.removeLayer(m);arrS.delete(k);}});}
+
+/* ---------- trip planner ---------- */
+function tripLines(rels,nodes){
+  const out=[];
+  rels.forEach(r=>{
+    const g=r.tags||{},ms=r.members||[],pick=re=>ms.filter(m=>m.type==="node"&&re.test(m.role||"")&&nodes[m.ref]);
+    let sel=pick(/stop/);if(sel.length<2)sel=pick(/platform/);
+    const st=[];sel.forEach(m=>{const n=nodes[m.ref];if(!st.length||st[st.length-1].id!==n.id)st.push(n);});
+    if(st.length>=2){const e=ends(g);out.push({id:r.id,mode:isTram(g)?"tram":"bus",g,ref:lineRef(g),from:e[0]||st[0].name,to:e[1]||st[st.length-1].name,col:lcol(g,r.id),stops:st});}});
+  return out;}
+const prepL=l=>{l.cum=[0];for(let k=1;k<l.stops.length;k++)l.cum.push(l.cum[k-1]+hav(l.stops[k-1],l.stops[k]));return l;};
+const rideMin=(l,i,j)=>(l.cum[j]-l.cum[i])/1000*1.25/SPD[l.mode]*60+(j-i)*DWELL[l.mode];
+const sigL=l=>l.mode+"|"+(l.g.network||"")+"|"+l.ref;
+function planTrip(O,D,lines,opt){
+  const W=(opt&&opt.walk)||800,X=(opt&&opt.xfer)||300,XW=(opt&&opt.xwait)||5,CS=.004;
+  const Ls=lines.map(prepL);
+  Ls.forEach(l=>{l.dO=l.stops.map(s=>hav(s,O));l.dD=l.stops.map(s=>hav(s,D));});
+  const dm=new Map();
+  Ls.forEach(l=>{let best=null;
+    for(let i=0;i<l.stops.length;i++){if(l.dO[i]>W)continue;
+      for(let j=i+1;j<l.stops.length;j++){if(l.dD[j]>W)continue;
+        const rd=rideMin(l,i,j),tot=rd+(l.dO[i]+l.dD[j])/WALK;
+        if(!best||tot<best.tot)best={legs:[{l,i,j,rd}],w0:l.dO[i],w1:l.dD[j],wx:0,tot};}}
+    if(best){const k=sigL(l),c=dm.get(k);if(!c||best.tot<c.tot)dm.set(k,best);}});
+  const direct=[...dm.values()].sort((a,b)=>a.tot-b.tot).slice(0,6);
+  /* one change : ride a (near the start) to a stop that is close to a stop of b, ride b to the destination */
+  const A=Ls.filter(l=>l.dO.some(d=>d<=W)),B=Ls.filter(l=>l.dD.some(d=>d<=W)),H=new Map();
+  B.forEach(b=>{
+    b.al=b.stops.map((_,k)=>{let best=null;for(let j=k+1;j<b.stops.length;j++){if(b.dD[j]>W)continue;const c=rideMin(b,k,j)+b.dD[j]/WALK;if(!best||c<best.c)best={j,c};}return best;});
+    b.stops.forEach((s,k)=>{if(!b.al[k])return;const key=Math.round(s.lat/CS)+"|"+Math.round(s.lng/CS);if(!H.has(key))H.set(key,[]);H.get(key).push({b,k});});});
+  const xf=new Map();
+  A.forEach(a=>{for(let i=0;i<a.stops.length;i++){if(a.dO[i]>W)continue;
+    for(let t2=i+1;t2<a.stops.length;t2++){
+      const s=a.stops[t2],cx=Math.round(s.lat/CS),cy=Math.round(s.lng/CS);
+      for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)(H.get((cx+dx)+"|"+(cy+dy))||[]).forEach(({b,k})=>{
+        if(sigL(b)===sigL(a))return;
+        const dw=hav(s,b.stops[k]);if(dw>X)return;
+        const al=b.al[k],ra=rideMin(a,i,t2),tot=a.dO[i]/WALK+ra+dw/WALK+XW+al.c,key=sigL(a)+">"+sigL(b),cur=xf.get(key);
+        if(!cur||tot<cur.tot)xf.set(key,{legs:[{l:a,i,j:t2,rd:ra},{l:b,i:k,j:al.j,rd:rideMin(b,k,al.j)}],w0:a.dO[i],w1:b.dD[al.j],wx:dw,tot});});}}});
+  const transfer=[...xf.values()].sort((a,b)=>a.tot-b.tot).filter((x,i,arr)=>arr.findIndex(y=>sigL(y.legs[0].l)===sigL(x.legs[0].l))===i).slice(0,5);
+  return{direct,transfer};
+}
+const tripMem={};
+async function tripFetchOne(P){
+  const key=P.lat.toFixed(3)+","+P.lng.toFixed(3);if(tripMem[key])return tripMem[key];
+  const a=`(around:700,${P.lat},${P.lng})`;
+  const j=await ovp(`[out:json][timeout:30];(rel["route"="bus"]${a};rel["route"="tram"]${a};);out body;node(r);out;`);
+  return tripMem[key]=j;}
+async function tripCompute(O,D){
+  const my=++tripSeq;
+  try{
+    const js=await Promise.all([tripFetchOne(O),tripFetchOne(D)]);if(my!==tripSeq)return;
+    const nodes={},rels={};
+    js.forEach(j=>j.elements.forEach(e=>{
+      if(e.type==="node"&&e.lat!==undefined)nodes[e.id]={id:e.id,lat:e.lat,lng:e.lon,name:(e.tags&&(e.tags.name||e.tags["name:fr"]||e.tags["name:ar"]))||""};
+      else if(e.type==="relation")rels[e.id]=e;}));
+    const lines=tripLines(Object.values(rels),nodes);
+    rshData={state:"ok",O,D,lines,rev:false,res:planTrip(O,D,lines),nl:lines.length};
+  }catch(e){if(my!==tripSeq)return;rshData={state:"err",why:whyKey(e),O,D};}
+  if(rshMode==="trip")rshRender();
+}
+function tripStart(){
+  const me=st.pts.me,wk=st.pts.work;
+  if(!me||!wk){locOpen(true);msg("tripNeed");return;}
+  if(mobile())locOpen(false);
+  clearTrip();rshData={state:"load",O:me,D:wk};rshOpen("trip");tripCompute(me,wk);
+}
+function tripName(p,fb){return esc((p&&p.name)||fb);}
+function legSteps(r,d){
+  const ls=r.legs,out=[];
+  ls.forEach((g,n)=>{const a=g.l.stops[g.i],b=g.l.stops[g.j];
+    if(n===0)out.push(`<li><span class="wk">🚶 ${mtxt(r.w0)}</span> ${t("tripBoard")} <b>${esc(stopName(g.l,a)||t("rsStop"))}</b></li>`);
+    out.push(`<li>${rb(g.l)} ${esc(g.l.to||"")} · ${g.j-g.i} ${t("rsStops")}</li>`);
+    if(n<ls.length-1){const nb=ls[n+1].l.stops[ls[n+1].i];out.push(`<li><span class="wk">🔁 ${t("tripChange")}</span> <b>${esc(stopName(g.l,b)||t("rsStop"))}</b> · ${mtxt(r.wx)} ${t("tripWalk")} → <b>${esc(stopName(ls[n+1].l,nb)||t("rsStop"))}</b></li>`);}
+    else out.push(`<li>${t("tripAlight")} <b>${esc(stopName(g.l,b)||t("rsStop"))}</b> · <span class="wk">🚶 ${mtxt(r.w1)}</span> ${t("tripWalk")}</li>`);});
+  return out.join("");}
+function tripCard(r,kind,i){
+  const badges=r.legs.map(g=>rb(g.l)).join('<span class="rarr">›</span>');
+  return`<button type="button" class="itc" data-trip="${kind}:${i}"><div class="itc-h">${badges}<span class="itc-m">≈ ${Math.round(r.tot)} ${t("tripMin")}</span></div><ul class="itc-s">${legSteps(r)}</ul></button>`;}
+function rshTripHTML(){
+  const d=rshData||{},O=d.O,D=d.D,a=d.rev?D:O,b=d.rev?O:D;
+  const head=rshHead(`<b class="rsh-t">🧭 ${t("tripTitle")}</b>`,`<button type="button" class="rbtn" data-trev>⇄</button>`);
+  const route=`<div class="rsh-s"><b>${t("tripFrom")}</b> ${tripName(a,t("sortMe"))} <b>${t("tripTo")}</b> ${tripName(b,"")}</div>`;
+  if(d.state==="load")return head+route+`<div class="rsh-b"><p class="rsh-s">⏳ ${t("tripLoad")}</p></div>`;
+  if(d.state==="err")return head+route+`<div class="rsh-b"><p class="rsh-s">⚠️ ${t(d.why||"tmErr")} <button type="button" class="rbtn" data-tretry>${t("tmRetry")}</button></p></div>`;
+  const res=tripResult(),none=!res.direct.length&&!res.transfer.length;
+  const body=none?`<p class="rsh-s">${t("tripNone")}</p>`
+    :(res.direct.length?`<h5>${t("tripDirect")}</h5>`+res.direct.map((r,i)=>tripCard(r,"d",i)).join(""):"")
+     +(res.transfer.length?`<h5>${t("tripXfer")}</h5>`+res.transfer.map((r,i)=>tripCard(r,"x",i)).join(""):"")+`<p class="rsh-s">${t("tripNote")}</p>`;
+  return head+route+`<div class="rsh-b">${body}</div>`;
+}
+function tripResult(){const d=rshData;if(!d||d.state!=="ok")return null;return d.rev?(d.resR||(d.resR=planTrip(d.D,d.O,d.lines))):d.res;}
+function clearTrip(){tripL.clearLayers();$("map").classList.remove("has-trip");}
+function drawTrip(kind,i){
+  const res=tripResult(),r=res&&(kind==="d"?res.direct:res.transfer)[i];if(!r)return;
+  if(curLine)clearFocus();clearTrip();
+  const d=rshData,O=d.rev?d.D:d.O,D=d.rev?d.O:d.D,pts=[[O.lat,O.lng],[D.lat,D.lng]],walk=(a,b)=>L.polyline([a,b],{pane:"focusPane",color:"#5b6e77",weight:3.5,opacity:.95,dashArray:"2 7",lineCap:"round",interactive:false}).addTo(tripL);
+  const flag=(s,txt,col,cls)=>L.marker([s.lat,s.lng],{pane:"flabPane",interactive:false,keyboard:false,zIndexOffset:400,
+    icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="fl ${cls||""}" style="--c:${col};--k:${ink(col)}">${esc(txt)}</div>`})}).addTo(tripL);
+  r.legs.forEach((g,n)=>{
+    const seg=g.l.stops.slice(g.i,g.j+1).map(s=>[s.lat,s.lng]);pts.push(...seg);
+    L.polyline(seg,{pane:"focusPane",color:"#fff",weight:g.l.mode==="tram"?13:11,opacity:.96,lineCap:"round",interactive:false}).addTo(tripL);
+    L.polyline(seg,{pane:"focusPane",color:g.l.col,weight:g.l.mode==="tram"?8:6,opacity:1,lineCap:"round",dashArray:g.l.mode==="tram"?null:"0.1 11",interactive:false}).addTo(tripL);
+    const a=g.l.stops[g.i],b=g.l.stops[g.j];
+    L.circleMarker([a.lat,a.lng],{pane:"focusPane",radius:7,weight:4,color:g.l.col,fillColor:"#fff",fillOpacity:1,interactive:false}).addTo(tripL);
+    L.circleMarker([b.lat,b.lng],{pane:"focusPane",radius:7,weight:4,color:g.l.col,fillColor:"#fff",fillOpacity:1,interactive:false}).addTo(tripL);
+    flag(a,(n===0?t("tripBoard"):t("tripChange"))+" · "+(stopName(g.l,a)||g.l.ref),g.l.col,"");
+    if(n===r.legs.length-1)flag(b,t("tripAlight")+" · "+(stopName(g.l,b)||g.l.ref),g.l.col,"end");
+    if(n===0)walk([O.lat,O.lng],[a.lat,a.lng]);
+    if(n<r.legs.length-1){const nb=r.legs[n+1].l.stops[r.legs[n+1].i];walk([b.lat,b.lng],[nb.lat,nb.lng]);}
+    else walk([b.lat,b.lng],[D.lat,D.lng]);});
+  $("map").classList.add("has-trip");
+  const bounds=L.latLngBounds(pts);map.fitBounds(bounds,{paddingTopLeft:[30,120],paddingBottomRight:[30,mobile()?280:80],maxZoom:16});
+  document.querySelectorAll(".itc").forEach(c=>c.classList.toggle("on",c.dataset.trip===kind+":"+i));
+}
+function itUI(){const b=$("itgo");if(!b)return;b.hidden=!(st.pts.me&&st.pts.work);b.textContent=t("tripGo");
+  const d=$("tb-it");if(d){const n=t("tmGo");d.querySelector(".tl").textContent=n;d.title=n;}}
+
+/* ---------- events ---------- */
+$("rsh").addEventListener("click",e=>{
+  const T=e.target;
+  if(T.closest("[data-rx]")){rshClose();return;}
+  if(T.closest("[data-rv]")){const ln=LN[curLine];if(ln&&ln.alts[0])showLine(ln.alts[0],ln.id);return;}
+  if(T.closest("[data-trev]")){if(rshData&&rshData.state==="ok"){rshData.rev=!rshData.rev;clearTrip();rshRender();}return;}
+  if(T.closest("[data-tretry]")){const d=rshData||{};if(d.O&&d.D){Object.keys(tripMem).forEach(k=>delete tripMem[k]);rshData={state:"load",O:d.O,D:d.D};rshRender();tripCompute(d.O,d.D);}return;}
+  const tr=T.closest("[data-trip]");if(tr){const[k,i]=tr.dataset.trip.split(":");drawTrip(k,+i);return;}
+  const ln=T.closest("[data-line]");if(ln){showLine(+ln.dataset.line);return;}
+  const st1=T.closest("[data-st]");if(st1){stopGo(+st1.dataset.st);return;}
+});
+$("rsh").addEventListener("input",e=>{if(e.target.id==="rsq"){xq=e.target.value;$("rsl").innerHTML=exploreRows();}});
+$("itgo").addEventListener("click",()=>tripStart());
+$("tdock").addEventListener("click",e=>{if(e.target.closest("[data-it]")){tmCoachOff();tripStart();}});
+async function rev(la,lo){
+  try{const f=(await (await fetch(`https://photon.komoot.io/reverse?lat=${la}&lon=${lo}`)).json()).features[0].properties,n=[f.housenumber,f.street].filter(Boolean).join(" ")||f.name||f.district||f.city;if(n)return n+(f.district&&n!==f.district?", "+f.district:"");}catch(e){}
+  try{const a=(await (await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=17&lat=${la}&lon=${lo}`)).json()).address||{};return a.road||a.suburb||a.neighbourhood||"";}catch(e){}
+  try{const a=((await (await fetch(`https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/reverseGeocode?f=json&location=${lo},${la}&langCode=${R()?"AR":"FR"}`)).json()).address)||{};const n=a.Address||a.ShortLabel||a.Neighborhood||"";if(n)return n;}catch(e){}
+  try{const j=await (await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=${R()?"ar":"fr"}`)).json();return j.locality||j.city||"";}catch(e){}
+  return"";}
+function rt(prof,p,a){const key=`${prof}|${p.lat.toFixed(4)},${p.lng.toFixed(4)}|${a.id}`;
+  return RC[key]||(RC[key]=fetch(`https://routing.openstreetmap.de/${prof}/route/v1/driving/${p.lng},${p.lat};${a.lng},${a.lat}?overview=full&geometries=geojson`).then(r=>r.json()).then(j=>{const o=j.routes[0];return{min:Math.max(1,Math.round(o.duration/60)),line:o.geometry.coordinates.map(c=>[c[1],c[0]])};}).catch(()=>{delete RC[key];return null;}));}
+function stops(a){const q=`${a.lat},${a.lng}`;return SC[a.id]||(SC[a.id]=ovp(`[out:json][timeout:25];(node(around:600,${q})["highway"="bus_stop"];node(around:900,${q})["railway"="tram_stop"];)->.s;(nwr(around:800,${q})["shop"~"^(supermarket|convenience|bakery)$"];nwr(around:800,${q})["amenity"~"^(pharmacy|cafe|school|university|clinic|hospital)$"];)->.p;rel(bn.s)["route"~"^(bus|tram)$"]->.r;(.s;.p;.r;);out center tags 400;`).then(j=>j.elements).catch(()=>{delete SC[a.id];return null;}));}
+const ctr=e=>({lat:e.lat!==undefined?e.lat:e.center.lat,lng:e.lon!==undefined?e.lon:e.center.lon});
+async function loadTS(){try{const j=await ovc("casa_ts_v1",`[out:json][timeout:25];node["railway"="tram_stop"](${BB[1]},${BB[0]},${BB[3]},${BB[2]});out;`);TS=j.elements.map(e=>({lat:e.lat,lng:e.lon,name:(e.tags||{}).name||""}));LISTINGS.forEach(x=>delete x._td);if(TS.length){render();syncStops();}}catch(e){}}
+const tramD=x=>x._td!==undefined?x._td:(x._td=TS.reduce((m,p)=>Math.min(m,dkm(p,x)),99));
+const tramN=x=>{let b="",m=99;TS.forEach(p=>{const d=dkm(p,x);if(d<m){m=d;b=p.name;}});return b;};
+async function around(a){
+  const n=++arN,pts=have();if(!$("ar"))return;
+  const lk=p=>`<a href="https://www.google.com/maps/dir/?api=1&origin=${p.lat},${p.lng}&destination=${a.lat},${a.lng}&travelmode=transit" target="_blank" rel="noopener" title="Bus/Tram">🚌</a><a href="https://www.openstreetmap.org/directions?engine=fossgis_osrm_foot&route=${p.lat}%2C${p.lng}%3B${a.lat}%2C${a.lng}" target="_blank" rel="noopener" title="OSM">🚶</a><a href="https://waze.com/ul?ll=${a.lat},${a.lng}&navigate=yes" target="_blank" rel="noopener" title="Waze">🚗</a>`;
+  $("ar").innerHTML=(pts.length?pts.map(k=>`<div>${PK[k][0]} <span data-r="${k}">…</span> ${lk(st.pts[k])}</div>`).join(""):`<div class="wh">${t("arAdd")}</div>`)+`<div class="wh" id="ar2">…</div><div id="ar3"></div>`;
+  rtL.clearLayers();
+  pts.forEach(async k=>{const p=st.pts[k],[w,c]=await Promise.all([rt("routed-foot",p,a),rt("routed-car",p,a)]);
+    if(n!==arN||!$("ar"))return;const s=$("ar").querySelector(`[data-r="${k}"]`);if(!s)return;
+    s.textContent=w||c?[w?"🚶 "+w.min+" min":"",c?"🚗 "+c.min+" min":""].filter(Boolean).join(" · "):dtxt(dkm(p,a));
+    if(w)L.polyline(w.line,{color:PK[k][1],weight:4,opacity:.9}).addTo(rtL);});
+  const e=await stops(a);if(n!==arN||!$("ar2"))return;stL.clearLayers();
+  if(!e){$("ar2").textContent="";return;}
+  const nd=e.filter(x=>x.type!=="relation"),dd=x=>dkm(a,ctr(x)),near=l=>l.map(x=>({x,d:dd(x)})).sort((u,v)=>u.d-v.d)[0],am=x=>x.tags.amenity||"",
+    tr=nd.filter(x=>x.tags.railway==="tram_stop"),bs=nd.filter(x=>x.tags.highway==="bus_stop"),nt=near(tr),nb=near(bs),c=f=>nd.filter(f).length;
+  [[nt,"#d4145a","🚊"],[nb,"#2563eb","🚌"]].forEach(([o,col,ic])=>{if(o){const q=ctr(o.x);L.circleMarker([q.lat,q.lng],{radius:6,color:"#fff",weight:2,fillColor:col,fillOpacity:1}).bindTooltip(esc(ic+" "+(o.x.tags.name||"")),{}).addTo(stL);}});
+  $("ar2").innerHTML=`🚊 ${nt?(nt.x.tags.name?esc(nt.x.tags.name)+" · ":"")+dtxt(nt.d):t("arNone")} · 🚌 ${nb?(nb.x.tags.name?esc(nb.x.tags.name)+" · ":"")+dtxt(nb.d)+" ("+bs.length+")":t("arNone")}<br>🛒 ${c(x=>x.tags.shop)} · 💊 ${c(x=>am(x)==="pharmacy")} · ☕ ${c(x=>am(x)==="cafe")} · 🎓 ${c(x=>/school|university/.test(am(x)))} · 🏥 ${c(x=>/clinic|hospital/.test(am(x)))}`;
+  const sn={},ls=e.filter(x=>x.type==="relation").map(x=>{const g=x.tags||{};return{id:x.id,m:g.route,ref:lineRef(g),to:ends(g)[1],col:lcol(g,x.id)};})
+    .filter(l=>{const k=l.m+l.ref;return sn[k]?false:(sn[k]=1);}).sort((u,v)=>(u.m<v.m?1:u.m>v.m?-1:0)||String(u.ref).localeCompare(String(v.ref),undefined,{numeric:true})).slice(0,10);
+  $("ar3").innerHTML=ls.length?`<div class="wh">${t("arHint")}</div>`+ls.map(l=>`<button class="lc ${l.m==="tram"?"tram":"bus"} ${curLine===l.id?"on":""}" data-line="${l.id}" style="--c:${l.col}">${l.m==="tram"?"🚊":"🚌"} <b>${esc(l.ref)}</b>${l.to?" → "+esc(l.to):""}</button>`).join(""):(bs.length||tr.length?`<div class="wh">${t("arNoLines")}</div>`:"");}
+loadTS();
+const LM=[["Mosquée Hassan II",33.6086,-7.6325,"mosque"],["Casa Voyageurs",33.5908,-7.5908,"train"],["Casa Port",33.6001,-7.6191,"port"],["Twin Center",33.5892,-7.6359,"twin"],["Morocco Mall",33.5757,-7.7070,"mall"],["Aeria Mall",33.5625,-7.6630,"aeria"],["Technopark",33.5266,-7.6414,"tech"],["Casanearshore",33.5240,-7.6400,"near"],["Gare Oasis",33.5545,-7.6315,"oasis"],["Ouled Ziane",33.5882,-7.6014,"ouled"],["Gare Bouskoura",33.4613,-7.6517,"bouskoura"],["Terminus 50 Errahma",33.5335,-7.7325,"terminus"]];
+$("qk").innerHTML=LM.map((l,i)=>`<button data-qk="${i}">${l[0]}</button>`).join("");
+lmInit();
+$("locp").addEventListener("click",e=>{const q=e.target.closest("[data-qk]"),pk=e.target.closest("[data-pick]");
+  if(q){const l=LM[+q.dataset.qk];$("in-work").value=l[0];$("sug").innerHTML="";setPt("work",{lat:l[1],lng:l[2],name:l[0]});}
+  if(pk){pickK=pk.dataset.pick;$("map").classList.add("pick");toast("locPick");if(mobile())locOpen(false);}});
+$("mini").addEventListener("click",e=>{const b=e.target.closest("[data-line]");if(b)showLine(+b.dataset.line);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){pickK=null;$("map").classList.remove("pick");if(curLine)clearFocus();}});
+
+setLang("fr");modal("lang");loadListings();loadInt();locate();
+</script>
+</body>
+</html>
